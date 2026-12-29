@@ -1,0 +1,28 @@
+---
+title: "Affective-RL & Scalable Likelihood Workflows"
+subtitle: "Modular probabilistic reinforcement-learning workflows supporting 10M+ likelihood evaluations for sequential decision-making."
+summary: "Tested Python RL modelling suite (NumPy, Numba, SciPy, Optuna) for joint choice-and-mood likelihood fitting, parameter recovery, and calibrated two-armed bandit task design at UCL."
+year: "2025–2026"
+role: "Postdoctoral Research Fellow · UCL"
+stack: ["Python", "Numba", "SciPy", "Optuna", "pytest", "GitHub Actions"]
+featured: true
+order: 2
+hasMath: true
+---
+
+## Overview
+
+Fitting behavioural reinforcement-learning (RL) models across thousands of participants — and validating parameter identifiability via simulation-based parameter recovery — quickly becomes compute-bound if written in naive Python loops.
+
+At **University College London (Computational Psychiatry)**, I engineered **Affective-RL-suite**, a modular, tested Python modelling toolkit built for large-scale sequential decision-making research across fMRI and longitudinal smartphone cohorts (~10,000 participants on Yale's *The Happiness Project* platform).
+
+## Engineering & Modelling Highlights
+
+- **10M+ likelihood evaluations:** Accelerated inner trial-level update loops with `Numba` and vectorised `NumPy`, paired with `SciPy` and `Optuna` optimisers for reproducible model fitting and parameter recovery.
+- **Joint choice-and-mood modelling:** Implemented Rescorla–Wagner and mood-biased RL families with joint log-likelihood objectives and systematic `AIC` / `BIC` model comparison.
+- **Calibrated bandit task design:** Redesigned two-armed Bernoulli bandit schedules using anti-streak regularisation, streak-bounded sequence generation, and schema-validated Python JSON configuration generators.
+- **Software reliability:** Automated `pytest` unit/regression suites, `pre-commit` hooks, GitHub Actions CI, and GDPR-compliant multi-site ingestion workflows across UCL, UC Berkeley, Swinburne, and University of Heidelberg.
+
+## Interactive Concept Demo
+
+Because clinical study datasets are strictly governed under GDPR, this site only uses synthetic data. You can explore the core Rescorla–Wagner decision-making dynamics interactively in the companion post: [Exploring Rescorla–Wagner Two-Armed Bandits](../../writing/exploring-rescorla-wagner-bandits).

@@ -1,0 +1,72 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MathStyles from '../../components/MathStyles.astro';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={project.data.title}
+  description={project.data.summary}
+>
+  {project.data.hasMath && <MathStyles slot="head" />}
+  <a class="back-link" href={withBase('/projects')}>← Back to projects</a>
+
+  <article>
+    <header class="article-header">
+      <div class="card-meta">
+        <span>{project.data.year}</span>
+        <span>·</span>
+        <span>{project.data.role}</span>
+      </div>
+      <h1>{project.data.title}</h1>
+      <p class="hero-lead" style="margin-bottom: 1rem;">{project.data.subtitle}</p>
+
+      <div class="pub-actions" style="margin-bottom: 0.9rem;">
+        {
+          project.data.paperUrl && (
+            <a
+              class="pill-link primary"
+              href={project.data.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.data.paperLabel ?? 'Read Paper'} ↗
+            </a>
+          )
+        }
+        {
+          project.data.repoUrl && (
+            <a
+              class="pill-link"
+              href={project.data.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub Repository ↗
+            </a>
+          )
+        }
+      </div>
+
+      <div class="tag-row">
+        {project.data.stack.map((tech) => <span class="tag">{tech}</span>)}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

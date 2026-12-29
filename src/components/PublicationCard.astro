@@ -1,0 +1,78 @@
+---
+import type { Publication } from '../data/publications';
+import { CATEGORY_LABELS } from '../data/publications';
+import { withBase } from '../lib/url';
+
+interface Props {
+  pub: Publication;
+  compact?: boolean;
+}
+
+const { pub, compact = false } = Astro.props;
+---
+
+<article class="pub-item" data-category={pub.category}>
+  <div class="card-meta">
+    <span>{pub.year}</span>
+    <span>·</span>
+    <span>{CATEGORY_LABELS[pub.category]}</span>
+  </div>
+
+  <div class="pub-title">
+    {
+      pub.url ? (
+        <a href={pub.url} target="_blank" rel="noopener noreferrer" style="color: inherit;">
+          {pub.title}
+        </a>
+      ) : (
+        pub.title
+      )
+    }
+  </div>
+
+  <div class="pub-authors">
+    {
+      pub.authors.map((author, index) => (
+        <>
+          {author === pub.highlightAuthor ? <strong>{author}</strong> : author}
+          {index < pub.authors.length - 1 ? ', ' : ''}
+        </>
+      ))
+    }
+  </div>
+
+  <div class="pub-venue">{pub.venue}</div>
+
+  {!compact && <p class="pub-summary">{pub.summary}</p>}
+
+  <div class="pub-actions">
+    {
+      pub.url && (
+        <a class="mini-btn" href={pub.url} target="_blank" rel="noopener noreferrer">
+          Paper / DOI ↗
+        </a>
+      )
+    }
+    {
+      pub.codeUrl && (
+        <a class="mini-btn" href={pub.codeUrl} target="_blank" rel="noopener noreferrer">
+          Code ↗
+        </a>
+      )
+    }
+    {
+      pub.projectSlug && (
+        <a class="mini-btn" href={withBase(`/projects/${pub.projectSlug}`)}>
+          Project notes →
+        </a>
+      )
+    }
+    {
+      pub.bibtex && (
+        <button class="mini-btn" type="button" data-copy-bibtex={pub.bibtex}>
+          Copy BibTeX
+        </button>
+      )
+    }
+  </div>
+</article>

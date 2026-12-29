@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MathStyles from '../../components/MathStyles.astro';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.date.toLocaleDateString('en-GB', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+>
+  {post.data.hasMath && <MathStyles slot="head" />}
+  <a class="back-link" href={withBase('/writing')}>← Back to writing</a>
+
+  <article>
+    <header class="article-header">
+      <div class="card-meta">
+        <span>{formattedDate}</span>
+        <span>·</span>
+        <span>{post.data.kind}</span>
+      </div>
+      <h1>{post.data.title}</h1>
+      <p class="hero-lead" style="margin-bottom: 1rem;">{post.data.description}</p>
+
+      {
+        (post.data.relatedPaperUrl || post.data.relatedCodeUrl) && (
+          <div class="pub-actions" style="margin-bottom: 0.9rem;">
+            {post.data.relatedPaperUrl && (
+              <a
+                class="pill-link primary"
+                href={post.data.relatedPaperUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Paper / DOI ↗
+              </a>
+            )}
+            {post.data.relatedCodeUrl && (
+              <a
+                class="pill-link"
+                href={post.data.relatedCodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub Code ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+
+      <div class="tag-row">
+        {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,158 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import { PROFILE, FOCUS_AREAS } from '../data/profile';
+import { PUBLICATIONS } from '../data/publications';
+import { withBase } from '../lib/url';
+
+const projects = (await getCollection('projects'))
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+
+const featuredPubs = PUBLICATIONS.filter((p) => p.featured);
+
+const posts = (await getCollection('writing'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
+---
+
+<BaseLayout>
+  <section aria-label="Introduction">
+    <div class="hero-kicker">{PROFILE.affiliation} · {PROFILE.location}</div>
+    <h1>{PROFILE.name}</h1>
+    <p class="hero-lead">{PROFILE.tagline}</p>
+
+    <div class="pill-row">
+      <a class="pill-link primary" href={withBase('/projects')}>Explore projects</a>
+      <a class="pill-link" href={withBase('/publications')}>Publications</a>
+      {
+        PROFILE.links.map((link) => (
+          <a
+            class="pill-link"
+            href={link.href}
+            target={link.external ? '_blank' : undefined}
+            rel={link.external ? 'noopener noreferrer' : undefined}
+          >
+            {link.label}{link.external ? ' ↗' : ''}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="featured-projects-heading">
+    <div class="section-header">
+      <h2 id="featured-projects-heading">Selected Projects</h2>
+      <a class="section-more" href={withBase('/projects')}>All projects →</a>
+    </div>
+
+    <div class="card-grid">
+      {
+        projects.map((project) => (
+          <article class="card">
+            <div class="card-meta">
+              <span>{project.data.year}</span>
+              <span>·</span>
+              <span>{project.data.role}</span>
+            </div>
+            <h3>
+              <a class="card-title-link" href={withBase(`/projects/${project.id}`)}>
+                {project.data.title}
+              </a>
+            </h3>
+            <p class="card-desc">{project.data.summary}</p>
+            <div class="tag-row">
+              {project.data.stack.slice(0, 4).map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="selected-pubs-heading">
+    <div class="section-header">
+      <h2 id="selected-pubs-heading">Selected Publications</h2>
+      <a class="section-more" href={withBase('/publications')}>Full list ({PUBLICATIONS.length}) →</a>
+    </div>
+
+    <div class="stack-list">
+      {featuredPubs.map((pub) => <PublicationCard pub={pub} compact />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="recent-writing-heading">
+    <div class="section-header">
+      <h2 id="recent-writing-heading">Writing &amp; Interactive Notes</h2>
+      <a class="section-more" href={withBase('/writing')}>All posts →</a>
+    </div>
+
+    <div>
+      {
+        posts.map((post) => (
+          <article class="post-row">
+            <div class="post-row-top">
+              <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
+                {post.data.title}
+              </a>
+              <span class="post-date">{formatDate(post.data.date)}</span>
+            </div>
+            <p class="card-desc" style="margin: 0.2rem 0 0.45rem;">{post.data.description}</p>
+            <div class="tag-row">
+              <span class:list={['tag', { accent: post.data.hasInteractive }]}>
+                {post.data.kind}
+              </span>
+              {post.data.tags.slice(0, 3).map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section aria-labelledby="focus-heading">
+    <div class="section-header">
+      <h2 id="focus-heading">Technical Focus</h2>
+      <a class="section-more" href={withBase('/about')}>Experience &amp; CV →</a>
+    </div>
+
+    <div class="stack-list">
+      {
+        FOCUS_AREAS.map((area) => (
+          <div style="font-size: 0.93rem;">
+            <strong style="color: var(--text);">{area.title}:</strong>{' '}
+            <span style="color: var(--text-secondary);">{area.items}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('click', async (event) => {
+      const btn = event.target.closest('[data-copy-bibtex]');
+      if (!btn) return;
+      const bibtex = btn.getAttribute('data-copy-bibtex');
+      if (!bibtex) return;
+      try {
+        await navigator.clipboard.writeText(bibtex);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+    });
+  </script>
+</BaseLayout>

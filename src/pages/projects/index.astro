@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Projects"
+  description="Selected machine learning, reinforcement learning, computational neuroscience, and geospatial computer vision projects by Swathi Anil."
+>
+  <section>
+    <h1>Projects</h1>
+    <p class="hero-lead">
+      Research codebases, applied machine-learning pipelines, and computational modelling projects.
+      Each entry links to a dedicated write-up covering the question, methods, and key findings.
+    </p>
+
+    <div class="stack-list">
+      {
+        projects.map((project) => (
+          <article class="card">
+            <div class="card-meta">
+              <span>{project.data.year}</span>
+              <span>·</span>
+              <span>{project.data.role}</span>
+            </div>
+            <h3>
+              <a class="card-title-link" href={withBase(`/projects/${project.id}`)}>
+                {project.data.title}
+              </a>
+            </h3>
+            <p class="card-desc">{project.data.summary}</p>
+            <div class="pub-actions" style="margin-bottom: 0.7rem;">
+              <a class="mini-btn" href={withBase(`/projects/${project.id}`)}>
+                Read case study →
+              </a>
+              {project.data.repoUrl && (
+                <a class="mini-btn" href={project.data.repoUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
+                </a>
+              )}
+              {project.data.paperUrl && (
+                <a class="mini-btn" href={project.data.paperUrl} target="_blank" rel="noopener noreferrer">
+                  {project.data.paperLabel ?? 'Paper'} ↗
+                </a>
+              )}
+            </div>
+            <div class="tag-row">
+              {project.data.stack.map((tech) => (
+                <span class="tag">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

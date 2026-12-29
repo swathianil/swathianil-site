@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import { PROFILE } from '../data/profile';
+import { withBase, isActivePath } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = PROFILE.tagline,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${PROFILE.name}` : `${PROFILE.name} — ${PROFILE.role}`;
+const pathname = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Projects', path: '/projects' },
+  { label: 'Publications', path: '/publications' },
+  { label: 'Writing', path: '/writing' },
+  { label: 'About', path: '/about' },
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <slot name="head" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase('/')}>{PROFILE.name}</a>
+        <div class="nav-wrap">
+          <nav aria-label="Primary">
+            <ul class="nav-links">
+              {
+                navItems.map((item) => (
+                  <li>
+                    <a
+                      href={withBase(item.path)}
+                      aria-current={isActivePath(pathname, item.path) ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle light and dark theme"
+            title="Toggle theme"
+          >
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}</span>
+        <span>
+          <a href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {' · '}
+          <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">ORCID</a>
+          {' · '}
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
+        </span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          localStorage.setItem('theme', next);
+        });
+      })();
+    </script>
+  </body>
+</html>

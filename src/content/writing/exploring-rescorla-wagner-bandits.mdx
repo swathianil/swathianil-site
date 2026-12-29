@@ -1,0 +1,44 @@
+---
+title: "Exploring Rescorla–Wagner Two-Armed Bandits"
+description: "An interactive, lightweight browser simulation showing how learning rate (α) and inverse temperature (β) shape value tracking and choice behaviour."
+date: 2026-12-29
+kind: "Interactive"
+tags: ["Reinforcement Learning", "Decision-Making", "Interactive"]
+featured: true
+hasMath: true
+hasInteractive: true
+---
+
+import BanditExplorer from '../../components/interactive/BanditExplorer.tsx';
+
+Reinforcement-learning models of sequential decision-making often look deceptively simple on paper, yet small shifts in their parameters produce sharply different trial-by-trial trajectories.
+
+This short interactive note demonstrates how an **MDX post on this site** can combine LaTeX equations with a lightweight, zero-bloat interactive figure (`client:visible`) for exploring synthetic data directly in a mobile or desktop browser.
+
+## The Model
+
+On each trial $t$, an agent chooses between two arms $a \in \{1, 2\}$ according to a softmax policy governed by inverse temperature $\beta > 0$:
+
+$$
+P(a_t = 1) = \frac{1}{1 + \exp\bigl(-\beta (Q_1(t) - Q_2(t))\bigr)}
+$$
+
+After observing a binary Bernoulli reward $r_t \in \{0, 1\}$, the chosen arm's value estimate is updated with learning rate $\alpha \in (0, 1)$ via the Rescorla–Wagner rule:
+
+$$
+Q_{a_t}(t + 1) = Q_{a_t}(t) + \alpha \bigl(r_t - Q_{a_t}(t)\bigr)
+$$
+
+## Try It Live
+
+Drag the sliders below to inspect how $\alpha$ controls recency vs. smoothing, and how $\beta$ shifts behaviour between noisy exploration and greedy exploitation:
+
+<BanditExplorer client:visible />
+
+## What to Notice
+
+- **High $\alpha$, high $\beta$:** Value estimates chase individual noisy rewards, occasionally causing the agent to lock prematurely onto the worse arm after an unlucky streak.
+- **Low $\alpha$, moderate $\beta$:** Estimates converge smoothly toward the dashed ground-truth probabilities ($p_1, p_2$), though adaptation slows if reward contingencies reverse.
+- **Identifiability matters:** Notice how very small $\beta$ flattens choices toward 50/50 — making $\alpha$ harder to recover during likelihood fitting unless task schedules are carefully calibrated.
+
+> Because this interactive component is hydrated with Astro's `client:visible` directive using Preact (~4 KB gzipped), pages without interactive figures ship zero component JavaScript, keeping mobile loads fast.

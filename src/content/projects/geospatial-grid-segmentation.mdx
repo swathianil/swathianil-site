@@ -1,0 +1,22 @@
+---
+title: "Geospatial Segmentation for Power-Grid Siting"
+subtitle: "End-to-end aerial imagery semantic segmentation automating GIS polygon generation for US linear infrastructure planning."
+summary: "TensorFlow/Keras U-Net + ResNet-18 semantic segmentation pipeline built on AWS EC2 with MLflow during the Pivigo S2DS commercial fellowship for EPRI."
+year: "2024"
+role: "Data Science Fellow · Pivigo S2DS (EPRI)"
+stack: ["TensorFlow", "U-Net", "ResNet-18", "AWS EC2", "MLflow", "GeoJSON"]
+featured: true
+order: 4
+hasMath: false
+---
+
+## Overview
+
+Siting new power-grid transmission corridors requires accurate Land Use / Land Cover (LULC) maps — traditionally produced through slow manual GIS polygon digitisation. During a 5-week commercial **Pivigo Science to Data Science (S2DS)** fellowship for the **Electric Power Research Institute (EPRI)**, our team built an automated aerial-imagery segmentation pipeline.
+
+## Technical Implementation
+
+- **Model architecture:** Trained a **TensorFlow / Keras U-Net** with an ImageNet-pretrained **ResNet-18** encoder and Jaccard loss for 17-class LULC semantic segmentation.
+- **Geospatial data engineering:** Owned raster and GeoJSON ingestion, coordinate reference system (CRS) reprojection, overlay visualisations, and automated raster-to-GeoJSON polygon export.
+- **Measured evaluation:** Achieved **94.5% pixel accuracy** and **0.583 mIoU** on the 1,068-tile 5-class `LandCover.ai` proxy benchmark, and evaluated model predictions across **3,398 held-out EPRI test tiles**.
+- **Cloud & team workflow:** Tracked experiments with **MLflow** on **AWS EC2** within an Agile GitHub pull-request workflow.

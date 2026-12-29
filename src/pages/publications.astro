@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import { PUBLICATIONS } from '../data/publications';
+
+const peerReviewed = PUBLICATIONS.filter(
+  (p) => p.category === 'journal' || p.category === 'conference'
+);
+const abstractsAndManuscripts = PUBLICATIONS.filter(
+  (p) => p.category === 'abstract' || p.category === 'manuscript'
+);
+---
+
+<BaseLayout
+  title="Publications"
+  description="Peer-reviewed journal articles, conference proceedings, and abstracts by Swathi Anil."
+>
+  <section>
+    <h1>Publications</h1>
+    <p class="hero-lead">
+      Peer-reviewed papers across computational neuroscience, deep learning, brain stimulation, and
+      semantic publishing. Full record also maintained on{' '}
+      <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">
+        ORCID ↗
+      </a>.
+    </p>
+
+    <div class="section-header" style="margin-top: 2rem;">
+      <h2>Journal Articles &amp; Conference Proceedings</h2>
+    </div>
+    <div class="stack-list">
+      {peerReviewed.map((pub) => <PublicationCard pub={pub} />)}
+    </div>
+
+    <div class="section-header" style="margin-top: 2.5rem;">
+      <h2>Published Abstracts &amp; Manuscripts</h2>
+    </div>
+    <div class="stack-list">
+      {abstractsAndManuscripts.map((pub) => <PublicationCard pub={pub} />)}
+    </div>
+  </section>
+
+  <script is:inline>
+    document.addEventListener('click', async (event) => {
+      const btn = event.target.closest('[data-copy-bibtex]');
+      if (!btn) return;
+      const bibtex = btn.getAttribute('data-copy-bibtex');
+      if (!bibtex) return;
+      try {
+        await navigator.clipboard.writeText(bibtex);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1600);
+      } catch {
+        btn.textContent = 'Copy failed';
+      }
+    });
+  </script>
+</BaseLayout>

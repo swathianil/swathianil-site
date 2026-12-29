@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+
+const posts = (await getCollection('writing')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' });
+---
+
+<BaseLayout
+  title="Writing"
+  description="Paper explainers, engineering notes, and interactive explorations of reinforcement learning and computational neuroscience."
+>
+  <section>
+    <h1>Writing</h1>
+    <p class="hero-lead">
+      Paper walkthroughs, modelling notes, and interactive figures for exploring reinforcement
+      learning and neural computation directly in the browser.
+    </p>
+
+    <div>
+      {
+        posts.map((post) => (
+          <article class="post-row">
+            <div class="post-row-top">
+              <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
+                {post.data.title}
+              </a>
+              <span class="post-date">{formatDate(post.data.date)}</span>
+            </div>
+            <p class="card-desc" style="margin: 0.25rem 0 0.5rem;">{post.data.description}</p>
+            <div class="tag-row">
+              <span class:list={['tag', { accent: post.data.hasInteractive }]}>
+                {post.data.kind}
+              </span>
+              {post.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

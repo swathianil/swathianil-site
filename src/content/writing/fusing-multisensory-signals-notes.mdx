@@ -1,0 +1,35 @@
+---
+title: "Paper Notes: Fusing Multisensory Signals Across Channels and Time"
+description: "A concise, plain-English walkthrough of our PLOS Computational Biology (2025) paper on temporal multisensory integration in recurrent and lightweight neural architectures."
+date: 2025-06-20
+kind: "Explainer"
+tags: ["Multisensory", "PyTorch", "RNNs", "Paper Explainer"]
+featured: true
+hasMath: false
+hasInteractive: false
+relatedPaperUrl: "https://doi.org/10.1371/journal.pcbi.1013125"
+relatedCodeUrl: "https://github.com/swathianil/Temporal_Nonlinear_fusion"
+---
+
+*This is a starter companion post for your 2025 **PLOS Computational Biology** paper — ready to expand with your own diagrams, intuitive explanations, and interactive result plots.*
+
+## Why This Question Matters
+
+Real-world sensory signals rarely arrive cleanly or synchronously. Whether an animal is localising a sound in noise or a multimodal model is combining asynchronous sensor streams, the core computational challenge is the same: **when and how should information be combined across channels and across time?**
+
+## Core Approach
+
+In our study (*Anil, Goodman, & Ghosh, 2025*), we designed a naturalistic temporal multisensory task and systematically compared:
+
+1. **Full recurrent neural networks (RNNs)** trained end-to-end in PyTorch,
+2. **Spiking neural network** baselines, and
+3. **Lightweight spatiotemporal fusion architectures** that separate temporal filtering from cross-channel nonlinear integration.
+
+## Key Takeaway
+
+A lightweight spatiotemporal fusion architecture achieves performance comparable to full RNNs on temporal multisensory integration — suggesting that you do not always need unconstrained recurrence to capture rich temporal cross-channel interactions.
+
+## Next Additions You Can Drop In Here
+
+- Export 1–2 crisp SVG diagrams of the task structure and architecture comparison into `public/images/`.
+- Optionally embed an interactive Preact/Observable Plot figure comparing accuracy vs. parameter count across noise regimes.
