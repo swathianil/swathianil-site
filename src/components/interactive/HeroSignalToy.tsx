@@ -1,24 +1,21 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 
-interface Pulse {
+interface Burst {
   pos: number;
-  strength: number;
-  channel: 'both' | 'a' | 'b';
+  amp: number;
 }
 
 /**
- * Lightweight, playful interactive multisensory signal-fusion toy for the hero section.
- * Uses pure SVG paths updated via requestAnimationFrame (~3 KB gzipped, zero WebGL).
+ * Precision interactive multisensory temporal-fusion monitor for the hero.
+ * Fine-line coordinate grid, live detector score, click/tap to inject a burst (~4 KB JS).
  */
 export default function HeroSignalToy() {
   const [noisy, setNoisy] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [burstCount, setBurstCount] = useState(0);
   const [frame, setFrame] = useState(0);
 
   const phaseRef = useRef(0);
-  const pulsesRef = useRef<Pulse[]>([{ pos: 0.25, strength: 1.0, channel: 'both' }]);
-  const mouseYRef = useRef(0.5);
+  const burstsRef = useRef<Burst[]>([{ pos: 0.28, amp: 1.0 }]);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,11 +27,11 @@ export default function HeroSignalToy() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      phaseRef.current += dt * 2.2;
+      phaseRef.current += dt * 1.9;
 
-      pulsesRef.current = pulsesRef.current
-        .map((p) => ({ ...p, pos: p.pos + dt * 0.42 }))
-        .filter((p) => p.pos <= 1.25);
+      burstsRef.current = burstsRef.current
+        .map((b) => ({ ...b, pos: b.pos + dt * 0.34 }))
+        .filter((b) => b.pos <= 1.2);
 
       setFrame((f) => (f + 1) % 10000);
       raf = requestAnimationFrame(tick);
@@ -44,88 +41,67 @@ export default function HeroSignalToy() {
     return () => cancelAnimationFrame(raf);
   }, [paused]);
 
-  const injectBurst = (channel: 'both' | 'a' | 'b' = 'both') => {
-    pulsesRef.current = [
-      ...pulsesRef.current.slice(-4),
-      { pos: 0.02, strength: 1.15, channel },
-    ];
-    setBurstCount((c) => c + 1);
+  const fireBurst = () => {
+    burstsRef.current = [...burstsRef.current.slice(-3), { pos: 0.04, amp: 1.0 }];
     setFrame((f) => f + 1);
   };
 
   const width = 460;
-  const height = 230;
-  const samples = 72;
-  const tPhase = phaseRef.current;
-  const tilt = (mouseYRef.current - 0.5) * 0.6;
+  const height = 228;
+  const padL = 36;
+  const padR = 16;
+  const plotW = width - padL - padR;
+  const samples = 90;
+  const t = phaseRef.current;
 
-  // Deterministic pseudo-noise for smooth organic texture
-  const noiseAt = (i: number, offset: number) =>
-    noisy
-      ? (Math.sin(i * 1.9 + tPhase * 4.5 + offset) * 0.55 +
-          Math.cos(i * 3.1 - tPhase * 3.1 + offset) * 0.45) *
-        11
-      : 0;
-
-  const evalPulse = (u: number, ch: 'a' | 'b') => {
-    let sum = 0;
-    for (const p of pulsesRef.current) {
-      if (p.channel !== 'both' && p.channel !== ch) continue;
-      const d = u - p.pos;
-      sum += p.strength * Math.exp(-(d * d) / 0.0045);
+  const evalBurst = (u: number) => {
+    let s = 0;
+    for (const b of burstsRef.current) {
+      const d = u - b.pos;
+      s += b.amp * Math.exp(-(d * d) / 0.0038);
     }
-    return sum;
+    return s;
   };
 
-  const chAPoints: string[] = [];
-  const chBPoints: string[] = [];
-  const fusedPoints: string[] = [];
+  const noise = (i: number, salt: number) =>
+    noisy
+      ? (Math.sin(i * 2.1 + t * 5.2 + salt) * 0.55 + Math.cos(i * 3.7 - t * 3.4 + salt) * 0.45) * 9
+      : (Math.sin(i * 1.7 + t * 2.4 + salt) * 0.5 + Math.cos(i * 2.9 - t * 1.9 + salt) * 0.5) * 2.2;
 
-  let peakFusion = 0;
+  const ch1Pts: string[] = [];
+  const ch2Pts: string[] = [];
+  const fusedPts: string[] = [];
+
+  let peak = 0;
 
   for (let i = 0; i <= samples; i++) {
     const u = i / samples;
-    const x = 18 + u * (width - 36);
+    const x = padL + u * plotW;
 
-    const pA = evalPulse(u, 'a');
-    const pB = evalPulse(u - 0.035, 'b'); // slight natural temporal lag
+    const b1 = evalBurst(u);
+    const b2 = evalBurst(u - 0.035);
 
-    const baseA = Math.sin(u * 13 - tPhase) * (6 + tilt * 5) + noiseAt(i, 0.7);
-    const baseB = Math.cos(u * 11 - tPhase * 1.15) * (6 - tilt * 5) + noiseAt(i, 2.4);
+    const y1 = 58 - b1 * 28 + noise(i, 0.5);
+    const y2 = 118 - b2 * 26 + noise(i, 2.1);
 
-    const yA = 56 - pA * 28 + baseA * 0.65;
-    const yB = 114 - pB * 26 + baseB * 0.65;
+    const fused = Math.min(1.2, b1 * b2 * 1.55 + 0.22 * (b1 + b2));
+    if (fused > peak) peak = fused;
+    const yf = 196 - fused * 44;
 
-    // Nonlinear temporal fusion spikes strongly when BOTH channels carry a burst nearby
-    const windowCoincidence = Math.min(1.6, pA * pB * 1.9 + (pA + pB) * 0.35);
-    if (windowCoincidence > peakFusion) peakFusion = windowCoincidence;
-    const yFused = 186 - windowCoincidence * 36 + Math.sin(u * 9 - tPhase) * 3.5;
-
-    chAPoints.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${yA.toFixed(1)}`);
-    chBPoints.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${yB.toFixed(1)}`);
-    fusedPoints.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${yFused.toFixed(1)}`);
+    ch1Pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y1.toFixed(1)}`);
+    ch2Pts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y2.toFixed(1)}`);
+    fusedPts.push(`${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${yf.toFixed(1)}`);
   }
 
-  const detected = peakFusion > 0.75;
+  const detected = peak > 0.65;
+  const fusedArea = `${fusedPts.join(' ')} L${(padL + plotW).toFixed(1)},196 L${padL},196 Z`;
 
   return (
-    <div class="hero-canvas-card" data-frame={frame}>
-      <div class="hero-canvas-top">
-        <span class="hero-canvas-label">
-          <span
-            style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '50%',
-              background: detected ? 'var(--indigo)' : 'var(--teal)',
-              display: 'inline-block',
-              boxShadow: detected ? '0 0 0 4px var(--indigo-soft)' : 'none',
-            }}
-          />
-          Interactive Toy · Multisensory Signal Fusion
-        </span>
-        <span class="tag indigo" style={{ fontSize: '0.7rem' }}>
-          {detected ? 'Signal Detected' : 'Listening'}
+    <div class="instrument-card" data-frame={frame}>
+      <div class="instrument-header">
+        <span class="instrument-label">Temporal Fusion Monitor · NLFw</span>
+        <span class="instrument-status" data-active={detected ? 'true' : 'false'}>
+          {detected ? `score ${peak.toFixed(2)} · event` : `score ${peak.toFixed(2)} · idle`}
         </span>
       </div>
 
@@ -135,77 +111,81 @@ export default function HeroSignalToy() {
           width: '100%',
           height: 'auto',
           display: 'block',
-          cursor: 'pointer',
-          borderRadius: '12px',
-          background: 'var(--bg)',
+          cursor: 'crosshair',
+          borderRadius: '6px',
+          background: 'var(--surface)',
           border: '1px solid var(--border)',
         }}
         role="img"
-        aria-label="Interactive multisensory signal fusion animation. Click to inject a burst."
-        onClick={() => injectBurst('both')}
-        onMouseMove={(e) => {
-          const rect = (e.currentTarget as SVGSVGElement).getBoundingClientRect();
-          mouseYRef.current = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-        }}
+        aria-label="Interactive dual-channel temporal signal fusion plot. Click to inject a burst."
+        onClick={fireBurst}
       >
-        {/* Subtle horizontal lanes */}
-        <line x1="18" y1="56" x2={width - 18} y2="56" stroke="var(--border)" stroke-dasharray="3 4" />
-        <line x1="18" y1="114" x2={width - 18} y2="114" stroke="var(--border)" stroke-dasharray="3 4" />
-        <line x1="18" y1="186" x2={width - 18} y2="186" stroke="var(--border)" stroke-dasharray="3 4" />
+        {/* Fine vertical coordinate grid */}
+        {[0, 0.2, 0.4, 0.6, 0.8, 1].map((u) => {
+          const x = padL + u * plotW;
+          return <line key={u} x1={x} y1="14" x2={x} y2="206" stroke="var(--border)" stroke-width="0.7" />;
+        })}
 
-        {/* Labels */}
-        <text x="22" y="22" font-size="10.5" font-family="var(--font-mono)" fill="var(--teal)" font-weight="600">
-          STREAM A · AUDIO
-        </text>
-        <text x="22" y="88" font-size="10.5" font-family="var(--font-mono)" fill="var(--coral)" font-weight="600">
-          STREAM B · VISUAL
-        </text>
-        <text x="22" y="152" font-size="10.5" font-family="var(--font-mono)" fill="var(--indigo)" font-weight="600">
-          FUSED REPRESENTATION · NLFw
-        </text>
-
-        {/* Streams */}
-        <path d={chAPoints.join(' ')} fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" />
-        <path d={chBPoints.join(' ')} fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round" />
-        <path
-          d={fusedPoints.join(' ')}
-          fill="none"
-          stroke="var(--indigo)"
-          stroke-width="6.5"
-          stroke-opacity="0.16"
-          stroke-linecap="round"
+        {/* Channel baselines & threshold */}
+        <line x1={padL} y1="58" x2={width - padR} y2="58" stroke="var(--border)" stroke-width="0.9" />
+        <line x1={padL} y1="118" x2={width - padR} y2="118" stroke="var(--border)" stroke-width="0.9" />
+        <line x1={padL} y1="196" x2={width - padR} y2="196" stroke="var(--border)" stroke-width="0.9" />
+        <line
+          x1={padL}
+          y1="168"
+          x2={width - padR}
+          y2="168"
+          stroke="var(--border-strong)"
+          stroke-width="0.8"
+          stroke-dasharray="3 3"
         />
-        <path d={fusedPoints.join(' ')} fill="none" stroke="var(--indigo)" stroke-width="2.8" stroke-linecap="round" />
+
+        {/* Axis labels */}
+        <text x="10" y="61" font-size="9.5" font-family="var(--font-mono)" fill="var(--teal)">
+          x₁
+        </text>
+        <text x="10" y="121" font-size="9.5" font-family="var(--font-mono)" fill="var(--coral)">
+          x₂
+        </text>
+        <text x="10" y="199" font-size="9.5" font-family="var(--font-mono)" fill="var(--accent-text)">
+          y
+        </text>
+
+        {/* Waveforms */}
+        <path d={ch1Pts.join(' ')} fill="none" stroke="var(--teal)" stroke-width="1.45" />
+        <path d={ch2Pts.join(' ')} fill="none" stroke="var(--coral)" stroke-width="1.45" />
+        <path d={fusedArea} fill="var(--accent)" fill-opacity="0.11" />
+        <path d={fusedPts.join(' ')} fill="none" stroke="var(--accent)" stroke-width="1.9" />
 
         <text
-          x={width - 20}
-          y={height - 10}
+          x={width - padR}
+          y="219"
           text-anchor="end"
-          font-size="10"
+          font-size="9"
           font-family="var(--font-mono)"
           fill="var(--muted)"
         >
-          tap wave to fire burst
+          click plot to inject burst · t →
         </text>
       </svg>
 
-      <div class="hero-canvas-controls">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-          <button type="button" class="toy-btn" onClick={() => injectBurst('both')}>
-            + Fire Burst {burstCount > 0 ? `(${burstCount})` : ''}
+      <div class="instrument-controls">
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+          <button type="button" class="ctrl-btn" onClick={fireBurst}>
+            + Inject burst
           </button>
           <button
             type="button"
-            class="toy-btn coral-btn"
+            class="ctrl-btn"
             data-active={noisy ? 'true' : 'false'}
             onClick={() => setNoisy((n) => !n)}
           >
-            {noisy ? 'Noise: High' : 'Add Noise'}
+            {noisy ? 'Noise: high' : 'Noise: low'}
           </button>
         </div>
         <button
           type="button"
-          class="toy-btn"
+          class="ctrl-btn"
           data-active={paused ? 'true' : 'false'}
           onClick={() => setPaused((p) => !p)}
         >

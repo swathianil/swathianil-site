@@ -27,66 +27,39 @@ const formatDate = (date: Date) =>
   <section aria-label="Introduction">
     <div class="hero-grid">
       <div>
-        <div class="hero-kicker">
-          <span class="hero-kicker-dot" aria-hidden="true"></span>
-          <span>Postdoctoral Research Fellow · UCL · London</span>
-        </div>
-
-        <h1>
-          Machine learning &amp;{' '}
-          <span class="hero-highlight">computational neuroscience</span>, explained visually.
-        </h1>
-
+        <div class="hero-kicker">Postdoctoral Research Fellow · UCL · London</div>
+        <h1>{PROFILE.name}</h1>
         <p class="hero-lead">
-          I'm <strong>{PROFILE.name}</strong> — building probabilistic reinforcement-learning models,
-          deep neural networks, and scalable Python workflows to study decision-making, multimodal
-          fusion, and biological computation.
+          Machine learning scientist and computational neuroscientist. I build probabilistic
+          reinforcement-learning models, PyTorch neural architectures, and scalable Python workflows
+          for sequential decision-making and multimodal signal fusion.
         </p>
 
-        <div class="pill-row">
-          <a class="pill-link primary" href={withBase('/writing/fusing-multisensory-signals-notes')}>
+        <div class="action-row">
+          <a class="btn primary" href={withBase('/writing/fusing-multisensory-signals-notes')}>
             Read visual explainer →
           </a>
-          <a class="pill-link" href={withBase('/projects')}>Projects</a>
-          <a class="pill-link" href={withBase('/publications')}>Publications</a>
-          <a class="pill-link" href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">
-            GitHub ↗
-          </a>
-          <a
-            class="pill-link"
-            href="https://www.linkedin.com/in/swathi-anillink"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn ↗
-          </a>
+          <a class="btn" href={withBase('/projects')}>Projects</a>
+          <a class="btn" href={withBase('/publications')}>Publications</a>
+        </div>
+
+        <div class="hero-links">
+          <a href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/swathi-anillink" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+          <a href={`mailto:${PROFILE.email}`}>Email</a>
         </div>
       </div>
 
       <HeroSignalToy client:load />
-    </div>
-
-    <div class="proof-strip" aria-label="Selected highlights">
-      <div class="proof-tile">
-        <span class="proof-num">2× First-Author</span>
-        <span class="proof-label"><em>PLOS Computational Biology</em> (2023 &amp; 2025) + Springer LNCS</span>
-      </div>
-      <div class="proof-tile">
-        <span class="proof-num">10M+ Evals</span>
-        <span class="proof-label">Numba &amp; Optuna RL likelihood workflows across ~10k-participant cohorts</span>
-      </div>
-      <div class="proof-tile">
-        <span class="proof-num">UCL · Imperial · Freiburg</span>
-        <span class="proof-label">Research &amp; applied ML across computational psychiatry, PyTorch &amp; geospatial CV</span>
-      </div>
     </div>
   </section>
 
   <section aria-labelledby="featured-writing-heading">
     <div class="section-header">
       <div>
-        <span class="section-eyebrow">Interactive Visual Essays</span>
-        <h2 id="featured-writing-heading">Explainers &amp; Live Models</h2>
+        <span class="section-eyebrow">Writing</span>
+        <h2 id="featured-writing-heading">Visual Explainers &amp; Interactive Notes</h2>
       </div>
       <a class="section-more" href={withBase('/writing')}>All writing →</a>
     </div>
@@ -102,7 +75,7 @@ const formatDate = (date: Date) =>
               <div class="card-meta">
                 <span>{formatDate(post.data.date)}</span>
                 <span>·</span>
-                <span style="color: var(--coral);">{post.data.kind}</span>
+                <span>{post.data.kind}</span>
               </div>
               <h3>
                 <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
@@ -111,7 +84,7 @@ const formatDate = (date: Date) =>
               </h3>
               <p class="card-desc">{post.data.description}</p>
               <div class="tag-row">
-                {post.data.hasInteractive && <span class="tag teal">Interactive Figure</span>}
+                {post.data.hasInteractive && <span class="tag accent">Interactive</span>}
                 {post.data.tags.slice(0, 3).map((tag) => (
                   <span class="tag">{tag}</span>
                 ))}
@@ -126,7 +99,7 @@ const formatDate = (date: Date) =>
   <section aria-labelledby="featured-projects-heading">
     <div class="section-header">
       <div>
-        <span class="section-eyebrow">Case Studies &amp; Code</span>
+        <span class="section-eyebrow">Research &amp; Engineering</span>
         <h2 id="featured-projects-heading">Selected Projects</h2>
       </div>
       <a class="section-more" href={withBase('/projects')}>All projects →</a>
@@ -166,7 +139,7 @@ const formatDate = (date: Date) =>
   <section aria-labelledby="selected-pubs-heading">
     <div class="section-header">
       <div>
-        <span class="section-eyebrow">Peer-Reviewed Research</span>
+        <span class="section-eyebrow">Peer-Reviewed</span>
         <h2 id="selected-pubs-heading">Selected Publications</h2>
       </div>
       <a class="section-more" href={withBase('/publications')}>Full list ({PUBLICATIONS.length}) →</a>
@@ -180,8 +153,8 @@ const formatDate = (date: Date) =>
   <section aria-labelledby="focus-heading">
     <div class="section-header">
       <div>
-        <span class="section-eyebrow">Core Capabilities</span>
-        <h2 id="focus-heading">Technical Stack</h2>
+        <span class="section-eyebrow">Methods &amp; Stack</span>
+        <h2 id="focus-heading">Technical Focus</h2>
       </div>
       <a class="section-more" href={withBase('/about')}>Experience &amp; background →</a>
     </div>

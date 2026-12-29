@@ -35,7 +35,7 @@ const formatDate = (date: Date) =>
               <div class="card-meta">
                 <span>{formatDate(post.data.date)}</span>
                 <span>·</span>
-                <span style="color: var(--coral);">{post.data.kind}</span>
+                <span>{post.data.kind}</span>
               </div>
               <h3>
                 <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
@@ -44,7 +44,7 @@ const formatDate = (date: Date) =>
               </h3>
               <p class="card-desc">{post.data.description}</p>
               <div class="tag-row">
-                {post.data.hasInteractive && <span class="tag teal">Interactive Figure</span>}
+                {post.data.hasInteractive && <span class="tag accent">Interactive</span>}
                 {post.data.tags.map((tag) => (
                   <span class="tag">{tag}</span>
                 ))}

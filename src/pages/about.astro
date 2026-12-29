@@ -19,11 +19,11 @@ import { PROFILE, EXPERIENCE, EDUCATION, AWARDS, FOCUS_AREAS } from '../data/pro
         computation, and complex biological or geospatial data.
       </p>
 
-      <div class="pill-row" style="margin-top: 1.25rem;">
+      <div class="action-row" style="margin-top: 1.25rem;">
         {
           PROFILE.links.map((link) => (
             <a
-              class="pill-link"
+              class="btn"
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}

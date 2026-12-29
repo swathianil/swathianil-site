@@ -34,7 +34,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
         <div class="card-meta">
           <span>{formattedDate}</span>
           <span>·</span>
-          <span style="color: var(--coral);">{post.data.kind}</span>
+          <span>{post.data.kind}</span>
         </div>
         <h1>{post.data.title}</h1>
         <p class="hero-lead" style="margin-bottom: 1.1rem;">{post.data.description}</p>
@@ -44,7 +44,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
             <div class="pub-actions" style="margin-bottom: 1rem;">
               {post.data.relatedPaperUrl && (
                 <a
-                  class="pill-link primary"
+                  class="btn primary"
                   href={post.data.relatedPaperUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -54,7 +54,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
               )}
               {post.data.relatedCodeUrl && (
                 <a
-                  class="pill-link"
+                  class="btn"
                   href={post.data.relatedCodeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -67,7 +67,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
         }
 
         <div class="tag-row">
-          {post.data.hasInteractive && <span class="tag teal">Interactive Figure</span>}
+          {post.data.hasInteractive && <span class="tag accent">Interactive</span>}
           {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
         </div>
 

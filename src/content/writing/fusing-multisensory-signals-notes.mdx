@@ -29,57 +29,58 @@ Many classic multisensory models treat each time step as an independent coin fli
 Real environments don't behave like independent snapshots. Natural signals unfold in **temporal bursts** (for instance, Lévy-flight or burst-length trajectories) where a meaningful event persists over several consecutive steps, often with slight **asynchrony ($\Delta t$)** between sensory channels.
 
 <figure class="interactive-card" style="padding: 1rem 1.1rem;">
-  <svg viewBox="0 0 640 185" fill="none" style="width:100%;height:auto;display:block;" role="img" aria-label="Architecture comparison: LF, NLF, NLFw, and RNN">
+  <svg viewBox="0 0 640 176" fill="none" style="width:100%;height:auto;display:block;" role="img" aria-label="Architecture comparison: LF, NLF, NLFw, and RNN">
     {/* LF */}
-    <rect x="8" y="14" width="144" height="156" rx="12" fill="var(--bg)" stroke="var(--border)" />
-    <text x="80" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--muted)" font-weight="600">LF · Linear</text>
-    <circle cx="48" cy="72" r="10" fill="var(--teal)" />
-    <circle cx="112" cy="72" r="10" fill="var(--coral)" />
-    <line x1="48" y1="82" x2="80" y2="118" stroke="var(--muted)" stroke-width="2" />
-    <line x1="112" y1="82" x2="80" y2="118" stroke="var(--muted)" stroke-width="2" />
-    <circle cx="80" cy="126" r="12" fill="var(--surface)" stroke="var(--muted)" stroke-width="2" />
-    <text x="80" y="130" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--text)">+</text>
-    <text x="80" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--muted)">Sums independently</text>
+    <rect x="6" y="10" width="146" height="156" rx="6" fill="var(--surface)" stroke="var(--border)" />
+    <text x="79" y="32" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text)" font-weight="600">LF · Linear</text>
+    <circle cx="48" cy="68" r="6" fill="var(--teal)" />
+    <circle cx="110" cy="68" r="6" fill="var(--coral)" />
+    <line x1="48" y1="74" x2="79" y2="110" stroke="var(--border-strong)" stroke-width="1.4" />
+    <line x1="110" y1="74" x2="79" y2="110" stroke="var(--border-strong)" stroke-width="1.4" />
+    <rect x="67" y="110" width="24" height="22" rx="4" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.2" />
+    <text x="79" y="125" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text)">+</text>
+    <text x="79" y="152" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--muted)">independent sum</text>
 
     {/* NLF */}
-    <rect x="168" y="14" width="144" height="156" rx="12" fill="var(--bg)" stroke="var(--border)" />
-    <text x="240" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ochre)" font-weight="600">NLF · Instant</text>
-    <circle cx="208" cy="72" r="10" fill="var(--teal)" />
-    <circle cx="272" cy="72" r="10" fill="var(--coral)" />
-    <line x1="208" y1="82" x2="240" y2="118" stroke="var(--ochre)" stroke-width="2" />
-    <line x1="272" y1="82" x2="240" y2="118" stroke="var(--ochre)" stroke-width="2" />
-    <circle cx="240" cy="126" r="12" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2" />
-    <text x="240" y="130" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ochre)">f(·)</text>
-    <text x="240" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--muted)">Same step t only</text>
+    <rect x="166" y="10" width="146" height="156" rx="6" fill="var(--surface)" stroke="var(--border)" />
+    <text x="239" y="32" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text)" font-weight="600">NLF · Instant</text>
+    <circle cx="208" cy="68" r="6" fill="var(--teal)" />
+    <circle cx="270" cy="68" r="6" fill="var(--coral)" />
+    <line x1="208" y1="74" x2="239" y2="110" stroke="var(--border-strong)" stroke-width="1.4" />
+    <line x1="270" y1="74" x2="239" y2="110" stroke="var(--border-strong)" stroke-width="1.4" />
+    <rect x="223" y="110" width="32" height="22" rx="4" fill="var(--bg-subtle)" stroke="var(--text-secondary)" stroke-width="1.2" />
+    <text x="239" y="125" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--text)">f(·)</text>
+    <text x="239" y="152" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--muted)">same step t only</text>
 
     {/* NLFw */}
-    <rect x="328" y="14" width="144" height="156" rx="12" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1.5" />
-    <text x="400" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--indigo)" font-weight="700">NLFw · Windowed</text>
-    <rect x="350" y="54" width="100" height="36" rx="8" fill="var(--surface)" stroke="var(--indigo)" stroke-dasharray="3 3" />
-    <circle cx="372" cy="66" r="6" fill="var(--teal)" />
-    <circle cx="394" cy="66" r="6" fill="var(--teal)" />
-    <circle cx="416" cy="66" r="6" fill="var(--teal)" />
-    <circle cx="384" cy="80" r="6" fill="var(--coral)" />
-    <circle cx="406" cy="80" r="6" fill="var(--coral)" />
-    <circle cx="428" cy="80" r="6" fill="var(--coral)" />
-    <line x1="400" y1="90" x2="400" y2="114" stroke="var(--indigo)" stroke-width="2.4" />
-    <circle cx="400" cy="126" r="12" fill="var(--indigo)" />
-    <text x="400" y="130" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="#ffffff">w</text>
-    <text x="400" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--indigo)">Lightweight + temporal</text>
+    <rect x="326" y="10" width="146" height="156" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />
+    <text x="399" y="32" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--accent-text)" font-weight="600">NLFw · Windowed</text>
+    <rect x="351" y="50" width="96" height="36" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-opacity="0.45" stroke-dasharray="2 3" />
+    <circle cx="371" cy="61" r="4.2" fill="var(--teal)" />
+    <circle cx="393" cy="61" r="4.2" fill="var(--teal)" />
+    <circle cx="415" cy="61" r="4.2" fill="var(--teal)" />
+    <circle cx="383" cy="75" r="4.2" fill="var(--coral)" />
+    <circle cx="405" cy="75" r="4.2" fill="var(--coral)" />
+    <circle cx="427" cy="75" r="4.2" fill="var(--coral)" />
+    <line x1="399" y1="86" x2="399" y2="110" stroke="var(--accent)" stroke-width="1.6" />
+    <rect x="383" y="110" width="32" height="22" rx="4" fill="var(--accent)" />
+    <text x="399" y="125" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="#ffffff">f_w</text>
+    <text x="399" y="152" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--accent-text)">local window w</text>
 
     {/* RNN */}
-    <rect x="488" y="14" width="144" height="156" rx="12" fill="var(--bg)" stroke="var(--border)" />
-    <text x="560" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--text)" font-weight="600">Full RNN</text>
-    <circle cx="524" cy="76" r="9" fill="var(--teal)" />
-    <circle cx="596" cy="76" r="9" fill="var(--coral)" />
-    <circle cx="560" cy="122" r="14" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
-    <path d="M573 114 C596 96, 598 144, 574 130" stroke="var(--text)" stroke-width="1.8" fill="none" />
-    <line x1="530" y1="84" x2="552" y2="110" stroke="var(--text)" stroke-width="1.6" />
-    <line x1="590" y1="84" x2="568" y2="110" stroke="var(--text)" stroke-width="1.6" />
-    <text x="560" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--muted)">Flexible, higher cost</text>
+    <rect x="486" y="10" width="148" height="156" rx="6" fill="var(--surface)" stroke="var(--border)" />
+    <text x="560" y="32" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--text)" font-weight="600">Full RNN</text>
+    <circle cx="526" cy="68" r="6" fill="var(--teal)" />
+    <circle cx="594" cy="68" r="6" fill="var(--coral)" />
+    <line x1="529" y1="74" x2="552" y2="110" stroke="var(--border-strong)" stroke-width="1.4" />
+    <line x1="591" y1="74" x2="568" y2="110" stroke="var(--border-strong)" stroke-width="1.4" />
+    <rect x="544" y="110" width="32" height="22" rx="4" fill="var(--bg-subtle)" stroke="var(--text)" stroke-width="1.2" />
+    <text x="560" y="125" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--text)">h_t</text>
+    <path d="M576 116 C596 104, 596 138, 576 126" stroke="var(--text-secondary)" stroke-width="1.3" fill="none" />
+    <text x="560" y="152" text-anchor="middle" font-size="9.5" font-family="var(--font-mono)" fill="var(--muted)">full recurrence</text>
   </svg>
-  <figcaption style="font-size:0.82rem;color:var(--muted);margin-top:0.65rem;">
-    Four ways to combine two sensory channels (<span style="color:var(--teal);font-weight:600;">Channel 1</span> and <span style="color:var(--coral);font-weight:600;">Channel 2</span>). Adding a short sliding window (<strong>NLFw</strong>) captures temporal burst coincidence without the full parameter overhead of unconstrained recurrence.
+  <figcaption style="font-size:0.8rem;color:var(--muted);margin-top:0.65rem;">
+    Four strategies for combining two sensory streams (<span style="color:var(--teal);font-weight:600;">x₁</span> and <span style="color:var(--coral);font-weight:600;">x₂</span>). Adding a short sliding window (<strong>NLFw</strong>) captures temporal burst coincidence without the parameter overhead of unconstrained recurrence.
   </figcaption>
 </figure>
 

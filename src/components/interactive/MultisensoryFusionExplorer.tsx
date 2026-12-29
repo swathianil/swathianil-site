@@ -201,7 +201,7 @@ export default function MultisensoryFusionExplorer() {
           <button
             key={key}
             type="button"
-            class="toy-btn"
+            class="ctrl-btn"
             data-active={mode === key ? 'true' : 'false'}
             onClick={() => setMode(key)}
           >
