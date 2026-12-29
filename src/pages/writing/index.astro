@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import VisualThumb from '../../components/VisualThumb.astro';
 import { withBase } from '../../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -13,33 +14,41 @@ const formatDate = (date: Date) =>
 
 <BaseLayout
   title="Writing"
-  description="Paper explainers, engineering notes, and interactive explorations of reinforcement learning and computational neuroscience."
+  description="Visual paper explainers, modelling notes, and interactive explorations of reinforcement learning and neural computation."
 >
   <section>
+    <span class="section-eyebrow">Visual Essays &amp; Interactive Notes</span>
     <h1>Writing</h1>
     <p class="hero-lead">
-      Paper walkthroughs, modelling notes, and interactive figures for exploring reinforcement
-      learning and neural computation directly in the browser.
+      Intuition-first paper walkthroughs and interactive browser simulations for exploring
+      multisensory fusion, reinforcement learning, and neural dynamics.
     </p>
 
-    <div>
+    <div class="essay-grid">
       {
         posts.map((post) => (
-          <article class="post-row">
-            <div class="post-row-top">
-              <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
-                {post.data.title}
-              </a>
-              <span class="post-date">{formatDate(post.data.date)}</span>
-            </div>
-            <p class="card-desc" style="margin: 0.25rem 0 0.5rem;">{post.data.description}</p>
-            <div class="tag-row">
-              <span class:list={['tag', { accent: post.data.hasInteractive }]}>
-                {post.data.kind}
-              </span>
-              {post.data.tags.map((tag) => (
-                <span class="tag">{tag}</span>
-              ))}
+          <article class="card">
+            <a class="card-visual" href={withBase(`/writing/${post.id}`)} aria-label={post.data.title}>
+              <VisualThumb kind={post.data.visual} label={post.data.title} />
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{formatDate(post.data.date)}</span>
+                <span>·</span>
+                <span style="color: var(--coral);">{post.data.kind}</span>
+              </div>
+              <h3>
+                <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
+                  {post.data.title}
+                </a>
+              </h3>
+              <p class="card-desc">{post.data.description}</p>
+              <div class="tag-row">
+                {post.data.hasInteractive && <span class="tag teal">Interactive Figure</span>}
+                {post.data.tags.map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
             </div>
           </article>
         ))

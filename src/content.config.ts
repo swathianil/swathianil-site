@@ -1,6 +1,8 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const visualKind = z.enum(['multisensory', 'bandit', 'rtms', 'geospatial', 'semantic']);
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: z.object({
@@ -10,6 +12,7 @@ const projects = defineCollection({
     year: z.string(),
     role: z.string(),
     stack: z.array(z.string()),
+    visual: visualKind.default('multisensory'),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     repoUrl: z.string().url().optional(),
@@ -27,7 +30,8 @@ const writing = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
-    kind: z.enum(['Explainer', 'Research Note', 'Interactive', 'Engineering']).default('Research Note'),
+    kind: z.enum(['Visual Explainer', 'Interactive Essay', 'Research Note', 'Engineering']).default('Visual Explainer'),
+    visual: visualKind.default('multisensory'),
     featured: z.boolean().default(false),
     hasMath: z.boolean().default(false),
     hasInteractive: z.boolean().default(false),

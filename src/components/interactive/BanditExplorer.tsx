@@ -201,7 +201,7 @@ export default function BanditExplorer() {
           x2={width - pad.right}
           y1={yScale(p1)}
           y2={yScale(p1)}
-          stroke="var(--accent)"
+          stroke="var(--teal)"
           stroke-opacity="0.35"
           stroke-dasharray="4 4"
         />
@@ -210,14 +210,14 @@ export default function BanditExplorer() {
           x2={width - pad.right}
           y1={yScale(p2)}
           y2={yScale(p2)}
-          stroke="var(--warm)"
+          stroke="var(--coral)"
           stroke-opacity="0.35"
           stroke-dasharray="4 4"
         />
 
         {/* Q-value trajectories */}
-        <path d={pathQ1} fill="none" stroke="var(--accent)" stroke-width="2.4" />
-        <path d={pathQ2} fill="none" stroke="var(--warm)" stroke-width="2.4" />
+        <path d={pathQ1} fill="none" stroke="var(--teal)" stroke-width="2.6" />
+        <path d={pathQ2} fill="none" stroke="var(--coral)" stroke-width="2.6" />
 
         {/* Trial-by-trial choice/reward dots along the bottom strip */}
         {data.map((d) => (
@@ -225,19 +225,19 @@ export default function BanditExplorer() {
             key={d.trial}
             cx={xScale(d.trial)}
             cy={d.choice === 1 ? height - 16 : height - 8}
-            r={d.reward ? 2.5 : 1.7}
-            fill={d.choice === 1 ? 'var(--accent)' : 'var(--warm)'}
+            r={d.reward ? 2.6 : 1.7}
+            fill={d.choice === 1 ? 'var(--teal)' : 'var(--coral)'}
             fill-opacity={d.reward ? 0.95 : 0.25}
           />
         ))}
 
         {/* Legend */}
         <g transform={`translate(${pad.left + 8}, ${pad.top + 4})`}>
-          <line x1="0" x2="14" y1="0" y2="0" stroke="var(--accent)" stroke-width="2.5" />
+          <line x1="0" x2="14" y1="0" y2="0" stroke="var(--teal)" stroke-width="2.5" />
           <text x="20" y="4" font-size="11" fill="var(--text-secondary)" font-family="var(--font-mono)">
             Q₁(t) [true {p1.toFixed(2)}]
           </text>
-          <line x1="160" x2="174" y1="0" y2="0" stroke="var(--warm)" stroke-width="2.5" />
+          <line x1="160" x2="174" y1="0" y2="0" stroke="var(--coral)" stroke-width="2.5" />
           <text x="180" y="4" font-size="11" fill="var(--text-secondary)" font-family="var(--font-mono)">
             Q₂(t) [true {p2.toFixed(2)}]
           </text>

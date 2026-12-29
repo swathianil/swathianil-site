@@ -8,10 +8,7 @@ interface Props {
   description?: string;
 }
 
-const {
-  title,
-  description = PROFILE.tagline,
-} = Astro.props;
+const { title, description = PROFILE.tagline } = Astro.props;
 
 const pageTitle = title ? `${title} · ${PROFILE.name}` : `${PROFILE.name} — ${PROFILE.role}`;
 const pathname = Astro.url.pathname;
@@ -36,6 +33,12 @@ const navItems = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <slot name="head" />
     <script is:inline>
       (() => {
@@ -49,7 +52,10 @@ const navItems = [
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={withBase('/')}>{PROFILE.name}</a>
+        <a class="brand" href={withBase('/')}>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>{PROFILE.name}</span>
+        </a>
         <div class="nav-wrap">
           <nav aria-label="Primary">
             <ul class="nav-links">
@@ -72,7 +78,7 @@ const navItems = [
             class="theme-toggle"
             type="button"
             aria-label="Toggle light and dark theme"
-            title="Toggle theme"
+            title="Toggle light/dark theme"
           >
             ◐
           </button>
@@ -91,6 +97,8 @@ const navItems = [
         <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}</span>
         <span>
           <a href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {' · '}
+          <a href="https://www.linkedin.com/in/swathi-anillink" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           {' · '}
           <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">ORCID</a>
           {' · '}

@@ -16,24 +16,31 @@ const abstractsAndManuscripts = PUBLICATIONS.filter(
   description="Peer-reviewed journal articles, conference proceedings, and abstracts by Swathi Anil."
 >
   <section>
+    <span class="section-eyebrow">Academic Record</span>
     <h1>Publications</h1>
     <p class="hero-lead">
       Peer-reviewed papers across computational neuroscience, deep learning, brain stimulation, and
-      semantic publishing. Full record also maintained on{' '}
+      FAIR semantic publishing. Full record maintained on{' '}
       <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">
         ORCID ↗
       </a>.
     </p>
 
-    <div class="section-header" style="margin-top: 2rem;">
-      <h2>Journal Articles &amp; Conference Proceedings</h2>
+    <div class="section-header" style="margin-top: 2.25rem;">
+      <div>
+        <span class="section-eyebrow">Peer-Reviewed</span>
+        <h2>Journal Articles &amp; Conference Proceedings</h2>
+      </div>
     </div>
     <div class="stack-list">
       {peerReviewed.map((pub) => <PublicationCard pub={pub} />)}
     </div>
 
-    <div class="section-header" style="margin-top: 2.5rem;">
-      <h2>Published Abstracts &amp; Manuscripts</h2>
+    <div class="section-header" style="margin-top: 2.75rem;">
+      <div>
+        <span class="section-eyebrow">Abstracts &amp; Working Papers</span>
+        <h2>Published Abstracts &amp; Manuscripts</h2>
+      </div>
     </div>
     <div class="stack-list">
       {abstractsAndManuscripts.map((pub) => <PublicationCard pub={pub} />)}

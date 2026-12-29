@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationCard from '../components/PublicationCard.astro';
+import VisualThumb from '../components/VisualThumb.astro';
+import HeroSignalToy from '../components/interactive/HeroSignalToy.tsx';
 import { PROFILE, FOCUS_AREAS } from '../data/profile';
 import { PUBLICATIONS } from '../data/publications';
 import { withBase } from '../lib/url';
@@ -15,7 +17,7 @@ const featuredPubs = PUBLICATIONS.filter((p) => p.featured);
 
 const posts = (await getCollection('writing'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 4);
+  .slice(0, 2);
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
@@ -23,23 +25,99 @@ const formatDate = (date: Date) =>
 
 <BaseLayout>
   <section aria-label="Introduction">
-    <div class="hero-kicker">{PROFILE.affiliation} · {PROFILE.location}</div>
-    <h1>{PROFILE.name}</h1>
-    <p class="hero-lead">{PROFILE.tagline}</p>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <span class="hero-kicker-dot" aria-hidden="true"></span>
+          <span>Postdoctoral Research Fellow · UCL · London</span>
+        </div>
 
-    <div class="pill-row">
-      <a class="pill-link primary" href={withBase('/projects')}>Explore projects</a>
-      <a class="pill-link" href={withBase('/publications')}>Publications</a>
-      {
-        PROFILE.links.map((link) => (
+        <h1>
+          Machine learning &amp;{' '}
+          <span class="hero-highlight">computational neuroscience</span>, explained visually.
+        </h1>
+
+        <p class="hero-lead">
+          I'm <strong>{PROFILE.name}</strong> — building probabilistic reinforcement-learning models,
+          deep neural networks, and scalable Python workflows to study decision-making, multimodal
+          fusion, and biological computation.
+        </p>
+
+        <div class="pill-row">
+          <a class="pill-link primary" href={withBase('/writing/fusing-multisensory-signals-notes')}>
+            Read visual explainer →
+          </a>
+          <a class="pill-link" href={withBase('/projects')}>Projects</a>
+          <a class="pill-link" href={withBase('/publications')}>Publications</a>
+          <a class="pill-link" href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
           <a
             class="pill-link"
-            href={link.href}
-            target={link.external ? '_blank' : undefined}
-            rel={link.external ? 'noopener noreferrer' : undefined}
+            href="https://www.linkedin.com/in/swathi-anillink"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {link.label}{link.external ? ' ↗' : ''}
+            LinkedIn ↗
           </a>
+        </div>
+      </div>
+
+      <HeroSignalToy client:load />
+    </div>
+
+    <div class="proof-strip" aria-label="Selected highlights">
+      <div class="proof-tile">
+        <span class="proof-num">2× First-Author</span>
+        <span class="proof-label"><em>PLOS Computational Biology</em> (2023 &amp; 2025) + Springer LNCS</span>
+      </div>
+      <div class="proof-tile">
+        <span class="proof-num">10M+ Evals</span>
+        <span class="proof-label">Numba &amp; Optuna RL likelihood workflows across ~10k-participant cohorts</span>
+      </div>
+      <div class="proof-tile">
+        <span class="proof-num">UCL · Imperial · Freiburg</span>
+        <span class="proof-label">Research &amp; applied ML across computational psychiatry, PyTorch &amp; geospatial CV</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="featured-writing-heading">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Interactive Visual Essays</span>
+        <h2 id="featured-writing-heading">Explainers &amp; Live Models</h2>
+      </div>
+      <a class="section-more" href={withBase('/writing')}>All writing →</a>
+    </div>
+
+    <div class="essay-grid">
+      {
+        posts.map((post) => (
+          <article class="card">
+            <a class="card-visual" href={withBase(`/writing/${post.id}`)} aria-label={post.data.title}>
+              <VisualThumb kind={post.data.visual} label={post.data.title} />
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{formatDate(post.data.date)}</span>
+                <span>·</span>
+                <span style="color: var(--coral);">{post.data.kind}</span>
+              </div>
+              <h3>
+                <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
+                  {post.data.title}
+                </a>
+              </h3>
+              <p class="card-desc">{post.data.description}</p>
+              <div class="tag-row">
+                {post.data.hasInteractive && <span class="tag teal">Interactive Figure</span>}
+                {post.data.tags.slice(0, 3).map((tag) => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+            </div>
+          </article>
         ))
       }
     </div>
@@ -47,7 +125,10 @@ const formatDate = (date: Date) =>
 
   <section aria-labelledby="featured-projects-heading">
     <div class="section-header">
-      <h2 id="featured-projects-heading">Selected Projects</h2>
+      <div>
+        <span class="section-eyebrow">Case Studies &amp; Code</span>
+        <h2 id="featured-projects-heading">Selected Projects</h2>
+      </div>
       <a class="section-more" href={withBase('/projects')}>All projects →</a>
     </div>
 
@@ -55,21 +136,26 @@ const formatDate = (date: Date) =>
       {
         projects.map((project) => (
           <article class="card">
-            <div class="card-meta">
-              <span>{project.data.year}</span>
-              <span>·</span>
-              <span>{project.data.role}</span>
-            </div>
-            <h3>
-              <a class="card-title-link" href={withBase(`/projects/${project.id}`)}>
-                {project.data.title}
-              </a>
-            </h3>
-            <p class="card-desc">{project.data.summary}</p>
-            <div class="tag-row">
-              {project.data.stack.slice(0, 4).map((tech) => (
-                <span class="tag">{tech}</span>
-              ))}
+            <a class="card-visual" href={withBase(`/projects/${project.id}`)} aria-label={project.data.title}>
+              <VisualThumb kind={project.data.visual} label={project.data.title} />
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{project.data.year}</span>
+                <span>·</span>
+                <span>{project.data.role}</span>
+              </div>
+              <h3>
+                <a class="card-title-link" href={withBase(`/projects/${project.id}`)}>
+                  {project.data.title}
+                </a>
+              </h3>
+              <p class="card-desc">{project.data.summary}</p>
+              <div class="tag-row">
+                {project.data.stack.slice(0, 4).map((tech) => (
+                  <span class="tag">{tech}</span>
+                ))}
+              </div>
             </div>
           </article>
         ))
@@ -79,7 +165,10 @@ const formatDate = (date: Date) =>
 
   <section aria-labelledby="selected-pubs-heading">
     <div class="section-header">
-      <h2 id="selected-pubs-heading">Selected Publications</h2>
+      <div>
+        <span class="section-eyebrow">Peer-Reviewed Research</span>
+        <h2 id="selected-pubs-heading">Selected Publications</h2>
+      </div>
       <a class="section-more" href={withBase('/publications')}>Full list ({PUBLICATIONS.length}) →</a>
     </div>
 
@@ -88,49 +177,21 @@ const formatDate = (date: Date) =>
     </div>
   </section>
 
-  <section aria-labelledby="recent-writing-heading">
-    <div class="section-header">
-      <h2 id="recent-writing-heading">Writing &amp; Interactive Notes</h2>
-      <a class="section-more" href={withBase('/writing')}>All posts →</a>
-    </div>
-
-    <div>
-      {
-        posts.map((post) => (
-          <article class="post-row">
-            <div class="post-row-top">
-              <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
-                {post.data.title}
-              </a>
-              <span class="post-date">{formatDate(post.data.date)}</span>
-            </div>
-            <p class="card-desc" style="margin: 0.2rem 0 0.45rem;">{post.data.description}</p>
-            <div class="tag-row">
-              <span class:list={['tag', { accent: post.data.hasInteractive }]}>
-                {post.data.kind}
-              </span>
-              {post.data.tags.slice(0, 3).map((tag) => (
-                <span class="tag">{tag}</span>
-              ))}
-            </div>
-          </article>
-        ))
-      }
-    </div>
-  </section>
-
   <section aria-labelledby="focus-heading">
     <div class="section-header">
-      <h2 id="focus-heading">Technical Focus</h2>
-      <a class="section-more" href={withBase('/about')}>Experience &amp; CV →</a>
+      <div>
+        <span class="section-eyebrow">Core Capabilities</span>
+        <h2 id="focus-heading">Technical Stack</h2>
+      </div>
+      <a class="section-more" href={withBase('/about')}>Experience &amp; background →</a>
     </div>
 
-    <div class="stack-list">
+    <div class="focus-grid">
       {
         FOCUS_AREAS.map((area) => (
-          <div style="font-size: 0.93rem;">
-            <strong style="color: var(--text);">{area.title}:</strong>{' '}
-            <span style="color: var(--text-secondary);">{area.items}</span>
+          <div class="focus-card">
+            <h3>{area.title}</h3>
+            <p>{area.items}</p>
           </div>
         ))
       }

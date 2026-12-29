@@ -1,6 +1,7 @@
 ---
 import type { Publication } from '../data/publications';
 import { CATEGORY_LABELS } from '../data/publications';
+import VisualThumb from './VisualThumb.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -9,70 +10,88 @@ interface Props {
 }
 
 const { pub, compact = false } = Astro.props;
+const hasThumb = Boolean(pub.visual);
 ---
 
-<article class="pub-item" data-category={pub.category}>
-  <div class="card-meta">
-    <span>{pub.year}</span>
-    <span>·</span>
-    <span>{CATEGORY_LABELS[pub.category]}</span>
-  </div>
+<article class:list={['pub-item', { 'no-thumb': !hasThumb }]} data-category={pub.category}>
+  {
+    pub.visual && (
+      <div class="pub-thumb" aria-hidden="true">
+        <VisualThumb kind={pub.visual} />
+      </div>
+    )
+  }
 
-  <div class="pub-title">
-    {
-      pub.url ? (
-        <a href={pub.url} target="_blank" rel="noopener noreferrer" style="color: inherit;">
-          {pub.title}
-        </a>
-      ) : (
-        pub.title
-      )
-    }
-  </div>
+  <div>
+    <div class="card-meta">
+      <span>{pub.year}</span>
+      <span>·</span>
+      <span>{CATEGORY_LABELS[pub.category]}</span>
+    </div>
 
-  <div class="pub-authors">
-    {
-      pub.authors.map((author, index) => (
-        <>
-          {author === pub.highlightAuthor ? <strong>{author}</strong> : author}
-          {index < pub.authors.length - 1 ? ', ' : ''}
-        </>
-      ))
-    }
-  </div>
+    <div class="pub-title">
+      {
+        pub.url ? (
+          <a href={pub.url} target="_blank" rel="noopener noreferrer" style="color: inherit;">
+            {pub.title}
+          </a>
+        ) : (
+          pub.title
+        )
+      }
+    </div>
 
-  <div class="pub-venue">{pub.venue}</div>
+    <div class="pub-authors">
+      {
+        pub.authors.map((author, index) => (
+          <>
+            {author === pub.highlightAuthor ? <strong>{author}</strong> : author}
+            {index < pub.authors.length - 1 ? ', ' : ''}
+          </>
+        ))
+      }
+    </div>
 
-  {!compact && <p class="pub-summary">{pub.summary}</p>}
+    <div class="pub-venue">{pub.venue}</div>
 
-  <div class="pub-actions">
-    {
-      pub.url && (
-        <a class="mini-btn" href={pub.url} target="_blank" rel="noopener noreferrer">
-          Paper / DOI ↗
-        </a>
-      )
-    }
-    {
-      pub.codeUrl && (
-        <a class="mini-btn" href={pub.codeUrl} target="_blank" rel="noopener noreferrer">
-          Code ↗
-        </a>
-      )
-    }
-    {
-      pub.projectSlug && (
-        <a class="mini-btn" href={withBase(`/projects/${pub.projectSlug}`)}>
-          Project notes →
-        </a>
-      )
-    }
-    {
-      pub.bibtex && (
-        <button class="mini-btn" type="button" data-copy-bibtex={pub.bibtex}>
-          Copy BibTeX
-        </button>
-      )
-    }
+    {!compact && <p class="pub-summary">{pub.summary}</p>}
+
+    <div class="pub-actions">
+      {
+        pub.writingSlug && (
+          <a class="mini-btn accent-btn" href={withBase(`/writing/${pub.writingSlug}`)}>
+            Interactive explainer →
+          </a>
+        )
+      }
+      {
+        pub.url && (
+          <a class="mini-btn" href={pub.url} target="_blank" rel="noopener noreferrer">
+            Paper / DOI ↗
+          </a>
+        )
+      }
+      {
+        pub.codeUrl && (
+          <a class="mini-btn" href={pub.codeUrl} target="_blank" rel="noopener noreferrer">
+            Code ↗
+          </a>
+        )
+      }
+      {
+        pub.projectSlug && !pub.writingSlug && (
+          <a class="mini-btn" href={withBase(`/projects/${pub.projectSlug}`)}>
+            Case study →
+          </a>
+        )
+      }
+      {
+        pub.bibtex && (
+          <button class="mini-btn" type="button" data-copy-bibtex={pub.bibtex}>
+            Copy BibTeX
+          </button>
+        )
+      }
+    </div>
   </div>
 </article>

@@ -1,35 +1,140 @@
 ---
-title: "Paper Notes: Fusing Multisensory Signals Across Channels and Time"
-description: "A concise, plain-English walkthrough of our PLOS Computational Biology (2025) paper on temporal multisensory integration in recurrent and lightweight neural architectures."
+title: "Fusing Multisensory Signals Across Channels and Time"
+description: "An intuition-first visual walkthrough of our PLOS Computational Biology (2025) paper: why naturalistic sensory bursts break naive fusion, and how lightweight sliding-window models match full RNNs."
 date: 2025-06-20
-kind: "Explainer"
-tags: ["Multisensory", "PyTorch", "RNNs", "Paper Explainer"]
+kind: "Visual Explainer"
+visual: "multisensory"
+tags: ["Multisensory AI", "PyTorch", "RNNs", "PLOS Comp Biol"]
 featured: true
-hasMath: false
-hasInteractive: false
+hasMath: true
+hasInteractive: true
 relatedPaperUrl: "https://doi.org/10.1371/journal.pcbi.1013125"
 relatedCodeUrl: "https://github.com/swathianil/Temporal_Nonlinear_fusion"
 ---
 
-*This is a starter companion post for your 2025 **PLOS Computational Biology** paper — ready to expand with your own diagrams, intuitive explanations, and interactive result plots.*
+import MultisensoryFusionExplorer from '../../components/interactive/MultisensoryFusionExplorer.tsx';
 
-## Why This Question Matters
+Imagine standing by a busy street at dusk trying to spot whether a cyclist is approaching. You hear a faint metallic click in your **auditory channel** and catch a brief flicker of light in your **visual channel**. Neither cue alone is strong enough to trust — background noise is everywhere — and the two cues rarely arrive in the exact same millisecond.
 
-Real-world sensory signals rarely arrive cleanly or synchronously. Whether an animal is localising a sound in noise or a multimodal model is combining asynchronous sensor streams, the core computational challenge is the same: **when and how should information be combined across channels and across time?**
+Both biological brains and multimodal AI systems face this exact problem every second: **how do you combine noisy signals across multiple channels *and* across time without throwing away temporal structure — or paying for an unnecessarily heavy architecture?**
 
-## Core Approach
+In our paper [*Fusing multisensory signals across channels and time*](https://doi.org/10.1371/journal.pcbi.1013125) (*PLOS Computational Biology*, 2025, with Dan F. M. Goodman and Marcus Ghosh at Imperial College London), we built a naturalistic temporal detection benchmark and compared four families of fusion models — from simple linear rules up to full PyTorch recurrent neural networks (RNNs).
 
-In our study (*Anil, Goodman, & Ghosh, 2025*), we designed a naturalistic temporal multisensory task and systematically compared:
+---
 
-1. **Full recurrent neural networks (RNNs)** trained end-to-end in PyTorch,
-2. **Spiking neural network** baselines, and
-3. **Lightweight spatiotemporal fusion architectures** that separate temporal filtering from cross-channel nonlinear integration.
+## 1. Why Real-World Signals Aren't Independent Snapshots
 
-## Key Takeaway
+Many classic multisensory models treat each time step as an independent coin flip: look at channel 1 and channel 2 at time $t$, combine them, and move on.
 
-A lightweight spatiotemporal fusion architecture achieves performance comparable to full RNNs on temporal multisensory integration — suggesting that you do not always need unconstrained recurrence to capture rich temporal cross-channel interactions.
+Real environments don't behave like independent snapshots. Natural signals unfold in **temporal bursts** (for instance, Lévy-flight or burst-length trajectories) where a meaningful event persists over several consecutive steps, often with slight **asynchrony ($\Delta t$)** between sensory channels.
 
-## Next Additions You Can Drop In Here
+<figure class="interactive-card" style="padding: 1rem 1.1rem;">
+  <svg viewBox="0 0 640 185" fill="none" style="width:100%;height:auto;display:block;" role="img" aria-label="Architecture comparison: LF, NLF, NLFw, and RNN">
+    {/* LF */}
+    <rect x="8" y="14" width="144" height="156" rx="12" fill="var(--bg)" stroke="var(--border)" />
+    <text x="80" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--muted)" font-weight="600">LF · Linear</text>
+    <circle cx="48" cy="72" r="10" fill="var(--teal)" />
+    <circle cx="112" cy="72" r="10" fill="var(--coral)" />
+    <line x1="48" y1="82" x2="80" y2="118" stroke="var(--muted)" stroke-width="2" />
+    <line x1="112" y1="82" x2="80" y2="118" stroke="var(--muted)" stroke-width="2" />
+    <circle cx="80" cy="126" r="12" fill="var(--surface)" stroke="var(--muted)" stroke-width="2" />
+    <text x="80" y="130" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--text)">+</text>
+    <text x="80" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--muted)">Sums independently</text>
 
-- Export 1–2 crisp SVG diagrams of the task structure and architecture comparison into `public/images/`.
-- Optionally embed an interactive Preact/Observable Plot figure comparing accuracy vs. parameter count across noise regimes.
+    {/* NLF */}
+    <rect x="168" y="14" width="144" height="156" rx="12" fill="var(--bg)" stroke="var(--border)" />
+    <text x="240" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ochre)" font-weight="600">NLF · Instant</text>
+    <circle cx="208" cy="72" r="10" fill="var(--teal)" />
+    <circle cx="272" cy="72" r="10" fill="var(--coral)" />
+    <line x1="208" y1="82" x2="240" y2="118" stroke="var(--ochre)" stroke-width="2" />
+    <line x1="272" y1="82" x2="240" y2="118" stroke="var(--ochre)" stroke-width="2" />
+    <circle cx="240" cy="126" r="12" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="2" />
+    <text x="240" y="130" text-anchor="middle" font-size="11" font-family="var(--font-mono)" fill="var(--ochre)">f(·)</text>
+    <text x="240" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--muted)">Same step t only</text>
+
+    {/* NLFw */}
+    <rect x="328" y="14" width="144" height="156" rx="12" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1.5" />
+    <text x="400" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--indigo)" font-weight="700">NLFw · Windowed</text>
+    <rect x="350" y="54" width="100" height="36" rx="8" fill="var(--surface)" stroke="var(--indigo)" stroke-dasharray="3 3" />
+    <circle cx="372" cy="66" r="6" fill="var(--teal)" />
+    <circle cx="394" cy="66" r="6" fill="var(--teal)" />
+    <circle cx="416" cy="66" r="6" fill="var(--teal)" />
+    <circle cx="384" cy="80" r="6" fill="var(--coral)" />
+    <circle cx="406" cy="80" r="6" fill="var(--coral)" />
+    <circle cx="428" cy="80" r="6" fill="var(--coral)" />
+    <line x1="400" y1="90" x2="400" y2="114" stroke="var(--indigo)" stroke-width="2.4" />
+    <circle cx="400" cy="126" r="12" fill="var(--indigo)" />
+    <text x="400" y="130" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="#ffffff">w</text>
+    <text x="400" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--indigo)">Lightweight + temporal</text>
+
+    {/* RNN */}
+    <rect x="488" y="14" width="144" height="156" rx="12" fill="var(--bg)" stroke="var(--border)" />
+    <text x="560" y="36" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--text)" font-weight="600">Full RNN</text>
+    <circle cx="524" cy="76" r="9" fill="var(--teal)" />
+    <circle cx="596" cy="76" r="9" fill="var(--coral)" />
+    <circle cx="560" cy="122" r="14" fill="var(--surface)" stroke="var(--text)" stroke-width="2" />
+    <path d="M573 114 C596 96, 598 144, 574 130" stroke="var(--text)" stroke-width="1.8" fill="none" />
+    <line x1="530" y1="84" x2="552" y2="110" stroke="var(--text)" stroke-width="1.6" />
+    <line x1="590" y1="84" x2="568" y2="110" stroke="var(--text)" stroke-width="1.6" />
+    <text x="560" y="158" text-anchor="middle" font-size="10" font-family="var(--font-sans)" fill="var(--muted)">Flexible, higher cost</text>
+  </svg>
+  <figcaption style="font-size:0.82rem;color:var(--muted);margin-top:0.65rem;">
+    Four ways to combine two sensory channels (<span style="color:var(--teal);font-weight:600;">Channel 1</span> and <span style="color:var(--coral);font-weight:600;">Channel 2</span>). Adding a short sliding window (<strong>NLFw</strong>) captures temporal burst coincidence without the full parameter overhead of unconstrained recurrence.
+  </figcaption>
+</figure>
+
+---
+
+## 2. The Four Fusion Strategies
+
+Notice how each architecture makes a different bet on where useful information lives:
+
+1. **Linear Fusion (`LF`)** sums evidence across channels independently:
+   $$
+   s_{\text{LF}}(t) = w_1 x_1(t) + w_2 x_2(t)
+   $$
+   It is cheap and clean, but a loud noise spike in *one* channel looks just as convincing as moderate agreement across *both* channels.
+2. **Instantaneous Nonlinear Fusion (`NLF`)** introduces a cross-channel nonlinearity at the same time step $t$:
+   $$
+   s_{\text{NLF}}(t) = f\bigl(x_1(t),\, x_2(t)\bigr)
+   $$
+   This rewards simultaneous agreement — but if channel 2 lags channel 1 by even 1–2 steps, instantaneous coincidence vanishes.
+3. **Sliding-Window Nonlinear Fusion (`NLFw`)** pools local temporal evidence across a compact window $w$ before (and while) applying nonlinear cross-channel fusion:
+   $$
+   s_{\text{NLFw}}(t) = f_w\bigl(x_1(t-\tau : t+\tau),\, x_2(t-\tau : t+\tau)\bigr)
+   $$
+   It directly exploits burst persistence *and* tolerates small cross-channel delays.
+4. **Recurrent Neural Networks (`RNN`)** maintain an unrestricted hidden state $h_t = \phi(W_h h_{t-1} + W_x x_t)$, able to learn arbitrary temporal dynamics at higher training and interpretability cost.
+
+---
+
+## 3. Play With the Intuition Live
+
+Explore how **burst length**, **cross-channel lag ($\Delta t$)**, and **noise ($\sigma$)** change which fusion rule wins. Drag the sliders below and compare the three detector traces against the shaded ground-truth bursts:
+
+<MultisensoryFusionExplorer client:visible />
+
+### Three Quick Experiments to Try Above
+
+- **Test 1 — Add a slight delay ($\Delta t = 2$, $L = 6$):** Watch the ochre **NLF** curve lose sharpness where the two channels no longer line up on the exact same step, while indigo **NLFw** cleanly bridges the lag.
+- **Test 2 — Crank up background noise ($\sigma = 0.75$):** Notice how dashed **LF** gets drowned in single-channel noise spikes, whereas **NLFw** suppresses uncorroborated noise and isolates the real bursts.
+- **Test 3 — Shrink bursts to isolated spikes ($L = 1$, $\Delta t = 0$, $w = 1$):** When temporal structure disappears, the advantage of windowing vanishes — matching the exact regime where classic instantaneous models suffice.
+
+---
+
+## 4. What We Found in Full PyTorch Benchmarks
+
+Across systematic PyTorch benchmarks comparing linear fusion, instantaneous nonlinear fusion, sliding-window nonlinear fusion (`NLFw`), spiking architectures, and full RNNs on variable-burst-length detection tasks:
+
+<div class="callout-box">
+  <strong>Core Takeaway:</strong> Lightweight spatiotemporal fusion (<strong>NLFw</strong>) performs comparably to full recurrent neural networks whenever the task's temporal structure fits within a compact integration window — showing that you do not always need unconstrained recurrence to get strong multimodal temporal integration.
+</div>
+
+From an applied ML perspective, that is a useful architectural principle beyond neuroscience: **before reaching for a black-box recurrent or high-parameter sequence model, check the characteristic timescale of your cross-channel correlations.** A structured, lightweight temporal window can capture most of the accuracy while remaining fast, data-efficient, and interpretable.
+
+---
+
+## Citation & Reproducible Code
+
+- **Paper:** Anil S, Goodman DFM, Ghosh M (2025). *Fusing multisensory signals across channels and time.* *PLOS Computational Biology*, 21(6): e1013125. [doi.org/10.1371/journal.pcbi.1013125](https://doi.org/10.1371/journal.pcbi.1013125)
+- **Codebase:** [github.com/swathianil/Temporal_Nonlinear_fusion](https://github.com/swathianil/Temporal_Nonlinear_fusion) (`PyTorch`, `CUDA`, `Optuna`)
