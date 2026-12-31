@@ -19,45 +19,90 @@ const posts = (await getCollection('writing'))
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
 
-const heroImages = [
+const atmosphericImages = [
+  {
+    id: 'misty_highlands',
+    num: '01',
+    name: 'Misty Highland Ridges',
+    subtitle: 'Blue-hour layered ridges dissolving into silver-slate mist & warm dusk glow',
+    src: withBase('/preview/misty_highlands.webp'),
+  },
+  {
+    id: 'aurora_waters',
+    num: '02',
+    name: 'Quiet Fjord Aurora',
+    subtitle: 'Muted mineral-teal aurora mirrored on obsidian water — signal emerging in noise',
+    src: withBase('/preview/aurora_waters.webp'),
+  },
+  {
+    id: 'storm_horizon',
+    num: '03',
+    name: 'Atlantic Dusk Horizon',
+    subtitle: 'Painterly slate-charcoal swells & soft crepuscular light breaking through cloud',
+    src: withBase('/preview/storm_horizon.webp'),
+  },
+  {
+    id: 'biolum_surf',
+    num: '04',
+    name: 'Bioluminescent Swell',
+    subtitle: 'Subtle organic sea-glass filaments beneath midnight swells — living neural light',
+    src: withBase('/preview/biolum_surf.webp'),
+  },
+  {
+    id: 'forest_canopy_fog',
+    num: '05',
+    name: 'Dawn Mist Forest Canopy',
+    subtitle: 'Dark emerald crowns emerging through pearl morning mist & warm dawn ridges',
+    src: withBase('/preview/forest_canopy_fog.webp'),
+  },
+  {
+    id: 'saltflat_twilight',
+    num: '06',
+    name: 'Mirror Salt Flat at Dusk',
+    subtitle: 'Minimal twilight horizon & fine hexagonal mineral reflections — calm state space',
+    src: withBase('/preview/saltflat_twilight.webp'),
+  },
+];
+
+const earthImages = [
   {
     id: 'delta',
-    num: '01',
+    num: '07',
     name: 'Aerial River Delta & Grid',
-    subtitle: 'Current favourite — emerald lagoon, dendritic creeks & land parcels',
+    subtitle: 'Emerald lagoon, dendritic creeks & land parcels',
     src: withBase('/preview/delta.webp'),
   },
   {
     id: 'glacial_braids',
-    num: '02',
+    num: '08',
     name: 'Icelandic Glacial Braids',
-    subtitle: 'Mineral-teal & ochre braided river filaments across dark volcanic basalt',
+    subtitle: 'Mineral-teal & ochre braided river filaments across volcanic basalt',
     src: withBase('/preview/glacial_braids.webp'),
   },
   {
     id: 'tidal_tree',
-    num: '03',
+    num: '09',
     name: 'Tidal Dendrite Network',
     subtitle: 'Colossal tree-like salt-marsh capillaries echoing pyramidal neurons',
     src: withBase('/preview/tidal_tree.webp'),
   },
   {
     id: 'watershed_grid',
-    num: '04',
+    num: '10',
     name: 'Watershed & Land Patchwork',
     subtitle: 'Branching river gullies cutting warm terracotta & olive geometric fields',
     src: withBase('/preview/watershed_grid.webp'),
   },
   {
     id: 'estuary_confluence',
-    num: '05',
+    num: '11',
     name: 'Twin-Stream Confluence',
-    subtitle: 'Teal & warm-ochre currents fusing into fractal shoals (multisensory metaphor)',
+    subtitle: 'Teal & warm-ochre currents fusing into fractal shoals',
     src: withBase('/preview/estuary_confluence.webp'),
   },
   {
     id: 'mountain_ridges',
-    num: '06',
+    num: '12',
     name: 'Twilight Fjord Watershed',
     subtitle: 'Dark slate-teal fjord & pale dendritic mountain ridgelines',
     src: withBase('/preview/mountain_ridges.webp'),
@@ -1006,9 +1051,10 @@ const heroImages = [
       <div class="studio-inner">
         <div class="studio-top">
           <div class="studio-badge">
-            <strong>Full-Bleed Earth-Observation Studio</strong> — 6 atmospheric options · click to try live
+            <strong>Full-Bleed Atmospheric Studio</strong> — 12 photographic options · click any to try live
           </div>
           <div class="studio-top-actions">
+            <a class="studio-back" href="#live-hero">Jump to live hero ↓</a>
             <button type="button" class="studio-copy" id="copy-selection">Copy current combo</button>
             <a class="studio-back" href={withBase('/')}>← Live site</a>
           </div>
@@ -1092,13 +1138,13 @@ const heroImages = [
       <div class="container">
         <div class="compare-block">
           <div class="strip-head">
-            <span class="eyebrow">1. Six Full-Bleed Earth-Observation Options (click any to preview full-bleed below)</span>
-            <span class="eyebrow" id="active-summary">#01 Aerial River Delta &amp; Grid · A1 Warm Terracotta · Newsreader + Inter</span>
+            <span class="eyebrow">1. New Atmospheric &amp; Moody Horizons (01–06 — click any to preview full-bleed below)</span>
+            <span class="eyebrow" id="active-summary">#01 Misty Highland Ridges · A1 Warm Terracotta · Newsreader + Inter</span>
           </div>
 
           <div class="compare-grid-6">
             {
-              heroImages.map((img, i) => (
+              atmosphericImages.map((img, i) => (
                 <button
                   type="button"
                   class="art-option"
@@ -1123,7 +1169,37 @@ const heroImages = [
 
         <div class="compare-block">
           <div class="strip-head">
-            <span class="eyebrow">2. Editorial Palettes Below the Hero (click to switch)</span>
+            <span class="eyebrow">2. Earth-Observation &amp; Dendritic Aerials (07–12 — click any to compare)</span>
+          </div>
+
+          <div class="compare-grid-6">
+            {
+              earthImages.map((img) => (
+                <button
+                  type="button"
+                  class="art-option"
+                  data-art-id={img.id}
+                  data-art-src={img.src}
+                  data-art-label={`#${img.num} ${img.name}`}
+                  aria-pressed="false"
+                >
+                  <div class="art-thumb-wrap">
+                    <img src={img.src} alt={img.name} loading="lazy" />
+                  </div>
+                  <div class="art-name">
+                    <span class="art-num">{img.num}</span>
+                    <span>{img.name}</span>
+                  </div>
+                  <div class="art-sub">{img.subtitle}</div>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="compare-block">
+          <div class="strip-head">
+            <span class="eyebrow">3. Editorial Palettes Below the Hero (click to switch)</span>
           </div>
 
           <div class="compare-grid-4">
@@ -1238,8 +1314,8 @@ const heroImages = [
       <img
         id="hero-img-fullbleed"
         class="hero-fullbleed-bg"
-        src={withBase('/preview/delta.webp')}
-        alt="Atmospheric Earth-observation hero"
+        src={withBase('/preview/misty_highlands.webp')}
+        alt="Atmospheric photographic hero"
       />
       <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
 
@@ -1442,7 +1518,7 @@ const heroImages = [
           },
         };
 
-        let activeArtLabel = '#01 Aerial River Delta & Grid';
+        let activeArtLabel = '#01 Misty Highland Ridges';
 
         const updateSummary = () => {
           const p = labels.palette[root.dataset.palette] || root.dataset.palette;
