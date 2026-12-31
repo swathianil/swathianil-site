@@ -179,12 +179,12 @@ export default function MultisensoryFusionExplorer() {
   ];
 
   return (
-    <figure class="interactive-card" aria-label="Interactive multisensory temporal fusion explorer">
+    <figure class="interactive-figure" aria-label="Interactive multisensory temporal fusion explorer">
       <div class="interactive-header">
         <span class="interactive-title">
           Interactive Explorer · Linear (LF) vs. Nonlinear (NLF) vs. Windowed (NLFw)
         </span>
-        <button type="button" class="mini-btn" onClick={() => setSeed((s) => s + 1)}>
+        <button type="button" class="ctrl-btn" onClick={() => setSeed((s) => s + 1)}>
           Resample noise (#{seed})
         </button>
       </div>
@@ -278,9 +278,7 @@ export default function MultisensoryFusionExplorer() {
           width: '100%',
           height: 'auto',
           display: 'block',
-          background: 'var(--bg)',
-          borderRadius: '12px',
-          border: '1px solid var(--border)',
+          background: 'var(--bg-subtle)',
         }}
         role="img"
         aria-label="Two noisy sensory channels and fused detector scores over 60 time steps"
@@ -293,9 +291,8 @@ export default function MultisensoryFusionExplorer() {
             y={14}
             width={Math.max(8, xOf(b.end) - xOf(b.start))}
             height={height - 32}
-            rx="4"
             fill="var(--indigo)"
-            fill-opacity="0.08"
+            fill-opacity="0.07"
           />
         ))}
 
@@ -337,17 +334,17 @@ export default function MultisensoryFusionExplorer() {
       </svg>
 
       <div class="metrics-strip">
-        <div class="metric-box">
+        <div class="metric-item">
           <div class="metric-label">LF separation (dashed)</div>
           <div class="metric-val">{(sepLF * 100).toFixed(0)}%</div>
         </div>
-        <div class="metric-box">
+        <div class="metric-item">
           <div class="metric-label">NLF separation (ochre)</div>
           <div class="metric-val" style={{ color: 'var(--ochre)' }}>
             {(sepNLF * 100).toFixed(0)}%
           </div>
         </div>
-        <div class="metric-box">
+        <div class="metric-item">
           <div class="metric-label">NLFw separation (indigo)</div>
           <div class="metric-val" style={{ color: 'var(--indigo)' }}>
             {(sepNLFw * 100).toFixed(0)}%
@@ -355,7 +352,7 @@ export default function MultisensoryFusionExplorer() {
         </div>
       </div>
 
-      <figcaption style={{ fontSize: '0.82rem', color: 'var(--muted)', marginTop: '0.8rem' }}>
+      <figcaption class="figure-caption">
         Synthetic pedagogical simulation illustrating the intuition behind <strong>LF</strong>,{' '}
         <strong>NLF</strong>, and <strong>NLFw</strong>. Increase cross-channel lag (Δt &gt; 0) and
         burst length to watch instantaneous <strong>NLF</strong> drop while windowed{' '}

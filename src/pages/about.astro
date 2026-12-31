@@ -19,11 +19,10 @@ import { PROFILE, EXPERIENCE, EDUCATION, AWARDS, FOCUS_AREAS } from '../data/pro
         computation, and complex biological or geospatial data.
       </p>
 
-      <div class="action-row" style="margin-top: 1.25rem;">
+      <div class="hero-links" style="margin-top: 1.5rem;">
         {
           PROFILE.links.map((link) => (
             <a
-              class="btn"
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
@@ -46,19 +45,19 @@ import { PROFILE, EXPERIENCE, EDUCATION, AWARDS, FOCUS_AREAS } from '../data/pro
       <div class="timeline">
         {
           EXPERIENCE.map((item) => (
-            <div class="timeline-item">
-              <div class="timeline-head">
+            <div class="timeline-row">
+              <div class="timeline-date">{item.dates}</div>
+              <div>
                 <h3>{item.role}</h3>
-                <span class="post-date">{item.dates}</span>
+                <div class="timeline-org">
+                  {item.org} · {item.location}
+                </div>
+                <ul class="timeline-bullets">
+                  {item.highlights.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
               </div>
-              <div class="timeline-org">
-                {item.org} · {item.location}
-              </div>
-              <ul class="timeline-bullets">
-                {item.highlights.map((bullet) => (
-                  <li>{bullet}</li>
-                ))}
-              </ul>
             </div>
           ))
         }
@@ -76,15 +75,15 @@ import { PROFILE, EXPERIENCE, EDUCATION, AWARDS, FOCUS_AREAS } from '../data/pro
       <div class="timeline">
         {
           EDUCATION.map((edu) => (
-            <div class="timeline-item">
-              <div class="timeline-head">
+            <div class="timeline-row">
+              <div class="timeline-date">{edu.dates}</div>
+              <div>
                 <h3>{edu.degree}</h3>
-                <span class="post-date">{edu.dates}</span>
+                <div class="timeline-org">
+                  {edu.institution} · {edu.location}
+                </div>
+                {edu.note && <p style="font-size: 0.9rem; margin-bottom: 0;">{edu.note}</p>}
               </div>
-              <div class="timeline-org">
-                {edu.institution} · {edu.location}
-              </div>
-              {edu.note && <p style="font-size: 0.91rem; margin-bottom: 0;">{edu.note}</p>}
             </div>
           ))
         }
@@ -102,12 +101,16 @@ import { PROFILE, EXPERIENCE, EDUCATION, AWARDS, FOCUS_AREAS } from '../data/pro
       <div class="timeline">
         {
           AWARDS.map((award) => (
-            <div class="timeline-item" style="padding: 0.95rem 1.15rem;">
-              <div class="timeline-head">
-                <strong style="font-size: 0.96rem; color: var(--text);">{award.title}</strong>
-                <span class="post-date">{award.year}</span>
+            <div class="timeline-row">
+              <div class="timeline-date">{award.year}</div>
+              <div>
+                <strong style="font-size: 0.96rem; font-weight: 560; color: var(--text);">
+                  {award.title}
+                </strong>
+                <p style="font-size: 0.89rem; color: var(--muted); margin: 0.25rem 0 0;">
+                  {award.detail}
+                </p>
               </div>
-              <p style="font-size: 0.89rem; color: var(--muted); margin: 0.25rem 0 0;">{award.detail}</p>
             </div>
           ))
         }
@@ -122,12 +125,14 @@ import { PROFILE, EXPERIENCE, EDUCATION, AWARDS, FOCUS_AREAS } from '../data/pro
         </div>
       </div>
 
-      <div class="stack-list">
+      <div class="timeline">
         {
           FOCUS_AREAS.map((area) => (
-            <div class="focus-card">
-              <h3>{area.title}</h3>
-              <p>{area.items}</p>
+            <div class="timeline-row">
+              <div class="timeline-date" style="color: var(--text); font-weight: 500;">
+                {area.title}
+              </div>
+              <p style="font-size: 0.9rem; margin: 0;">{area.items}</p>
             </div>
           ))
         }

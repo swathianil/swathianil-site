@@ -47,7 +47,7 @@ const rtmsChords: { d: string; strong: boolean; stim: boolean }[] = [];
 for (let i = 0; i < rtmsN; i++) {
   for (const step of [3, 7, 11]) {
     const j = (i + step) % rtmsN;
-    if ((i + j) % 2 !== 0) continue;
+    if (i % 2 !== 0) continue;
     const a = rtmsNodes[i];
     const b = rtmsNodes[j];
     const pull = 0.32;
@@ -215,7 +215,7 @@ for (let i = 0; i <= 80; i++) {
           <circle cx="388" cy={y} r="4" fill="var(--accent)" />
         </>
       ))}
-      <rect x="206" y="117" width="68" height="36" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
+      <rect x="206" y="117" width="68" height="36" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5" />
       <text x="240" y="139" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--accent-text)" font-weight="600">ORKG</text>
       <text x="30" y="250" font-size="9.5" font-family="var(--font-mono)" fill="var(--muted)">15-PROPERTY FAIR SCHEMA · RDF/SPARQL</text>
     </svg>

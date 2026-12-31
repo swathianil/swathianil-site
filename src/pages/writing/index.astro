@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import VisualThumb from '../../components/VisualThumb.astro';
 import { withBase } from '../../lib/url';
 
 const posts = (await getCollection('writing')).sort(
@@ -24,33 +23,31 @@ const formatDate = (date: Date) =>
       multisensory fusion, reinforcement learning, and neural dynamics.
     </p>
 
-    <div class="essay-grid">
+    <div class="editorial-list" style="border-top: 1px solid var(--border); padding-top: 0.75rem;">
       {
         posts.map((post) => (
-          <article class="card">
-            <a class="card-visual" href={withBase(`/writing/${post.id}`)} aria-label={post.data.title}>
-              <VisualThumb kind={post.data.visual} label={post.data.title} />
-            </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span>{formatDate(post.data.date)}</span>
-                <span>·</span>
-                <span>{post.data.kind}</span>
-              </div>
-              <h3>
-                <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
-                  {post.data.title}
-                </a>
-              </h3>
-              <p class="card-desc">{post.data.description}</p>
-              <div class="tag-row">
-                {post.data.hasInteractive && <span class="tag accent">Interactive</span>}
-                {post.data.tags.map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
+          <a class="editorial-row" href={withBase(`/writing/${post.id}`)}>
+            <div class="editorial-meta">
+              <span>{formatDate(post.data.date)}</span>
+              <span class="editorial-meta-kind">{post.data.kind}</span>
+            </div>
+            <div>
+              <h2 class="editorial-title">{post.data.title}</h2>
+              <p class="editorial-desc">{post.data.description}</p>
+              <div class="meta-inline">
+                {post.data.hasInteractive && <span class="accent-label">Interactive</span>}
+                {post.data.tags
+                  .filter((tag) => !(post.data.hasInteractive && tag.toLowerCase() === 'interactive'))
+                  .map((tag, idx) => (
+                    <>
+                      {(post.data.hasInteractive || idx > 0) && <span class="meta-sep">·</span>}
+                      <span>{tag}</span>
+                    </>
+                  ))}
               </div>
             </div>
-          </article>
+            <span class="editorial-arrow" aria-hidden="true">→</span>
+          </a>
         ))
       }
     </div>

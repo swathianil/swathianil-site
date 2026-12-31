@@ -39,8 +39,8 @@ const formatDate = (date: Date) =>
           <a class="btn primary" href={withBase('/writing/fusing-multisensory-signals-notes')}>
             Read visual explainer →
           </a>
-          <a class="btn" href={withBase('/projects')}>Projects</a>
-          <a class="btn" href={withBase('/publications')}>Publications</a>
+          <a class="text-link" href={withBase('/projects')}>Projects</a>
+          <a class="text-link" href={withBase('/publications')}>Publications</a>
         </div>
 
         <div class="hero-links">
@@ -64,33 +64,32 @@ const formatDate = (date: Date) =>
       <a class="section-more" href={withBase('/writing')}>All writing →</a>
     </div>
 
-    <div class="essay-grid">
+    <div class="editorial-list">
       {
         posts.map((post) => (
-          <article class="card">
-            <a class="card-visual" href={withBase(`/writing/${post.id}`)} aria-label={post.data.title}>
-              <VisualThumb kind={post.data.visual} label={post.data.title} />
-            </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span>{formatDate(post.data.date)}</span>
-                <span>·</span>
-                <span>{post.data.kind}</span>
-              </div>
-              <h3>
-                <a class="card-title-link" href={withBase(`/writing/${post.id}`)}>
-                  {post.data.title}
-                </a>
-              </h3>
-              <p class="card-desc">{post.data.description}</p>
-              <div class="tag-row">
-                {post.data.hasInteractive && <span class="tag accent">Interactive</span>}
-                {post.data.tags.slice(0, 3).map((tag) => (
-                  <span class="tag">{tag}</span>
-                ))}
+          <a class="editorial-row" href={withBase(`/writing/${post.id}`)}>
+            <div class="editorial-meta">
+              <span>{formatDate(post.data.date)}</span>
+              <span class="editorial-meta-kind">{post.data.kind}</span>
+            </div>
+            <div>
+              <h3 class="editorial-title">{post.data.title}</h3>
+              <p class="editorial-desc">{post.data.description}</p>
+              <div class="meta-inline">
+                {post.data.hasInteractive && <span class="accent-label">Interactive</span>}
+                {post.data.tags
+                  .filter((tag) => !(post.data.hasInteractive && tag.toLowerCase() === 'interactive'))
+                  .slice(0, 3)
+                  .map((tag, idx) => (
+                    <>
+                      {(post.data.hasInteractive || idx > 0) && <span class="meta-sep">·</span>}
+                      <span>{tag}</span>
+                    </>
+                  ))}
               </div>
             </div>
-          </article>
+            <span class="editorial-arrow" aria-hidden="true">→</span>
+          </a>
         ))
       }
     </div>
@@ -105,30 +104,29 @@ const formatDate = (date: Date) =>
       <a class="section-more" href={withBase('/projects')}>All projects →</a>
     </div>
 
-    <div class="card-grid">
+    <div class="project-grid">
       {
         projects.map((project) => (
-          <article class="card">
-            <a class="card-visual" href={withBase(`/projects/${project.id}`)} aria-label={project.data.title}>
+          <article class="project-item">
+            <a class="project-figure" href={withBase(`/projects/${project.id}`)} aria-label={project.data.title}>
               <VisualThumb kind={project.data.visual} label={project.data.title} />
             </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span>{project.data.year}</span>
-                <span>·</span>
-                <span>{project.data.role}</span>
-              </div>
-              <h3>
-                <a class="card-title-link" href={withBase(`/projects/${project.id}`)}>
-                  {project.data.title}
-                </a>
-              </h3>
-              <p class="card-desc">{project.data.summary}</p>
-              <div class="tag-row">
-                {project.data.stack.slice(0, 4).map((tech) => (
-                  <span class="tag">{tech}</span>
-                ))}
-              </div>
+            <div class="project-meta">
+              <span>{project.data.year}</span>
+              <span>·</span>
+              <span>{project.data.role}</span>
+            </div>
+            <h3 class="project-title">
+              <a href={withBase(`/projects/${project.id}`)}>{project.data.title}</a>
+            </h3>
+            <p class="project-desc">{project.data.summary}</p>
+            <div class="meta-inline">
+              {project.data.stack.slice(0, 4).map((tech, idx) => (
+                <>
+                  {idx > 0 && <span class="meta-sep">·</span>}
+                  <span>{tech}</span>
+                </>
+              ))}
             </div>
           </article>
         ))
@@ -145,7 +143,7 @@ const formatDate = (date: Date) =>
       <a class="section-more" href={withBase('/publications')}>Full list ({PUBLICATIONS.length}) →</a>
     </div>
 
-    <div class="stack-list">
+    <div class="pub-list">
       {featuredPubs.map((pub) => <PublicationCard pub={pub} compact />)}
     </div>
   </section>
@@ -162,7 +160,7 @@ const formatDate = (date: Date) =>
     <div class="focus-grid">
       {
         FOCUS_AREAS.map((area) => (
-          <div class="focus-card">
+          <div class="focus-col">
             <h3>{area.title}</h3>
             <p>{area.items}</p>
           </div>

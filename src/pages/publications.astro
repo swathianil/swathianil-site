@@ -21,28 +21,28 @@ const abstractsAndManuscripts = PUBLICATIONS.filter(
     <p class="hero-lead">
       Peer-reviewed papers across computational neuroscience, deep learning, brain stimulation, and
       FAIR semantic publishing. Full record maintained on{' '}
-      <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">
+      <a class="text-link" href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">
         ORCID ↗
       </a>.
     </p>
 
-    <div class="section-header" style="margin-top: 2.25rem;">
+    <div class="section-header" style="margin-top: 2.75rem;">
       <div>
         <span class="section-eyebrow">Peer-Reviewed</span>
         <h2>Journal Articles &amp; Conference Proceedings</h2>
       </div>
     </div>
-    <div class="stack-list">
+    <div class="pub-list">
       {peerReviewed.map((pub) => <PublicationCard pub={pub} />)}
     </div>
 
-    <div class="section-header" style="margin-top: 2.75rem;">
+    <div class="section-header" style="margin-top: 3.5rem;">
       <div>
         <span class="section-eyebrow">Abstracts &amp; Working Papers</span>
         <h2>Published Abstracts &amp; Manuscripts</h2>
       </div>
     </div>
-    <div class="stack-list">
+    <div class="pub-list">
       {abstractsAndManuscripts.map((pub) => <PublicationCard pub={pub} />)}
     </div>
   </section>

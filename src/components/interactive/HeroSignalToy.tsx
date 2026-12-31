@@ -97,9 +97,9 @@ export default function HeroSignalToy() {
   const fusedArea = `${fusedPts.join(' ')} L${(padL + plotW).toFixed(1)},196 L${padL},196 Z`;
 
   return (
-    <div class="instrument-card" data-frame={frame}>
+    <div class="instrument-frame" data-frame={frame}>
       <div class="instrument-header">
-        <span class="instrument-label">Temporal Fusion Monitor · NLFw</span>
+        <span class="instrument-label">Temporal Fusion · NLFw</span>
         <span class="instrument-status" data-active={detected ? 'true' : 'false'}>
           {detected ? `score ${peak.toFixed(2)} · event` : `score ${peak.toFixed(2)} · idle`}
         </span>
@@ -112,9 +112,7 @@ export default function HeroSignalToy() {
           height: 'auto',
           display: 'block',
           cursor: 'crosshair',
-          borderRadius: '6px',
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
+          background: 'var(--bg-subtle)',
         }}
         role="img"
         aria-label="Interactive dual-channel temporal signal fusion plot. Click to inject a burst."
@@ -170,7 +168,7 @@ export default function HeroSignalToy() {
       </svg>
 
       <div class="instrument-controls">
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+        <div class="ctrl-group-inline">
           <button type="button" class="ctrl-btn" onClick={fireBurst}>
             + Inject burst
           </button>

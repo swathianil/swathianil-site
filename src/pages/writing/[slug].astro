@@ -27,21 +27,21 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
   {post.data.hasMath && <MathStyles slot="head" />}
 
   <div class="article-wrap">
-    <a class="back-link" href={withBase('/writing')}>← Back to writing</a>
+    <a class="back-link" href={withBase('/writing')}>← Writing</a>
 
     <article>
       <header class="article-header">
-        <div class="card-meta">
+        <div class="project-meta">
           <span>{formattedDate}</span>
           <span>·</span>
           <span>{post.data.kind}</span>
         </div>
         <h1>{post.data.title}</h1>
-        <p class="hero-lead" style="margin-bottom: 1.1rem;">{post.data.description}</p>
+        <p class="hero-lead" style="margin-bottom: 1.25rem;">{post.data.description}</p>
 
         {
           (post.data.relatedPaperUrl || post.data.relatedCodeUrl) && (
-            <div class="pub-actions" style="margin-bottom: 1rem;">
+            <div class="action-row" style="margin-bottom: 1.15rem;">
               {post.data.relatedPaperUrl && (
                 <a
                   class="btn primary"
@@ -54,7 +54,7 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
               )}
               {post.data.relatedCodeUrl && (
                 <a
-                  class="btn"
+                  class="text-link"
                   href={post.data.relatedCodeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -66,9 +66,16 @@ const formattedDate = post.data.date.toLocaleDateString('en-GB', {
           )
         }
 
-        <div class="tag-row">
-          {post.data.hasInteractive && <span class="tag accent">Interactive</span>}
-          {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+        <div class="meta-inline">
+          {post.data.hasInteractive && <span class="accent-label">Interactive</span>}
+          {post.data.tags
+            .filter((tag) => !(post.data.hasInteractive && tag.toLowerCase() === 'interactive'))
+            .map((tag, idx) => (
+              <>
+                {(post.data.hasInteractive || idx > 0) && <span class="meta-sep">·</span>}
+                <span>{tag}</span>
+              </>
+            ))}
         </div>
 
         <div class="article-banner">

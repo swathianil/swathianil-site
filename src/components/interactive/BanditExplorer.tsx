@@ -92,12 +92,12 @@ export default function BanditExplorer() {
   const finalQ2 = data[data.length - 1]?.q2 ?? 0.5;
 
   return (
-    <figure class="interactive-card" aria-label="Interactive two-armed Bernoulli bandit simulation">
+    <figure class="interactive-figure" aria-label="Interactive two-armed Bernoulli bandit simulation">
       <div class="interactive-header">
         <span class="interactive-title">Interactive Explorer · Rescorla–Wagner Two-Armed Bandit</span>
         <button
           type="button"
-          class="mini-btn"
+          class="ctrl-btn"
           onClick={() => setSeed((s) => s + 1)}
         >
           Resample (seed #{seed})
@@ -245,17 +245,17 @@ export default function BanditExplorer() {
       </svg>
 
       <div class="metrics-strip">
-        <div class="metric-box">
+        <div class="metric-item">
           <div class="metric-label">Total reward</div>
           <div class="metric-val">
             {totalReward} / {trials}
           </div>
         </div>
-        <div class="metric-box">
+        <div class="metric-item">
           <div class="metric-label">Optimal-arm choices</div>
           <div class="metric-val">{optimalRate}%</div>
         </div>
-        <div class="metric-box">
+        <div class="metric-item">
           <div class="metric-label">Final Q₁ / Q₂</div>
           <div class="metric-val">
             {finalQ1.toFixed(2)} / {finalQ2.toFixed(2)}
@@ -263,7 +263,7 @@ export default function BanditExplorer() {
         </div>
       </div>
 
-      <figcaption style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: '0.75rem' }}>
+      <figcaption class="figure-caption">
         Synthetic simulation only. Dashed lines show true arm probabilities; bottom dots mark chosen arm
         (solid = rewarded, faint = unrewarded). Adjust α and β to inspect exploration–exploitation trade-offs.
       </figcaption>

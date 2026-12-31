@@ -20,45 +20,44 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       and verified results.
     </p>
 
-    <div class="card-grid">
+    <div class="project-grid" style="border-top: 1px solid var(--border); padding-top: 2.25rem;">
       {
         projects.map((project) => (
-          <article class="card">
-            <a class="card-visual" href={withBase(`/projects/${project.id}`)} aria-label={project.data.title}>
+          <article class="project-item">
+            <a class="project-figure" href={withBase(`/projects/${project.id}`)} aria-label={project.data.title}>
               <VisualThumb kind={project.data.visual} label={project.data.title} />
             </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span>{project.data.year}</span>
-                <span>·</span>
-                <span>{project.data.role}</span>
-              </div>
-              <h3>
-                <a class="card-title-link" href={withBase(`/projects/${project.id}`)}>
-                  {project.data.title}
+            <div class="project-meta">
+              <span>{project.data.year}</span>
+              <span>·</span>
+              <span>{project.data.role}</span>
+            </div>
+            <h2 class="project-title">
+              <a href={withBase(`/projects/${project.id}`)}>{project.data.title}</a>
+            </h2>
+            <p class="project-desc">{project.data.summary}</p>
+            <div class="meta-inline" style="margin-bottom: 0.65rem;">
+              {project.data.stack.map((tech, idx) => (
+                <>
+                  {idx > 0 && <span class="meta-sep">·</span>}
+                  <span>{tech}</span>
+                </>
+              ))}
+            </div>
+            <div class="inline-actions">
+              <a class="action-link accent" href={withBase(`/projects/${project.id}`)}>
+                Case study →
+              </a>
+              {project.data.repoUrl && (
+                <a class="action-link" href={project.data.repoUrl} target="_blank" rel="noopener noreferrer">
+                  GitHub ↗
                 </a>
-              </h3>
-              <p class="card-desc">{project.data.summary}</p>
-              <div class="pub-actions" style="margin-bottom: 0.8rem;">
-                <a class="mini-btn accent-btn" href={withBase(`/projects/${project.id}`)}>
-                  Read case study →
+              )}
+              {project.data.paperUrl && (
+                <a class="action-link" href={project.data.paperUrl} target="_blank" rel="noopener noreferrer">
+                  {project.data.paperLabel ?? 'Paper'} ↗
                 </a>
-                {project.data.repoUrl && (
-                  <a class="mini-btn" href={project.data.repoUrl} target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                  </a>
-                )}
-                {project.data.paperUrl && (
-                  <a class="mini-btn" href={project.data.paperUrl} target="_blank" rel="noopener noreferrer">
-                    {project.data.paperLabel ?? 'Paper'} ↗
-                  </a>
-                )}
-              </div>
-              <div class="tag-row">
-                {project.data.stack.map((tech) => (
-                  <span class="tag">{tech}</span>
-                ))}
-              </div>
+              )}
             </div>
           </article>
         ))
