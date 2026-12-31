@@ -21,39 +21,39 @@ const formatDate = (date: Date) =>
 
 const slides = [
   {
+    id: 'final_ks3',
+    code: 'KS3',
+    name: 'KS3 · Nihonga + Kintsugi + Left Sienna',
+    note: 'Kintsugi gold-leaf creeks + gold-dusted shoals + warm terracotta/sienna on left',
+    src: withBase('/preview/final_ks3.webp'),
+  },
+  {
+    id: 'final_ks1',
+    code: 'KS1',
+    name: 'KS1 · Kintsugi + Terracotta Silt Plumes',
+    note: 'Kintsugi veins + terracotta silt plumes drifting in lagoon & left marsh',
+    src: withBase('/preview/final_ks1.webp'),
+  },
+  {
+    id: 'final_ks2',
+    code: 'KS2',
+    name: 'KS2 · Sienna Left Coast + Copper-Teal',
+    note: 'Richer sienna/terracotta clay flats on left + Kintsugi gold creeks',
+    src: withBase('/preview/final_ks2.webp'),
+  },
+  {
+    id: 'final_ks4',
+    code: 'KS4',
+    name: 'KS4 · Jewel Terracotta-Teal Confluence',
+    note: 'Terracotta mineral ribbons in upper & lower bays + fine Kintsugi creeks',
+    src: withBase('/preview/final_ks4.webp'),
+  },
+  {
     id: 'kabuki_rimpa',
     code: 'K3',
-    name: 'K3 Original (Baseline)',
-    note: 'Your favourite K3 — swipe → to compare terrain behind "SWATHI ANIL"',
+    name: 'K3 · Nihonga Baseline (No Kintsugi)',
+    note: 'Kept for reference — subtle gold shoals without Kintsugi creek veins',
     src: withBase('/preview/kabuki_rimpa.webp'),
-  },
-  {
-    id: 'k3_ridge',
-    code: 'K3-A',
-    name: 'Dark Mossy Mountain Ridge',
-    note: 'K3 + sculpted dark basalt/moss coastal ridge behind your name',
-    src: withBase('/preview/k3_ridge.webp'),
-  },
-  {
-    id: 'k3_volcanic',
-    code: 'K3-B',
-    name: 'Volcanic Black-Sand Dunes',
-    note: 'K3 + velvety dark volcanic sandbar & bronze-umber dunes behind your name',
-    src: withBase('/preview/k3_volcanic.webp'),
-  },
-  {
-    id: 'k3_sienna_mesa',
-    code: 'K3-C',
-    name: 'Dark Burnt-Sienna Escarpment',
-    note: 'K3 + deep shadowed terracotta-umber coastal mesa behind your name',
-    src: withBase('/preview/k3_sienna_mesa.webp'),
-  },
-  {
-    id: 'k3_forest_cove',
-    code: 'K3-D',
-    name: 'Deep Pine-Emerald Headland',
-    note: 'K3 + quiet dark pine-forested peninsula behind your name',
-    src: withBase('/preview/k3_forest_cove.webp'),
   },
 ];
 ---
@@ -64,6 +64,7 @@ const slides = [
   data-palette="a1"
   data-fonts="newsreader"
   data-scrim="luminous"
+  data-namepos="lower"
   data-mode="light"
 >
   <head>
@@ -410,20 +411,21 @@ const slides = [
         z-index: 2;
         pointer-events: none;
         transition: background 0.2s ease;
+        /* Keep top 55% bright & untouched; gently cushion only the lower text zone */
         background:
-          linear-gradient(180deg, rgba(6, 18, 21, 0.32) 0%, rgba(6, 18, 21, 0.02) 22%, rgba(6, 18, 21, 0.02) 66%, rgba(6, 18, 21, 0.44) 100%),
-          radial-gradient(ellipse 56% 46% at 22% 52%, rgba(6, 18, 21, 0.24) 0%, rgba(6, 18, 21, 0) 75%);
+          linear-gradient(180deg, rgba(6, 18, 21, 0.28) 0%, rgba(6, 18, 21, 0) 18%, rgba(6, 18, 21, 0) 48%, rgba(6, 16, 19, 0.52) 82%, rgba(6, 16, 19, 0.72) 100%),
+          radial-gradient(ellipse 58% 45% at 22% 76%, rgba(6, 16, 19, 0.38) 0%, rgba(6, 16, 19, 0) 78%);
       }
 
       :root[data-scrim='clear'] .hero-fullbleed-scrim {
         background:
-          linear-gradient(180deg, rgba(6, 18, 21, 0.2) 0%, rgba(6, 18, 21, 0) 18%, rgba(6, 18, 21, 0) 74%, rgba(6, 18, 21, 0.3) 100%);
+          linear-gradient(180deg, rgba(6, 18, 21, 0.18) 0%, rgba(6, 18, 21, 0) 16%, rgba(6, 18, 21, 0) 58%, rgba(6, 16, 19, 0.42) 100%);
       }
 
       :root[data-scrim='balanced'] .hero-fullbleed-scrim {
         background:
-          linear-gradient(180deg, rgba(6, 16, 19, 0.42) 0%, rgba(6, 16, 19, 0.1) 34%, rgba(6, 16, 19, 0.5) 100%),
-          linear-gradient(90deg, rgba(6, 16, 19, 0.32) 0%, rgba(6, 16, 19, 0.04) 55%, rgba(6, 16, 19, 0.14) 100%);
+          linear-gradient(180deg, rgba(6, 16, 19, 0.36) 0%, rgba(6, 16, 19, 0.06) 30%, rgba(6, 16, 19, 0.62) 82%, rgba(6, 16, 19, 0.8) 100%),
+          radial-gradient(ellipse 62% 52% at 24% 72%, rgba(6, 16, 19, 0.48) 0%, rgba(6, 16, 19, 0) 78%);
       }
 
       /* Left / Right Swipe Arrows directly inside Hero */
@@ -563,61 +565,68 @@ const slides = [
         gap: 1.65rem;
       }
 
-      .fb-center {
+      .fb-content-stack {
         position: relative;
         z-index: 4;
-        padding: 1rem 3.5rem;
+        margin-top: auto;
+        padding: 0 3.5rem 1.35rem;
       }
 
-      .fb-title-row {
+      :root[data-namepos='mid'] .fb-content-stack {
+        margin-top: 0;
+        flex: 1;
         display: flex;
+        flex-direction: column;
         justify-content: space-between;
-        align-items: baseline;
+        padding-top: 3.5rem;
+      }
+
+      .fb-hero-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      :root[data-namepos='split'] .fb-hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 2rem;
-        flex-wrap: wrap;
+        align-items: end;
+      }
+
+      .fb-name-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
       }
 
       .fb-title {
         font-family: var(--font-display);
-        font-size: clamp(2.2rem, 4.4vw, 3.45rem);
+        font-size: clamp(2.4rem, 4.8vw, 3.7rem);
         font-weight: var(--h1-weight);
-        letter-spacing: 0.06em;
+        letter-spacing: 0.055em;
         text-transform: uppercase;
         color: #ffffff;
         margin: 0;
-        line-height: 1.08;
-        text-shadow: 0 2px 24px rgba(6, 18, 22, 0.56), 0 1px 4px rgba(6, 18, 22, 0.45);
+        line-height: 1.04;
+        text-shadow: 0 2px 26px rgba(4, 14, 18, 0.72), 0 1px 4px rgba(4, 14, 18, 0.6);
       }
 
       .fb-byline {
         font-family: var(--font-display);
         font-style: italic;
-        font-size: clamp(1.05rem, 1.55vw, 1.28rem);
+        font-size: clamp(1.06rem, 1.55vw, 1.28rem);
         color: rgba(255, 255, 255, 0.94);
-        text-shadow: 0 2px 18px rgba(6, 18, 22, 0.6), 0 1px 3px rgba(6, 18, 22, 0.45);
-      }
-
-      .fb-bottom {
-        position: relative;
-        z-index: 4;
-        padding: 0 3.5rem 1.25rem;
-      }
-
-      .fb-bottom-inner {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 2rem;
-        flex-wrap: wrap;
+        text-shadow: 0 2px 18px rgba(4, 14, 18, 0.7), 0 1px 3px rgba(4, 14, 18, 0.55);
       }
 
       .fb-lead {
-        max-width: 50ch;
-        font-size: 0.99rem;
-        line-height: 1.62;
-        color: #ffffff;
-        margin: 0 0 0.95rem;
-        text-shadow: 0 1px 16px rgba(6, 18, 22, 0.62), 0 1px 3px rgba(6, 18, 22, 0.45);
+        max-width: 52ch;
+        font-size: 0.97rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+        margin: 0 0 0.85rem;
+        text-shadow: 0 1px 16px rgba(4, 14, 18, 0.72), 0 1px 3px rgba(4, 14, 18, 0.55);
       }
 
       .fb-links {
@@ -629,10 +638,10 @@ const slides = [
       }
 
       .fb-links a {
-        color: rgba(255, 255, 255, 0.94);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+        color: rgba(255, 255, 255, 0.95);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.48);
         padding-bottom: 2px;
-        text-shadow: 0 1px 12px rgba(6, 18, 22, 0.6);
+        text-shadow: 0 1px 12px rgba(4, 14, 18, 0.65);
       }
 
       .fb-links a:hover {
@@ -868,10 +877,14 @@ const slides = [
       }
 
       @media (max-width: 720px) {
-        .fb-center,
-        .fb-bottom {
+        .fb-content-stack {
           padding-left: 0;
           padding-right: 0;
+        }
+
+        :root[data-namepos='split'] .fb-hero-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
         }
 
         .hero-arrow {
@@ -940,6 +953,13 @@ const slides = [
             <button class="pill" type="button" data-set="fonts" data-val="inter" aria-pressed="false">Inter</button>
           </div>
 
+          <div class="ctrl-set" role="group" aria-label="Name position">
+            <span class="ctrl-label">Name Pos</span>
+            <button class="pill" type="button" data-set="namepos" data-val="lower" aria-pressed="true">Lower-Left</button>
+            <button class="pill" type="button" data-set="namepos" data-val="split" aria-pressed="false">Bottom Split</button>
+            <button class="pill" type="button" data-set="namepos" data-val="mid" aria-pressed="false">Mid-Left</button>
+          </div>
+
           <div class="ctrl-set" role="group" aria-label="Hero contrast">
             <span class="ctrl-label">Overlay</span>
             <button class="pill" type="button" data-set="scrim" data-val="clear" aria-pressed="false">Clear</button>
@@ -1003,29 +1023,27 @@ const slides = [
         </div>
       </header>
 
-      <div class="fb-center">
+      <div class="fb-content-stack">
         <div class="container">
-          <div class="fb-title-row">
-            <h1 class="fb-title">{PROFILE.name}</h1>
-            <span class="fb-byline">Machine Learning &amp; Computational Neuroscience · UCL</span>
-          </div>
-        </div>
-      </div>
+          <div class="fb-hero-grid">
+            <div class="fb-name-block">
+              <h1 class="fb-title">{PROFILE.name}</h1>
+              <span class="fb-byline">Machine Learning &amp; Computational Neuroscience · UCL</span>
+            </div>
 
-      <div class="fb-bottom">
-        <div class="container fb-bottom-inner">
-          <div>
-            <p class="fb-lead">
-              Postdoctoral Research Fellow in London. I build probabilistic reinforcement-learning
-              models, PyTorch neural architectures, and scalable scientific workflows for
-              sequential decision-making and multimodal signal fusion.
-            </p>
-            <div class="fb-links">
-              <a href="#preview-writing">Visual Explainers →</a>
-              <a href="#preview-projects">Projects</a>
-              <a href="#preview-pubs">Publications</a>
-              <a href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-              <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+            <div>
+              <p class="fb-lead">
+                Postdoctoral Research Fellow in London. I build probabilistic reinforcement-learning
+                models, PyTorch neural architectures, and scalable scientific workflows for
+                sequential decision-making and multimodal signal fusion.
+              </p>
+              <div class="fb-links">
+                <a href="#preview-writing">Visual Explainers →</a>
+                <a href="#preview-projects">Projects</a>
+                <a href="#preview-pubs">Publications</a>
+                <a href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1312,7 +1330,7 @@ const slides = [
           const activeTab = tabs[current];
           const code = activeTab?.getAttribute('data-code') || '';
           const name = activeTab?.getAttribute('data-name') || '';
-          const text = `${code} (${name}) · Palette ${root.dataset.palette?.toUpperCase()} · Font ${root.dataset.fonts} · Overlay ${root.dataset.scrim} (${root.dataset.mode})`;
+          const text = `${code} (${name}) · NamePos ${root.dataset.namepos} · Palette ${root.dataset.palette?.toUpperCase()} · Font ${root.dataset.fonts} · Overlay ${root.dataset.scrim} (${root.dataset.mode})`;
           try {
             await navigator.clipboard.writeText(text);
             copyBtn.textContent = 'Copied ✓';
