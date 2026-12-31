@@ -21,45 +21,38 @@ const formatDate = (date: Date) =>
 
 const heroVariations = [
   {
+    id: 'blend_a',
+    num: 'A',
+    name: 'Blend A · 50/50 Water + Land',
+    subtitle: 'Expansive emerald-turquoise lagoon & lower bay (00) + folded left ridges & right fields (05)',
+    src: withBase('/preview/blend_a.webp'),
+  },
+  {
+    id: 'blend_b',
+    num: 'B',
+    name: 'Blend B · Water-Forward Teal Sweep',
+    subtitle: 'Wider luminous teal bay & dark-teal estuary pool + full warm terracotta/olive right flank',
+    src: withBase('/preview/blend_b.webp'),
+  },
+  {
+    id: 'blend_c',
+    num: 'C',
+    name: 'Blend C · Land-Forward Jewel Coast',
+    subtitle: 'Deep folded ridges on left, luminous turquoise bay at top-centre & rich fields across right/bottom',
+    src: withBase('/preview/blend_c.webp'),
+  },
+  {
     id: 'delta',
     num: '00',
-    name: 'Original Aerial Delta (Baseline)',
-    subtitle: 'Your original favourite — compare any option directly against this',
+    name: 'Original Aerial Delta (More Water)',
+    subtitle: 'Reference 00 — emerald lagoon & deep bay',
     src: withBase('/preview/delta.webp'),
-  },
-  {
-    id: 'cortex_topo_v1',
-    num: '01',
-    name: 'Sculpted Cortical Canyons → Fields',
-    subtitle: 'Plump serpentine gyri & glowing teal sulci unwinding into turquoise delta & ochre land',
-    src: withBase('/preview/cortex_topo_v1.webp'),
-  },
-  {
-    id: 'cortex_reef_v2',
-    num: '02',
-    name: 'Cortical Atoll Reef → Archipelago',
-    subtitle: 'Brain-coral / cortical labyrinth in vivid turquoise-sapphire sea rising into emerald land',
-    src: withBase('/preview/cortex_reef_v2.webp'),
-  },
-  {
-    id: 'cortex_basalt_v3',
-    num: '03',
-    name: 'Oblique Cortical Mountains at Dusk',
-    subtitle: '3D twilight horizon — velvety folded gyri massif & teal glacier veins opening to valley grid',
-    src: withBase('/preview/cortex_basalt_v3.webp'),
-  },
-  {
-    id: 'cortex_print_v4',
-    num: '04',
-    name: 'Pial Cortex → Earth Continuum',
-    subtitle: 'Direct anatomical gyri & teal sulcal vessels morphing seamlessly into living Earth terrain',
-    src: withBase('/preview/cortex_print_v4.webp'),
   },
   {
     id: 'brain_land_v1',
     num: '05',
-    name: 'Prussian-Teal Delta & Patchwork',
-    subtitle: 'Previous round favourite — dark mossy folds → peacock-teal braids → terracotta fields',
+    name: 'Prussian-Teal Delta (More Land)',
+    subtitle: 'Reference 05 — folded left terrain, peacock braids & terracotta fields',
     src: withBase('/preview/brain_land_v1.webp'),
   },
 ];
@@ -1006,7 +999,7 @@ const heroVariations = [
       <div class="studio-inner">
         <div class="studio-top">
           <div class="studio-badge">
-            <strong>Cortex-to-Land Studio</strong> — 00 Original + 5 distinct rich-teal options · instant A/B compare
+            <strong>Final Hero Blend Studio</strong> — Blends A/B/C combining 00 (Water) + 05 (Land)
           </div>
           <div class="studio-top-actions">
             <button type="button" class="studio-copy" id="flip-original">Flip to Original (A/B)</button>
@@ -1094,8 +1087,8 @@ const heroVariations = [
       <div class="container">
         <div class="compare-block">
           <div class="strip-head">
-            <span class="eyebrow">1. Original Baseline (00) + Heterogeneous Cortex-to-Land Options (01–05) — click any to preview full-bleed below</span>
-            <span class="eyebrow" id="active-summary">#01 Sculpted Cortical Canyons → Fields · A1 Warm Terracotta · Newsreader + Inter</span>
+            <span class="eyebrow">1. Three Combined 00 + 05 Blends (A–C) Alongside References 00 &amp; 05 — click any to preview full-bleed below</span>
+            <span class="eyebrow" id="active-summary">#A Blend A · 50/50 Water + Land · A1 Warm Terracotta · Newsreader + Inter</span>
           </div>
 
           <div class="compare-grid-6">
@@ -1107,7 +1100,7 @@ const heroVariations = [
                   data-art-id={img.id}
                   data-art-src={img.src}
                   data-art-label={`#${img.num} ${img.name}`}
-                  aria-pressed={i === 1 ? 'true' : 'false'}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
                 >
                   <div class="art-thumb-wrap">
                     <img src={img.src} alt={img.name} loading="eager" />
@@ -1240,8 +1233,8 @@ const heroVariations = [
       <img
         id="hero-img-fullbleed"
         class="hero-fullbleed-bg"
-        src={withBase('/preview/cortex_topo_v1.webp')}
-        alt="Cortex-to-land atmospheric photographic hero"
+        src={withBase('/preview/blend_a.webp')}
+        alt="Combined water and land atmospheric hero"
       />
       <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
 
@@ -1445,9 +1438,9 @@ const heroVariations = [
         };
 
         const flipBtn = document.getElementById('flip-original');
-        let activeArtId = 'cortex_topo_v1';
+        let activeArtId = 'blend_a';
         let activeArtSrc = fbImg ? fbImg.getAttribute('src') || '' : '';
-        let activeArtLabel = '#01 Sculpted Cortical Canyons → Fields';
+        let activeArtLabel = '#A Blend A · 50/50 Water + Land';
         let lastNonOriginal = { id: activeArtId, src: activeArtSrc, label: activeArtLabel };
         const originalSrc = document.querySelector('[data-art-id="delta"]')?.getAttribute('data-art-src') || '';
 
