@@ -36,6 +36,7 @@ const fontOptions = [
   data-palette="c1"
   data-fonts="newsreader"
   data-herostyle="titlecase"
+  data-colorlevel="rich"
   data-img="ks3"
   data-mode="light"
 >
@@ -53,127 +54,155 @@ const fontOptions = [
     />
     <style>
       /* ==============================================================
-         5 COOL MINERAL PALETTES SAMPLED FROM KS3 (ZERO TERRACOTTA TEXT)
+         5 COOL MINERAL PALETTES WITH RICH HEADING & ACCENT COLOUR
          ============================================================== */
       :root,
       :root[data-palette='c1'] {
-        /* C1: Mineral Mist + Deep Prussian Teal & Fjord Slate */
-        --bg: #f6f7f6;
-        --bg-subtle: #edf0ef;
-        --surface: #f6f7f6;
-        --text: #101b1d;
-        --text-secondary: #3c4b4e;
-        --muted: #657578;
-        --border: #dce2e1;
-        --border-strong: #9aa7a9;
-        --accent: #0d5257;
-        --accent-text: #0d5257;
-        --accent-warm: #2c5866;
-        --teal: #0d5257;
-        --coral: #3b5f7a;
-        --indigo: #0d5257;
-        --ochre: #4a6b70;
+        /* C1: Mineral Mist + Deep Prussian Teal & Luminous Lagoon */
+        --bg: #f6f8f7;
+        --bg-subtle: #eaf0ef;
+        --surface: #f6f8f7;
+        --text: #0f2428;
+        --heading: #0a4f56;
+        --subheading: #0d3238;
+        --text-secondary: #344a4e;
+        --muted: #587075;
+        --border: #cfe0df;
+        --border-strong: #87aba9;
+        --accent: #0b6b73;
+        --accent-text: #0a636b;
+        --accent-eyebrow: #0e7c82;
+        --teal: #0b7278;
+        --coral: #1e5478;
+        --indigo: #0a5861;
+        --ochre: #2a7870;
       }
 
       :root[data-palette='c2'] {
-        /* C2: Glacier Stone + Nordic Fjord Slate-Blue & Sea-Glass */
-        --bg: #f7f8f9;
-        --bg-subtle: #eef1f4;
-        --surface: #f7f8f9;
-        --text: #111820;
-        --text-secondary: #3e4a56;
-        --muted: #687684;
-        --border: #dde3e9;
-        --border-strong: #9aa7b4;
-        --accent: #1e4b63;
-        --accent-text: #1e4b63;
-        --accent-warm: #156366;
-        --teal: #156366;
-        --coral: #375775;
-        --indigo: #1e4b63;
-        --ochre: #4d6b7c;
+        /* C2: Glacier Stone + Rich Nordic Fjord Blue & Sea-Glass */
+        --bg: #f6f8fa;
+        --bg-subtle: #e9eff5;
+        --surface: #f6f8fa;
+        --text: #102030;
+        --heading: #13466b;
+        --subheading: #122e45;
+        --text-secondary: #36495c;
+        --muted: #5a7086;
+        --border: #d0dce8;
+        --border-strong: #8ba4be;
+        --accent: #155c8a;
+        --accent-text: #14547e;
+        --accent-eyebrow: #0d7478;
+        --teal: #0e747a;
+        --coral: #1f5585;
+        --indigo: #13466b;
+        --ochre: #2d6f8e;
       }
 
       :root[data-palette='c3'] {
-        /* C3: Sea-Salt Bone + Obsidian Pine & Estuary Teal */
-        --bg: #f5f7f5;
-        --bg-subtle: #ebefec;
-        --surface: #f5f7f5;
-        --text: #121c19;
-        --text-secondary: #3b4a45;
-        --muted: #64746f;
-        --border: #dae1dd;
-        --border-strong: #96a49e;
-        --accent: #174e47;
-        --accent-text: #174e47;
-        --accent-warm: #2a5e6b;
-        --teal: #174e47;
-        --coral: #2a5e6b;
-        --indigo: #174e47;
-        --ochre: #49665f;
+        /* C3: Sea-Salt Bone + Deep Emerald Pine & Estuary Teal */
+        --bg: #f5f8f6;
+        --bg-subtle: #e7f0ec;
+        --surface: #f5f8f6;
+        --text: #0f2520;
+        --heading: #0d5246;
+        --subheading: #11352d;
+        --text-secondary: #324b44;
+        --muted: #56726a;
+        --border: #cde0d8;
+        --border-strong: #83a89b;
+        --accent: #0f6e5e;
+        --accent-text: #0e6355;
+        --accent-eyebrow: #11757c;
+        --teal: #0f6e5e;
+        --coral: #1a5c73;
+        --indigo: #0d5246;
+        --ochre: #277867;
       }
 
       :root[data-palette='c4'] {
-        /* C4: Gallery Chalk + Quiet Monochrome Ink & Sea-Glass Whisper */
-        --bg: #f8f9f8;
-        --bg-subtle: #eff1f1;
-        --surface: #f8f9f8;
-        --text: #14181a;
-        --text-secondary: #434b4f;
-        --muted: #6e777c;
-        --border: #e0e4e5;
-        --border-strong: #9fa8ac;
-        --accent: #19646b;
-        --accent-text: #14181a;
-        --accent-warm: #19646b;
-        --teal: #19646b;
-        --coral: #485863;
-        --indigo: #19646b;
-        --ochre: #52636b;
+        /* C4: Gallery Chalk + Ink Slate & Vibrant Sea-Glass Teal */
+        --bg: #f8fafa;
+        --bg-subtle: #ebf1f2;
+        --surface: #f8fafa;
+        --text: #122024;
+        --heading: #0b5d66;
+        --subheading: #152b30;
+        --text-secondary: #3a4c52;
+        --muted: #5f7278;
+        --border: #d4e0e2;
+        --border-strong: #8fa6ab;
+        --accent: #0d747e;
+        --accent-text: #0b6973;
+        --accent-eyebrow: #0e7f8a;
+        --teal: #0d747e;
+        --coral: #2c5268;
+        --indigo: #0b5d66;
+        --ochre: #30727a;
       }
 
       :root[data-palette='c5'] {
-        /* C5: Cool Linen + Deep Peacock Teal & Storm Indigo */
-        --bg: #f6f7f8;
-        --bg-subtle: #eceff2;
-        --surface: #f6f7f8;
-        --text: #101720;
-        --text-secondary: #3c4654;
-        --muted: #667282;
-        --border: #dce1e8;
-        --border-strong: #98a3b2;
-        --accent: #0b5862;
-        --accent-text: #0b5862;
-        --accent-warm: #364b68;
-        --teal: #0b5862;
-        --coral: #364b68;
-        --indigo: #0b5862;
-        --ochre: #4e6378;
+        /* C5: Cool Linen + Deep Peacock Cyan & Midnight Indigo */
+        --bg: #f6f7fa;
+        --bg-subtle: #e9eef5;
+        --surface: #f6f7fa;
+        --text: #111c2b;
+        --heading: #0a5466;
+        --subheading: #1a304d;
+        --text-secondary: #37455c;
+        --muted: #5d6e87;
+        --border: #d1dae6;
+        --border-strong: #8c9eb8;
+        --accent: #0b6a7d;
+        --accent-text: #0a5f70;
+        --accent-eyebrow: #254f85;
+        --teal: #0b6a7d;
+        --coral: #2b4c7e;
+        --indigo: #0a5466;
+        --ochre: #27687d;
       }
 
       :root[data-mode='dark'] {
-        --bg: #0b1012;
-        --bg-subtle: #121a1d;
-        --surface: #0b1012;
-        --text: #f0f4f5;
-        --text-secondary: #b2c0c4;
-        --muted: #76888e;
-        --border: #1e2a2e;
-        --border-strong: #465b62;
-        --accent: #38b2ac;
-        --accent-text: #4fd1c5;
-        --accent-warm: #6fb1c9;
-        --teal: #38b2ac;
-        --coral: #7aa7c7;
-        --indigo: #38b2ac;
-        --ochre: #74a9a8;
+        --bg: #0b1113;
+        --bg-subtle: #121c20;
+        --surface: #0b1113;
+        --text: #eef4f5;
+        --heading: #5eead4;
+        --subheading: #d3ebec;
+        --text-secondary: #b0c2c7;
+        --muted: #768f96;
+        --border: #1e3136;
+        --border-strong: #43646d;
+        --accent: #2dd4bf;
+        --accent-text: #5eead4;
+        --accent-eyebrow: #67c9de;
+        --teal: #2dd4bf;
+        --coral: #60a5fa;
+        --indigo: #38bdf8;
+        --ochre: #5eead4;
       }
 
       :root[data-mode='dark'][data-palette='c2'],
       :root[data-mode='dark'][data-palette='c5'] {
-        --accent: #5ba4c2;
-        --accent-text: #7cc0dc;
-        --accent-warm: #4fd1c5;
+        --heading: #7dd3fc;
+        --accent: #38bdf8;
+        --accent-text: #7dd3fc;
+        --accent-eyebrow: #5eead4;
+      }
+
+      /* Colour intensity modes for headings & accents */
+      :root[data-colorlevel='subtle'] {
+        --heading: var(--text);
+      }
+
+      :root[data-colorlevel='expressive'] .editorial-title,
+      :root[data-colorlevel='expressive'] .project-title,
+      :root[data-colorlevel='expressive'] .pub-title {
+        color: var(--heading);
+      }
+
+      :root[data-colorlevel='expressive'] .section-header {
+        border-bottom-color: var(--accent);
       }
 
       /* ==============================================================
@@ -631,7 +660,7 @@ const fontOptions = [
         letter-spacing: -0.02em;
         line-height: 1.18;
         margin: 0;
-        color: var(--text);
+        color: var(--heading);
       }
 
       .section-header {
@@ -640,22 +669,24 @@ const fontOptions = [
         justify-content: space-between;
         gap: 1rem;
         margin-bottom: 1.7rem;
-        padding-bottom: 0.8rem;
-        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, var(--border));
       }
 
       .section-eyebrow {
         font-family: var(--font-mono);
         font-size: 0.7rem;
+        font-weight: 500;
         text-transform: uppercase;
-        letter-spacing: 0.095em;
-        color: var(--accent-warm);
+        letter-spacing: 0.1em;
+        color: var(--accent-eyebrow);
         display: block;
         margin-bottom: 0.34rem;
       }
 
       .section-more {
         font-size: 0.84rem;
+        font-weight: 500;
         color: var(--accent-text);
       }
 
@@ -687,15 +718,17 @@ const fontOptions = [
         display: block;
         margin-top: 0.16rem;
         font-size: 0.7rem;
+        color: var(--accent-eyebrow);
       }
 
       .editorial-title {
         font-family: var(--font-display);
         font-size: 1.28rem;
         font-weight: var(--h2-weight);
-        color: var(--text);
+        color: var(--subheading);
         margin: 0 0 0.4rem;
         line-height: 1.26;
+        transition: color 0.15s ease;
       }
 
       .editorial-row:hover .editorial-title {
@@ -719,12 +752,12 @@ const fontOptions = [
       }
 
       .accent-label {
-        color: var(--accent-warm);
-        font-weight: 500;
+        color: var(--accent-eyebrow);
+        font-weight: 600;
       }
 
       .editorial-arrow {
-        color: var(--accent-warm);
+        color: var(--accent-text);
         justify-self: end;
       }
 
@@ -739,8 +772,8 @@ const fontOptions = [
         aspect-ratio: 16 / 9;
         margin-bottom: 1.05rem;
         background: var(--bg-subtle);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
+        border-top: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+        border-bottom: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
         overflow: hidden;
       }
 
@@ -753,7 +786,7 @@ const fontOptions = [
       .project-meta {
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        color: var(--muted);
+        color: var(--accent-eyebrow);
         margin-bottom: 0.35rem;
       }
 
@@ -762,7 +795,7 @@ const fontOptions = [
         font-size: 1.22rem;
         font-weight: var(--h2-weight);
         margin: 0 0 0.4rem;
-        color: var(--text);
+        color: var(--subheading);
       }
 
       .project-desc {
@@ -788,13 +821,14 @@ const fontOptions = [
       .pub-year {
         font-family: var(--font-mono);
         font-size: 0.75rem;
-        color: var(--muted);
+        color: var(--accent-eyebrow);
+        font-weight: 500;
       }
 
       .pub-title {
         font-weight: 560;
         font-size: 1rem;
-        color: var(--text);
+        color: var(--subheading);
         margin-bottom: 0.24rem;
       }
 
@@ -979,6 +1013,13 @@ const fontOptions = [
                   </button>
                 ))
               }
+            </div>
+
+            <div class="ctrl-set" role="group" aria-label="Heading colour intensity">
+              <span class="ctrl-label">Headings</span>
+              <button class="pill" type="button" data-set="colorlevel" data-val="rich" aria-pressed="true">Rich Mineral</button>
+              <button class="pill" type="button" data-set="colorlevel" data-val="expressive" aria-pressed="false">All Headings Coloured</button>
+              <button class="pill" type="button" data-set="colorlevel" data-val="subtle" aria-pressed="false">Subtle</button>
             </div>
 
             <div class="ctrl-set" role="group" aria-label="Hero image check">
@@ -1268,7 +1309,7 @@ const fontOptions = [
         });
 
         copyBtn?.addEventListener('click', async () => {
-          const text = `Hero: ${(root.dataset.img || 'ks3').toUpperCase()} (Clear overlay) · HeaderStyle: ${root.dataset.herostyle} · Palette: ${(root.dataset.palette || 'c1').toUpperCase()} · Font: ${root.dataset.fonts} (${root.dataset.mode})`;
+          const text = `Hero: ${(root.dataset.img || 'ks3').toUpperCase()} (Clear overlay) · HeaderStyle: ${root.dataset.herostyle} · Palette: ${(root.dataset.palette || 'c1').toUpperCase()} · Headings: ${root.dataset.colorlevel} · Font: ${root.dataset.fonts} (${root.dataset.mode})`;
           try {
             await navigator.clipboard.writeText(text);
             copyBtn.textContent = 'Copied ✓';
