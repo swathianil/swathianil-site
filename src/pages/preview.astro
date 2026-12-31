@@ -394,6 +394,103 @@ const artworks = [
       }
 
       /* ==============================================================
+         AT-A-GLANCE SIDE-BY-SIDE COMPARISON GRIDS
+         ============================================================== */
+      .compare-section {
+        border-bottom: 1px solid var(--border);
+        background: var(--bg-subtle);
+        padding: 1.5rem 0 1.75rem;
+      }
+
+      .compare-block {
+        margin-bottom: 1.5rem;
+      }
+
+      .compare-block:last-child {
+        margin-bottom: 0;
+      }
+
+      .compare-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      .specimen-tile {
+        appearance: none;
+        text-align: left;
+        cursor: pointer;
+        padding: 0.95rem 1rem;
+        border: 1.5px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .specimen-tile[aria-pressed='true'] {
+        border-color: var(--accent) !important;
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+
+      .specimen-code {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.67rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        opacity: 0.72;
+      }
+
+      .specimen-head {
+        font-size: 1.25rem;
+        line-height: 1.15;
+        margin: 0;
+      }
+
+      .specimen-body {
+        font-size: 0.78rem;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .specimen-swatches {
+        display: flex;
+        gap: 0.3rem;
+        margin-top: auto;
+        padding-top: 0.35rem;
+        align-items: center;
+      }
+
+      .mini-chip {
+        width: 14px;
+        height: 14px;
+        border: 1px solid rgba(128, 128, 128, 0.3);
+        display: inline-block;
+      }
+
+      .specimen-accent-sample {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        margin-left: auto;
+        font-weight: 500;
+      }
+
+      @media (max-width: 900px) {
+        .compare-grid-4 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 520px) {
+        .compare-grid-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ==============================================================
          ARTWORK GALLERY STRIP (SIDE-BY-SIDE COMPARISON)
          ============================================================== */
       .gallery-strip {
@@ -1030,36 +1127,214 @@ const artworks = [
       </div>
     </div>
 
-    <!-- Side-by-Side Header Artwork Picker -->
-    <div class="gallery-strip">
+    <!-- All Design Choices At a Glance (Palettes + Fonts + Artworks Side-by-Side) -->
+    <div class="compare-section">
       <div class="container">
-        <div class="strip-head">
-          <span class="eyebrow">Header Artwork Options — click any piece to preview in the hero below</span>
-          <span class="eyebrow" id="active-summary">A1 · Newsreader + Inter · Wide Strip · #01 Modern Cajal Ink</span>
+        <div class="compare-block">
+          <div class="strip-head">
+            <span class="eyebrow">1. Palettes Side-by-Side — click any palette to apply below</span>
+            <span class="eyebrow" id="active-summary">A1 · Newsreader + Inter · Wide Strip · #01 Modern Cajal Ink</span>
+          </div>
+
+          <div class="compare-grid-4">
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="palette"
+              data-val="a1"
+              aria-pressed="true"
+              style="background:#faf9f6; border-color:#e5e0d8; color:#1c1917;"
+            >
+              <span class="specimen-code" style="color:#78716c;">A1 · Warm Paper</span>
+              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
+                Terracotta Ink
+              </div>
+              <p class="specimen-body" style="color:#4b4844;">
+                Soft alabaster canvas, warm charcoal ink, muted terracotta accents.
+              </p>
+              <div class="specimen-swatches">
+                <span class="mini-chip" style="background:#faf9f6;"></span>
+                <span class="mini-chip" style="background:#1c1917;"></span>
+                <span class="mini-chip" style="background:#4b4844;"></span>
+                <span class="mini-chip" style="background:#9a3412;"></span>
+                <span class="specimen-accent-sample" style="color:#9a3412;">Interactive →</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="palette"
+              data-val="a2"
+              aria-pressed="false"
+              style="background:#faf9f6; border-color:#e6e0da; color:#1c1917;"
+            >
+              <span class="specimen-code" style="color:#78716c;">A2 · Warm Paper</span>
+              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
+                Deep Burgundy
+              </div>
+              <p class="specimen-body" style="color:#4a4543;">
+                Same warm alabaster paper paired with rich scholarly burgundy.
+              </p>
+              <div class="specimen-swatches">
+                <span class="mini-chip" style="background:#faf9f6;"></span>
+                <span class="mini-chip" style="background:#1c1917;"></span>
+                <span class="mini-chip" style="background:#4a4543;"></span>
+                <span class="mini-chip" style="background:#7f1d1d;"></span>
+                <span class="specimen-accent-sample" style="color:#7f1d1d;">Interactive →</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="palette"
+              data-val="b1"
+              aria-pressed="false"
+              style="background:#fcfcfd; border-color:#e2e8f0; color:#111827;"
+            >
+              <span class="specimen-code" style="color:#64748b;">B1 · Mineral Ink</span>
+              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
+                Deep Teal
+              </div>
+              <p class="specimen-body" style="color:#475569;">
+                Crisp whisper-cool white, deep navy ink, calm mineral teal accent.
+              </p>
+              <div class="specimen-swatches">
+                <span class="mini-chip" style="background:#fcfcfd;"></span>
+                <span class="mini-chip" style="background:#111827;"></span>
+                <span class="mini-chip" style="background:#475569;"></span>
+                <span class="mini-chip" style="background:#0f6266;"></span>
+                <span class="specimen-accent-sample" style="color:#0f6266;">Interactive →</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="palette"
+              data-val="b2"
+              aria-pressed="false"
+              style="background:#f8faf9; border-color:#dce5e3; color:#0f1c1e;"
+            >
+              <span class="specimen-code" style="color:#607578;">B2 · Cool Stone</span>
+              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
+                Teal &amp; Ochre
+              </div>
+              <p class="specimen-body" style="color:#3b4f52;">
+                Subtle mineral stone ground, forest-teal headings, ochre highlights.
+              </p>
+              <div class="specimen-swatches">
+                <span class="mini-chip" style="background:#f8faf9;"></span>
+                <span class="mini-chip" style="background:#0f1c1e;"></span>
+                <span class="mini-chip" style="background:#3b4f52;"></span>
+                <span class="mini-chip" style="background:#0d5c57;"></span>
+                <span class="specimen-accent-sample" style="color:#0d5c57;">Interactive →</span>
+              </div>
+            </button>
+          </div>
         </div>
 
-        <div class="artwork-grid">
-          {
-            artworks.map((art, i) => (
-              <button
-                type="button"
-                class="art-option"
-                data-art-id={art.id}
-                data-art-src={art.src}
-                data-art-label={`#${art.num} ${art.name}`}
-                aria-pressed={i === 0 ? 'true' : 'false'}
-              >
-                <div class="art-thumb-wrap">
-                  <img class="art-img-adapt" src={art.src} alt={art.name} loading="eager" />
-                </div>
-                <div class="art-name">
-                  <span class="art-num">{art.num}</span>
-                  <span>{art.name}</span>
-                </div>
-                <div class="art-sub">{art.subtitle}</div>
-              </button>
-            ))
-          }
+        <div class="compare-block">
+          <div class="strip-head">
+            <span class="eyebrow">2. Font Pairings Side-by-Side — click any pairing to apply below</span>
+          </div>
+
+          <div class="compare-grid-4">
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="fonts"
+              data-val="newsreader"
+              aria-pressed="true"
+            >
+              <span class="specimen-code">Newsreader + Inter</span>
+              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500; font-size:1.45rem;">
+                Swathi Anil
+              </div>
+              <p class="specimen-body" style="font-family:'Inter',sans-serif; color:var(--text-secondary);">
+                Editorial serif display with crisp modern sans body copy.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="fonts"
+              data-val="instrument"
+              aria-pressed="false"
+            >
+              <span class="specimen-code">Instrument Serif + Inter</span>
+              <div class="specimen-head" style="font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:1.75rem;">
+                Swathi Anil
+              </div>
+              <p class="specimen-body" style="font-family:'Inter',sans-serif; color:var(--text-secondary);">
+                Tall, expressive gallery serif paired with understated sans body.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="fonts"
+              data-val="fraunces"
+              aria-pressed="false"
+            >
+              <span class="specimen-code">Fraunces + Jakarta</span>
+              <div class="specimen-head" style="font-family:'Fraunces',Georgia,serif; font-weight:500; font-size:1.4rem;">
+                Swathi Anil
+              </div>
+              <p class="specimen-body" style="font-family:'Plus Jakarta Sans',sans-serif; color:var(--text-secondary);">
+                Warm modern optical serif paired with soft geometric sans.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="specimen-tile"
+              data-set="fonts"
+              data-val="inter"
+              aria-pressed="false"
+            >
+              <span class="specimen-code">Inter (Pure Sans)</span>
+              <div class="specimen-head" style="font-family:'Inter',sans-serif; font-weight:600; letter-spacing:-0.03em; font-size:1.35rem;">
+                Swathi Anil
+              </div>
+              <p class="specimen-body" style="font-family:'Inter',sans-serif; color:var(--text-secondary);">
+                Clean Swiss architectural sans throughout (current baseline).
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <div class="compare-block">
+          <div class="strip-head">
+            <span class="eyebrow">3. Artistic Header Options Side-by-Side — click any artwork to preview in the hero below</span>
+          </div>
+
+          <div class="artwork-grid">
+            {
+              artworks.map((art, i) => (
+                <button
+                  type="button"
+                  class="art-option"
+                  data-art-id={art.id}
+                  data-art-src={art.src}
+                  data-art-label={`#${art.num} ${art.name}`}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                >
+                  <div class="art-thumb-wrap">
+                    <img class="art-img-adapt" src={art.src} alt={art.name} loading="eager" />
+                  </div>
+                  <div class="art-name">
+                    <span class="art-num">{art.num}</span>
+                    <span>{art.name}</span>
+                  </div>
+                  <div class="art-sub">{art.subtitle}</div>
+                </button>
+              ))
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -1321,7 +1596,7 @@ const artworks = [
             if (!key || !val) return;
             root.dataset[key] = val;
             document.querySelectorAll(`[data-set="${key}"]`).forEach((b) => {
-              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+              b.setAttribute('aria-pressed', b.getAttribute('data-val') === val ? 'true' : 'false');
             });
             updateSummary();
           });
