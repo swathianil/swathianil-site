@@ -19,177 +19,145 @@ const posts = (await getCollection('writing'))
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
 
-const slides = [
-  {
-    id: 'final_ks3',
-    code: 'KS3',
-    name: 'KS3 · Nihonga + Kintsugi + Left Sienna',
-    note: 'Kintsugi gold-leaf creeks + gold-dusted shoals + warm terracotta/sienna on left',
-    src: withBase('/preview/final_ks3.webp'),
-  },
-  {
-    id: 'final_ks1',
-    code: 'KS1',
-    name: 'KS1 · Kintsugi + Terracotta Silt Plumes',
-    note: 'Kintsugi veins + terracotta silt plumes drifting in lagoon & left marsh',
-    src: withBase('/preview/final_ks1.webp'),
-  },
-  {
-    id: 'final_ks2',
-    code: 'KS2',
-    name: 'KS2 · Sienna Left Coast + Copper-Teal',
-    note: 'Richer sienna/terracotta clay flats on left + Kintsugi gold creeks',
-    src: withBase('/preview/final_ks2.webp'),
-  },
-  {
-    id: 'final_ks4',
-    code: 'KS4',
-    name: 'KS4 · Jewel Terracotta-Teal Confluence',
-    note: 'Terracotta mineral ribbons in upper & lower bays + fine Kintsugi creeks',
-    src: withBase('/preview/final_ks4.webp'),
-  },
-  {
-    id: 'kabuki_rimpa',
-    code: 'K3',
-    name: 'K3 · Nihonga Baseline (No Kintsugi)',
-    note: 'Kept for reference — subtle gold shoals without Kintsugi creek veins',
-    src: withBase('/preview/kabuki_rimpa.webp'),
-  },
+const fontOptions = [
+  { id: 'newsreader', name: 'Newsreader', sub: 'Modern literary book serif (current fav)' },
+  { id: 'cormorant', name: 'Cormorant Garamond', sub: 'High-contrast Parisian gallery serif' },
+  { id: 'ebgaramond', name: 'EB Garamond', sub: 'Timeless Renaissance scholarly serif' },
+  { id: 'lora', name: 'Lora', sub: 'Warm calligraphic contemporary serif' },
+  { id: 'sourceserif', name: 'Source Serif 4', sub: 'Crisp architectural editorial serif' },
+  { id: 'playfair', name: 'Playfair Display', sub: 'Authoritative magazine display serif' },
+  { id: 'baskerville', name: 'Libre Baskerville', sub: 'Classic British literary press serif' },
 ];
 ---
 
 <!doctype html>
 <html
   lang="en-GB"
-  data-palette="a1"
+  data-palette="p1"
   data-fonts="newsreader"
-  data-scrim="luminous"
-  data-namepos="lower"
+  data-herostyle="titlecase"
+  data-img="ks3"
   data-mode="light"
 >
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Swipeable Hero Preview · {PROFILE.name}</title>
+    <title>Palette, Font &amp; Header Style Studio · {PROFILE.name}</title>
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
       rel="stylesheet"
     />
     <style>
       /* ==============================================================
-         CLEAN MINIMAL PALETTES
+         4 MICRO-TUNED PALETTES: B2 BONE + WHISPER OF A1 TERRACOTTA
          ============================================================== */
       :root,
-      :root[data-palette='a1'] {
-        --bg: #faf9f6;
-        --bg-subtle: #f3f1ec;
-        --surface: #faf9f6;
-        --text: #1c1917;
-        --text-secondary: #4b4844;
-        --muted: #78716c;
-        --border: #e5e0d8;
-        --border-strong: #b8b0a4;
-        --accent: #9a3412;
-        --accent-text: #9a3412;
-        --teal: #0f6266;
-        --coral: #9a3412;
-        --indigo: #0f6266;
-        --ochre: #b45309;
-      }
-
-      :root[data-palette='a2'] {
-        --bg: #faf9f6;
-        --bg-subtle: #f3f0ec;
-        --surface: #faf9f6;
-        --text: #1c1917;
-        --text-secondary: #4a4543;
-        --muted: #78716c;
-        --border: #e6e0da;
-        --border-strong: #b5aba3;
-        --accent: #7f1d1d;
-        --accent-text: #7f1d1d;
-        --teal: #115e59;
-        --coral: #7f1d1d;
-        --indigo: #7f1d1d;
-        --ochre: #a16207;
-      }
-
-      :root[data-palette='b1'] {
-        --bg: #fcfcfd;
-        --bg-subtle: #f3f6f8;
-        --surface: #fcfcfd;
-        --text: #111827;
-        --text-secondary: #475569;
-        --muted: #64748b;
-        --border: #e2e8f0;
-        --border-strong: #94a3b8;
-        --accent: #0f6266;
-        --accent-text: #0f6266;
-        --teal: #0f6266;
-        --coral: #b45309;
-        --indigo: #0f6266;
-        --ochre: #b45309;
-      }
-
-      :root[data-palette='b2'] {
-        --bg: #f6f7f4;
-        --bg-subtle: #ecefe9;
-        --surface: #f6f7f4;
-        --text: #0f1c1a;
-        --text-secondary: #3b4f4b;
-        --muted: #607570;
-        --border: #dae1dc;
-        --border-strong: #93a69e;
+      :root[data-palette='p1'] {
+        /* P1: Warm Bone + Forest Teal & Terracotta Whisper */
+        --bg: #f8f7f3;
+        --bg-subtle: #efede7;
+        --surface: #f8f7f3;
+        --text: #141917;
+        --text-secondary: #414945;
+        --muted: #6c736e;
+        --border: #dfdCD4;
+        --border-strong: #a6a39a;
         --accent: #0d5c52;
         --accent-text: #0d5c52;
+        --accent-warm: #9a4424;
         --teal: #0d5c52;
-        --coral: #b45309;
+        --coral: #9a4424;
         --indigo: #0d5c52;
+        --ochre: #b05a28;
+      }
+
+      :root[data-palette='p2'] {
+        /* P2: Alabaster Bone + Mineral Teal Ink & Clay Accent */
+        --bg: #f9f8f4;
+        --bg-subtle: #f1efe9;
+        --surface: #f9f8f4;
+        --text: #1a1917;
+        --text-secondary: #474642;
+        --muted: #736f69;
+        --border: #e3dfd7;
+        --border-strong: #afa99f;
+        --accent: #0f5c58;
+        --accent-text: #0f5c58;
+        --accent-warm: #9e4726;
+        --teal: #0f5c58;
+        --coral: #9e4726;
+        --indigo: #0f5c58;
         --ochre: #b45309;
       }
 
-      :root[data-mode='dark'][data-palette='a1'],
-      :root[data-mode='dark'][data-palette='a2'] {
-        --bg: #121110;
-        --bg-subtle: #1a1816;
-        --surface: #121110;
-        --text: #f5f3ef;
-        --text-secondary: #c2bcb2;
-        --muted: #8a837a;
-        --border: #2a2623;
-        --border-strong: #575049;
-        --accent: #e07a5f;
-        --accent-text: #e07a5f;
-        --teal: #5eead4;
-        --coral: #e07a5f;
-        --indigo: #e07a5f;
-        --ochre: #eab308;
+      :root[data-palette='p3'] {
+        /* P3: Field Bone + Earth Terracotta Primary & Teal Secondary */
+        --bg: #f6f6f2;
+        --bg-subtle: #ecece6;
+        --surface: #f6f6f2;
+        --text: #131c1a;
+        --text-secondary: #3f4c49;
+        --muted: #67726e;
+        --border: #dcded8;
+        --border-strong: #9aa29d;
+        --accent: #963c1e;
+        --accent-text: #963c1e;
+        --accent-warm: #0d5c52;
+        --teal: #0d5c52;
+        --coral: #963c1e;
+        --indigo: #963c1e;
+        --ochre: #b45309;
       }
 
-      :root[data-mode='dark'][data-palette='b1'],
-      :root[data-mode='dark'][data-palette='b2'] {
-        --bg: #0b1012;
-        --bg-subtle: #121a1d;
-        --surface: #0b1012;
-        --text: #f1f5f7;
-        --text-secondary: #b4c2cb;
-        --muted: #788a96;
-        --border: #1e2a30;
-        --border-strong: #475c66;
-        --accent: #2dd4bf;
-        --accent-text: #2dd4bf;
-        --teal: #2dd4bf;
-        --coral: #f59e0b;
-        --indigo: #2dd4bf;
-        --ochre: #f59e0b;
+      :root[data-palette='p4'] {
+        /* P4: Linen Bone + Deep Teal Links & Warm Sienna Accents */
+        --bg: #f7f5f0;
+        --bg-subtle: #eeeae2;
+        --surface: #f7f5f0;
+        --text: #171918;
+        --text-secondary: #454745;
+        --muted: #726e68;
+        --border: #e0dbd1;
+        --border-strong: #aca599;
+        --accent: #0f5d57;
+        --accent-text: #0f5d57;
+        --accent-warm: #a34828;
+        --teal: #0f5d57;
+        --coral: #a34828;
+        --indigo: #0f5d57;
+        --ochre: #b45309;
+      }
+
+      :root[data-mode='dark'] {
+        --bg: #101211;
+        --bg-subtle: #171a18;
+        --surface: #101211;
+        --text: #f3f1ec;
+        --text-secondary: #bcb9b1;
+        --muted: #84837c;
+        --border: #252826;
+        --border-strong: #515451;
+        --accent: #38b2a0;
+        --accent-text: #38b2a0;
+        --accent-warm: #de7e5c;
+        --teal: #38b2a0;
+        --coral: #de7e5c;
+        --indigo: #38b2a0;
+        --ochre: #e5a93c;
+      }
+
+      :root[data-mode='dark'][data-palette='p3'] {
+        --accent: #de7e5c;
+        --accent-text: #de7e5c;
+        --accent-warm: #38b2a0;
       }
 
       /* ==============================================================
-         FONT PAIRINGS
+         7 CURATED LITERARY / EDITORIAL SERIF PAIRINGS
          ============================================================== */
       :root,
       :root[data-fonts='newsreader'] {
@@ -198,30 +166,61 @@ const slides = [
         --font-mono: 'JetBrains Mono', ui-monospace, monospace;
         --h1-weight: 500;
         --h2-weight: 500;
+        --h1-scale: 1;
       }
 
-      :root[data-fonts='instrument'] {
-        --font-display: 'Instrument Serif', Georgia, serif;
+      :root[data-fonts='cormorant'] {
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --h1-weight: 500;
+        --h2-weight: 600;
+        --h1-scale: 1.16;
+      }
+
+      :root[data-fonts='ebgaramond'] {
+        --font-display: 'EB Garamond', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --h1-weight: 500;
+        --h2-weight: 500;
+        --h1-scale: 1.08;
+      }
+
+      :root[data-fonts='lora'] {
+        --font-display: 'Lora', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --h1-weight: 500;
+        --h2-weight: 500;
+        --h1-scale: 0.98;
+      }
+
+      :root[data-fonts='sourceserif'] {
+        --font-display: 'Source Serif 4', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --h1-weight: 500;
+        --h2-weight: 500;
+        --h1-scale: 1;
+      }
+
+      :root[data-fonts='playfair'] {
+        --font-display: 'Playfair Display', Georgia, serif;
+        --font-sans: 'Source Sans 3', 'Inter', -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --h1-weight: 500;
+        --h2-weight: 500;
+        --h1-scale: 0.98;
+      }
+
+      :root[data-fonts='baskerville'] {
+        --font-display: 'Libre Baskerville', Georgia, serif;
         --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         --font-mono: 'JetBrains Mono', ui-monospace, monospace;
         --h1-weight: 400;
         --h2-weight: 400;
-      }
-
-      :root[data-fonts='fraunces'] {
-        --font-display: 'Fraunces', Georgia, serif;
-        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-        --h1-weight: 500;
-        --h2-weight: 500;
-      }
-
-      :root[data-fonts='inter'] {
-        --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-        --h1-weight: 600;
-        --h2-weight: 580;
+        --h1-scale: 0.9;
       }
 
       *,
@@ -262,40 +261,46 @@ const slides = [
       }
 
       /* ==============================================================
-         ULTRA-SLIM STICKY CONTROL BAR (ZERO PAGE BLOAT ABOVE HERO)
+         COMPACT STICKY STUDIO CONTROL BAR
          ============================================================== */
       .studio-bar {
         position: sticky;
         top: 0;
         z-index: 60;
-        background: #141416;
+        background: #141514;
         color: #f4f4f5;
-        border-bottom: 1px solid #27272a;
-        padding: 0.45rem 1rem;
+        border-bottom: 1px solid #272827;
+        padding: 0.52rem 1rem;
         font-family: 'Inter', -apple-system, sans-serif;
       }
 
       .studio-inner {
-        max-width: 1240px;
+        max-width: 1260px;
         margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+      }
+
+      .studio-row {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 0.45rem 1rem;
+        gap: 0.4rem 1rem;
       }
 
       .studio-controls {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.4rem 0.95rem;
+        gap: 0.36rem 0.9rem;
       }
 
       .ctrl-set {
         display: flex;
         align-items: center;
-        gap: 0.25rem;
+        gap: 0.24rem;
         flex-wrap: wrap;
       }
 
@@ -304,36 +309,41 @@ const slides = [
         font-size: 0.63rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #71717a;
-        margin-right: 0.12rem;
+        color: #848784;
+        margin-right: 0.14rem;
       }
 
       .pill {
         appearance: none;
-        border: 1px solid #2e2e33;
+        border: 1px solid #2e302e;
         background: transparent;
-        color: #d4d4d8;
-        padding: 0.18rem 0.48rem;
-        font-size: 0.7rem;
+        color: #d4d6d4;
+        padding: 0.19rem 0.5rem;
+        font-size: 0.71rem;
         font-family: 'Inter', sans-serif;
         cursor: pointer;
         border-radius: 2px;
         display: inline-flex;
         align-items: center;
-        gap: 0.3rem;
+        gap: 0.32rem;
         transition: all 0.13s ease;
       }
 
       .pill:hover {
-        border-color: #71717a;
+        border-color: #717571;
         color: #ffffff;
       }
 
       .pill[aria-pressed='true'] {
-        background: #ffffff;
-        color: #09090b;
-        border-color: #ffffff;
-        font-weight: 560;
+        background: #f8f7f3;
+        color: #141917;
+        border-color: #f8f7f3;
+        font-weight: 580;
+      }
+
+      .swatch-pair {
+        display: inline-flex;
+        gap: 2px;
       }
 
       .dot {
@@ -343,17 +353,11 @@ const slides = [
         display: inline-block;
       }
 
-      .studio-actions {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-      }
-
       .studio-copy {
-        border: 1px solid #3f3f46;
-        background: #27272a;
+        border: 1px solid #404440;
+        background: #242724;
         color: #ffffff;
-        padding: 0.22rem 0.62rem;
+        padding: 0.24rem 0.65rem;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.7rem;
         cursor: pointer;
@@ -361,187 +365,49 @@ const slides = [
       }
 
       .studio-copy:hover {
-        background: #3f3f46;
+        background: #333833;
       }
 
       /* ==============================================================
-         SWIPEABLE FULL-BLEED HERO CAROUSEL (ZERO SCROLL NEEDED!)
+         LOCKED FULL-BLEED HERO (KS3 + CLEAR OVERLAY + 5 HEADER STYLES)
          ============================================================== */
       .hero-fullbleed {
         position: relative;
         width: 100%;
         margin-top: 0;
-        min-height: 600px;
-        height: clamp(600px, 84vh, 840px);
+        min-height: 590px;
+        height: clamp(590px, 80vh, 800px);
         overflow: hidden;
         background: #0b181a;
         color: #ffffff;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        user-select: none;
-        touch-action: pan-y;
-        cursor: grab;
       }
 
-      .hero-fullbleed:active {
-        cursor: grabbing;
-      }
-
-      /* Crossfading image stack (preloaded -> instant zero-flicker swipe) */
-      .hero-slide-img {
+      .hero-bg-img {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center 14%;
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        pointer-events: none;
       }
 
-      .hero-slide-img[data-active='true'] {
-        opacity: 1;
-      }
-
-      .hero-fullbleed-scrim {
+      /* Clear overlay: top 58% untouched, crisp gentle cushion only at bottom */
+      .hero-clear-scrim {
         position: absolute;
         inset: 0;
         z-index: 2;
         pointer-events: none;
-        transition: background 0.2s ease;
-        /* Keep top 55% bright & untouched; gently cushion only the lower text zone */
         background:
-          linear-gradient(180deg, rgba(6, 18, 21, 0.28) 0%, rgba(6, 18, 21, 0) 18%, rgba(6, 18, 21, 0) 48%, rgba(6, 16, 19, 0.52) 82%, rgba(6, 16, 19, 0.72) 100%),
-          radial-gradient(ellipse 58% 45% at 22% 76%, rgba(6, 16, 19, 0.38) 0%, rgba(6, 16, 19, 0) 78%);
-      }
-
-      :root[data-scrim='clear'] .hero-fullbleed-scrim {
-        background:
-          linear-gradient(180deg, rgba(6, 18, 21, 0.18) 0%, rgba(6, 18, 21, 0) 16%, rgba(6, 18, 21, 0) 58%, rgba(6, 16, 19, 0.42) 100%);
-      }
-
-      :root[data-scrim='balanced'] .hero-fullbleed-scrim {
-        background:
-          linear-gradient(180deg, rgba(6, 16, 19, 0.36) 0%, rgba(6, 16, 19, 0.06) 30%, rgba(6, 16, 19, 0.62) 82%, rgba(6, 16, 19, 0.8) 100%),
-          radial-gradient(ellipse 62% 52% at 24% 72%, rgba(6, 16, 19, 0.48) 0%, rgba(6, 16, 19, 0) 78%);
-      }
-
-      /* Left / Right Swipe Arrows directly inside Hero */
-      .hero-arrow {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 6;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.32);
-        background: rgba(10, 18, 20, 0.42);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        color: #ffffff;
-        font-size: 1.35rem;
-        line-height: 1;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-      }
-
-      .hero-arrow:hover {
-        background: rgba(10, 18, 20, 0.72);
-        border-color: rgba(255, 255, 255, 0.75);
-        transform: translateY(-50%) scale(1.06);
-      }
-
-      .hero-arrow.prev {
-        left: 1.1rem;
-      }
-
-      .hero-arrow.next {
-        right: 1.1rem;
-      }
-
-      /* Sleek floating in-header slide switcher bar at bottom-center */
-      .hero-switcher-dock {
-        position: relative;
-        z-index: 6;
-        padding: 0 1.25rem 1.1rem;
-        display: flex;
-        justify-content: center;
-      }
-
-      .hero-switcher-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 0.42rem 0.7rem;
-        background: rgba(10, 16, 18, 0.62);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 3px;
-        color: #ffffff;
-      }
-
-      .slide-tabs {
-        display: flex;
-        align-items: center;
-        gap: 0.22rem;
-      }
-
-      .slide-tab {
-        appearance: none;
-        border: 1px solid transparent;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.74);
-        padding: 0.2rem 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.71rem;
-        cursor: pointer;
-        border-radius: 2px;
-        transition: all 0.14s ease;
-      }
-
-      .slide-tab:hover {
-        color: #ffffff;
-        background: rgba(255, 255, 255, 0.12);
-      }
-
-      .slide-tab[aria-selected='true'] {
-        background: #ffffff;
-        color: #0b1416;
-        font-weight: 600;
-      }
-
-      .slide-caption {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.76rem;
-        color: rgba(255, 255, 255, 0.9);
-        padding-left: 0.55rem;
-        border-left: 1px solid rgba(255, 255, 255, 0.22);
-      }
-
-      .slide-caption strong {
-        color: #ffffff;
-        font-weight: 560;
-      }
-
-      .slide-hint {
-        font-family: var(--font-mono);
-        font-size: 0.66rem;
-        color: rgba(255, 255, 255, 0.6);
+          linear-gradient(180deg, rgba(6, 18, 21, 0.22) 0%, rgba(6, 18, 21, 0) 16%, rgba(6, 18, 21, 0) 56%, rgba(6, 16, 19, 0.5) 86%, rgba(6, 16, 19, 0.66) 100%);
       }
 
       .fb-nav {
         position: relative;
         z-index: 4;
-        padding: 1.45rem 0 0.75rem;
+        padding: 1.5rem 0 0.75rem;
       }
 
       .fb-nav-inner {
@@ -551,12 +417,12 @@ const slides = [
         gap: 1rem;
         font-size: 0.87rem;
         color: rgba(255, 255, 255, 0.92);
-        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
       }
 
       .fb-brand {
         font-family: var(--font-display);
-        font-size: 1.16rem;
+        font-size: 1.18rem;
         color: #ffffff;
       }
 
@@ -565,68 +431,49 @@ const slides = [
         gap: 1.65rem;
       }
 
-      .fb-content-stack {
+      .fb-stage {
         position: relative;
         z-index: 4;
         margin-top: auto;
-        padding: 0 3.5rem 1.35rem;
+        padding-bottom: 2.5rem;
       }
 
-      :root[data-namepos='mid'] .fb-content-stack {
-        margin-top: 0;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding-top: 3.5rem;
-      }
-
-      .fb-hero-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      :root[data-namepos='split'] .fb-hero-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 2rem;
-        align-items: end;
-      }
-
-      .fb-name-block {
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
+      /* Common text pieces inside hero */
+      .hero-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.86);
+        text-shadow: 0 1px 12px rgba(4, 14, 18, 0.7);
+        margin-bottom: 0.5rem;
+        display: none;
       }
 
       .fb-title {
         font-family: var(--font-display);
-        font-size: clamp(2.4rem, 4.8vw, 3.7rem);
         font-weight: var(--h1-weight);
-        letter-spacing: 0.055em;
-        text-transform: uppercase;
         color: #ffffff;
         margin: 0;
-        line-height: 1.04;
-        text-shadow: 0 2px 26px rgba(4, 14, 18, 0.72), 0 1px 4px rgba(4, 14, 18, 0.6);
+        text-shadow: 0 2px 24px rgba(4, 14, 18, 0.72), 0 1px 4px rgba(4, 14, 18, 0.6);
+        transition: all 0.2s ease;
       }
 
       .fb-byline {
         font-family: var(--font-display);
         font-style: italic;
-        font-size: clamp(1.06rem, 1.55vw, 1.28rem);
+        font-size: clamp(1.06rem, 1.5vw, 1.28rem);
         color: rgba(255, 255, 255, 0.94);
-        text-shadow: 0 2px 18px rgba(4, 14, 18, 0.7), 0 1px 3px rgba(4, 14, 18, 0.55);
+        text-shadow: 0 2px 16px rgba(4, 14, 18, 0.72), 0 1px 3px rgba(4, 14, 18, 0.55);
       }
 
       .fb-lead {
         max-width: 52ch;
         font-size: 0.97rem;
-        line-height: 1.6;
+        line-height: 1.62;
         color: rgba(255, 255, 255, 0.95);
-        margin: 0 0 0.85rem;
-        text-shadow: 0 1px 16px rgba(4, 14, 18, 0.72), 0 1px 3px rgba(4, 14, 18, 0.55);
+        margin: 0 0 0.95rem;
+        text-shadow: 0 1px 16px rgba(4, 14, 18, 0.74), 0 1px 3px rgba(4, 14, 18, 0.55);
       }
 
       .fb-links {
@@ -641,7 +488,7 @@ const slides = [
         color: rgba(255, 255, 255, 0.95);
         border-bottom: 1px solid rgba(255, 255, 255, 0.48);
         padding-bottom: 2px;
-        text-shadow: 0 1px 12px rgba(4, 14, 18, 0.65);
+        text-shadow: 0 1px 12px rgba(4, 14, 18, 0.68);
       }
 
       .fb-links a:hover {
@@ -649,15 +496,108 @@ const slides = [
         border-color: #ffffff;
       }
 
+      /* ---- HEADER STYLE 1: LARGE TITLE-CASE EDITORIAL (Default) ---- */
+      :root[data-herostyle='titlecase'] .hero-eyebrow {
+        display: block;
+      }
+      :root[data-herostyle='titlecase'] .fb-hero-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      :root[data-herostyle='titlecase'] .fb-title {
+        font-size: calc(clamp(3rem, 5.8vw, 4.7rem) * var(--h1-scale));
+        letter-spacing: -0.025em;
+        line-height: 1.0;
+      }
+      :root[data-herostyle='titlecase'] .fb-byline {
+        display: none;
+      }
+
+      /* ---- HEADER STYLE 2: TRACKED UPPERCASE CLASSIC ---- */
+      :root[data-herostyle='smallcaps'] .fb-hero-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      :root[data-herostyle='smallcaps'] .fb-title {
+        font-size: calc(clamp(2.35rem, 4.5vw, 3.55rem) * var(--h1-scale));
+        letter-spacing: 0.085em;
+        text-transform: uppercase;
+        line-height: 1.06;
+      }
+
+      /* ---- HEADER STYLE 3: POETIC ITALIC DISPLAY ---- */
+      :root[data-herostyle='italic'] .hero-eyebrow {
+        display: block;
+      }
+      :root[data-herostyle='italic'] .fb-hero-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+      :root[data-herostyle='italic'] .fb-title {
+        font-style: italic;
+        font-weight: 400;
+        font-size: calc(clamp(3.2rem, 6.2vw, 5rem) * var(--h1-scale));
+        letter-spacing: -0.015em;
+        line-height: 1.0;
+      }
+      :root[data-herostyle='italic'] .fb-byline {
+        display: none;
+      }
+
+      /* ---- HEADER STYLE 4: SPLIT ARCHITECTURAL MASTHEAD ---- */
+      :root[data-herostyle='masthead'] .fb-hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: 2.5rem;
+        align-items: end;
+      }
+      :root[data-herostyle='masthead'] .fb-name-col {
+        padding-right: 1.5rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.32);
+      }
+      :root[data-herostyle='masthead'] .fb-title {
+        font-size: calc(clamp(2.8rem, 5vw, 4.15rem) * var(--h1-scale));
+        letter-spacing: -0.02em;
+        line-height: 1.02;
+        margin-bottom: 0.4rem;
+      }
+
+      /* ---- HEADER STYLE 5: CENTRED MONUMENTAL EXHIBITION ---- */
+      :root[data-herostyle='centered'] .fb-hero-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+      }
+      :root[data-herostyle='centered'] .hero-eyebrow {
+        display: block;
+      }
+      :root[data-herostyle='centered'] .fb-title {
+        font-size: calc(clamp(3rem, 5.8vw, 4.6rem) * var(--h1-scale));
+        letter-spacing: 0.04em;
+        line-height: 1.02;
+      }
+      :root[data-herostyle='centered'] .fb-lead {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      :root[data-herostyle='centered'] .fb-links {
+        justify-content: center;
+      }
+
       /* ==============================================================
-         CLEAN MINIMAL EDITORIAL BODY BELOW HERO
+         CLEAN EDITORIAL BODY + FONT SPECIMEN COMPARE STRIP
          ============================================================== */
       .preview-main {
-        padding: 4.5rem 0 5.5rem;
+        padding: 4rem 0 5.5rem;
       }
 
       section {
-        margin-top: 4.75rem;
+        margin-top: 4.5rem;
       }
 
       section:first-child {
@@ -666,7 +606,7 @@ const slides = [
 
       h2 {
         font-family: var(--font-display);
-        font-size: clamp(1.32rem, 2.3vw, 1.68rem);
+        font-size: clamp(1.38rem, 2.4vw, 1.75rem);
         font-weight: var(--h2-weight);
         letter-spacing: -0.02em;
         line-height: 1.18;
@@ -679,7 +619,7 @@ const slides = [
         align-items: baseline;
         justify-content: space-between;
         gap: 1rem;
-        margin-bottom: 1.75rem;
+        margin-bottom: 1.7rem;
         padding-bottom: 0.8rem;
         border-bottom: 1px solid var(--border);
       }
@@ -689,16 +629,17 @@ const slides = [
         font-size: 0.7rem;
         text-transform: uppercase;
         letter-spacing: 0.095em;
-        color: var(--muted);
+        color: var(--accent-warm);
         display: block;
         margin-bottom: 0.34rem;
       }
 
       .section-more {
         font-size: 0.84rem;
-        color: var(--muted);
+        color: var(--accent-text);
       }
 
+      /* Editorial Writing Rows */
       .editorial-row {
         display: grid;
         grid-template-columns: 150px minmax(0, 1fr) 26px;
@@ -730,11 +671,11 @@ const slides = [
 
       .editorial-title {
         font-family: var(--font-display);
-        font-size: 1.24rem;
+        font-size: 1.28rem;
         font-weight: var(--h2-weight);
         color: var(--text);
         margin: 0 0 0.4rem;
-        line-height: 1.28;
+        line-height: 1.26;
       }
 
       .editorial-row:hover .editorial-title {
@@ -758,15 +699,16 @@ const slides = [
       }
 
       .accent-label {
-        color: var(--accent-text);
+        color: var(--accent-warm);
         font-weight: 500;
       }
 
       .editorial-arrow {
-        color: var(--muted);
+        color: var(--accent-warm);
         justify-self: end;
       }
 
+      /* Projects */
       .project-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -797,7 +739,7 @@ const slides = [
 
       .project-title {
         font-family: var(--font-display);
-        font-size: 1.18rem;
+        font-size: 1.22rem;
         font-weight: var(--h2-weight);
         margin: 0 0 0.4rem;
         color: var(--text);
@@ -809,6 +751,7 @@ const slides = [
         margin: 0 0 0.7rem;
       }
 
+      /* Publications */
       .pub-row {
         display: grid;
         grid-template-columns: 78px minmax(0, 1fr);
@@ -858,6 +801,61 @@ const slides = [
         gap: 0.35rem 1.1rem;
         font-family: var(--font-mono);
         font-size: 0.74rem;
+        color: var(--accent-text);
+      }
+
+      /* Side-by-Side All 7 Font Specimens Section */
+      .font-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 2.5rem;
+      }
+
+      .font-specimen {
+        appearance: none;
+        border: none;
+        border-top: 1px solid var(--border);
+        background: transparent;
+        text-align: left;
+        padding: 1.1rem 0 0.75rem;
+        cursor: pointer;
+        color: inherit;
+        font-family: inherit;
+      }
+
+      .font-specimen[aria-pressed='true'] {
+        border-top: 2px solid var(--accent);
+      }
+
+      .font-specimen-meta {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .font-specimen[aria-pressed='true'] .font-specimen-meta {
+        color: var(--accent-text);
+      }
+
+      .font-specimen-name {
+        font-size: 1.95rem;
+        line-height: 1.12;
+        color: var(--text);
+        margin-bottom: 0.3rem;
+      }
+
+      .font-specimen-italic {
+        font-style: italic;
+        font-size: 1.05rem;
+        color: var(--text-secondary);
+        margin-bottom: 0.3rem;
+      }
+
+      .font-specimen-note {
+        font-size: 0.82rem;
         color: var(--muted);
       }
 
@@ -876,48 +874,25 @@ const slides = [
         flex-wrap: wrap;
       }
 
-      @media (max-width: 720px) {
-        .fb-content-stack {
-          padding-left: 0;
-          padding-right: 0;
-        }
-
-        :root[data-namepos='split'] .fb-hero-grid {
+      @media (max-width: 780px) {
+        :root[data-herostyle='masthead'] .fb-hero-layout {
           grid-template-columns: 1fr;
           gap: 1rem;
         }
-
-        .hero-arrow {
-          width: 36px;
-          height: 36px;
-          font-size: 1.15rem;
+        :root[data-herostyle='masthead'] .fb-name-col {
+          padding-right: 0;
+          border-right: none;
         }
-
-        .hero-arrow.prev {
-          left: 0.5rem;
-        }
-
-        .hero-arrow.next {
-          right: 0.5rem;
-        }
-
-        .slide-caption,
-        .slide-hint {
-          display: none;
-        }
-
-        .project-grid {
+        .project-grid,
+        .font-grid {
           grid-template-columns: 1fr;
         }
-
         .editorial-row {
           grid-template-columns: 1fr 20px;
         }
-
         .editorial-meta {
           grid-column: 1 / -1;
         }
-
         .pub-row {
           grid-template-columns: 1fr;
         }
@@ -925,91 +900,87 @@ const slides = [
     </style>
   </head>
   <body>
-    <!-- Ultra-Slim Sticky Controls (Palette, Font, Light, Copy) -->
-    <div class="studio-bar" role="region" aria-label="Style controls">
+    <!-- Compact Sticky Control Bar -->
+    <div class="studio-bar" role="region" aria-label="Typography, header style, and warm-bone palette controls">
       <div class="studio-inner">
-        <div class="studio-controls">
-          <div class="ctrl-set" role="group" aria-label="Colour palette">
-            <span class="ctrl-label">Palette</span>
-            <button class="pill" type="button" data-set="palette" data-val="a1" aria-pressed="true">
-              <span class="dot" style="background:#9a3412;"></span>A1 Terracotta
-            </button>
-            <button class="pill" type="button" data-set="palette" data-val="a2" aria-pressed="false">
-              <span class="dot" style="background:#7f1d1d;"></span>A2 Burgundy
-            </button>
-            <button class="pill" type="button" data-set="palette" data-val="b1" aria-pressed="false">
-              <span class="dot" style="background:#0f6266;"></span>B1 Teal
-            </button>
-            <button class="pill" type="button" data-set="palette" data-val="b2" aria-pressed="false">
-              <span class="dot" style="background:#0d5c52;"></span>B2 Bone
-            </button>
+        <div class="studio-row">
+          <div class="studio-controls">
+            <div class="ctrl-set" role="group" aria-label="Header text style">
+              <span class="ctrl-label">Header Style</span>
+              <button class="pill" type="button" data-set="herostyle" data-val="titlecase" aria-pressed="true">H1 · Editorial Title</button>
+              <button class="pill" type="button" data-set="herostyle" data-val="smallcaps" aria-pressed="false">H2 · Tracked Caps</button>
+              <button class="pill" type="button" data-set="herostyle" data-val="italic" aria-pressed="false">H3 · Poetic Italic</button>
+              <button class="pill" type="button" data-set="herostyle" data-val="masthead" aria-pressed="false">H4 · Split Masthead</button>
+              <button class="pill" type="button" data-set="herostyle" data-val="centered" aria-pressed="false">H5 · Centred Poster</button>
+            </div>
+
+            <div class="ctrl-set" role="group" aria-label="Warm bone palette">
+              <span class="ctrl-label">Warm Bone Palette</span>
+              <button class="pill" type="button" data-set="palette" data-val="p1" aria-pressed="true">
+                <span class="swatch-pair"><span class="dot" style="background:#0d5c52;"></span><span class="dot" style="background:#9a4424;"></span></span>
+                P1 · Bone + Teal / Terracotta Whisper
+              </button>
+              <button class="pill" type="button" data-set="palette" data-val="p2" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#0f5c58;"></span><span class="dot" style="background:#9e4726;"></span></span>
+                P2 · Alabaster + Mineral Teal
+              </button>
+              <button class="pill" type="button" data-set="palette" data-val="p3" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#963c1e;"></span><span class="dot" style="background:#0d5c52;"></span></span>
+                P3 · Bone + Terracotta Primary
+              </button>
+              <button class="pill" type="button" data-set="palette" data-val="p4" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#0f5d57;"></span><span class="dot" style="background:#a34828;"></span></span>
+                P4 · Linen + Dual Teal/Clay
+              </button>
+            </div>
           </div>
 
-          <div class="ctrl-set" role="group" aria-label="Fonts">
-            <span class="ctrl-label">Font</span>
-            <button class="pill" type="button" data-set="fonts" data-val="newsreader" aria-pressed="true">Newsreader</button>
-            <button class="pill" type="button" data-set="fonts" data-val="instrument" aria-pressed="false">Instrument</button>
-            <button class="pill" type="button" data-set="fonts" data-val="fraunces" aria-pressed="false">Fraunces</button>
-            <button class="pill" type="button" data-set="fonts" data-val="inter" aria-pressed="false">Inter</button>
-          </div>
-
-          <div class="ctrl-set" role="group" aria-label="Name position">
-            <span class="ctrl-label">Name Pos</span>
-            <button class="pill" type="button" data-set="namepos" data-val="lower" aria-pressed="true">Lower-Left</button>
-            <button class="pill" type="button" data-set="namepos" data-val="split" aria-pressed="false">Bottom Split</button>
-            <button class="pill" type="button" data-set="namepos" data-val="mid" aria-pressed="false">Mid-Left</button>
-          </div>
-
-          <div class="ctrl-set" role="group" aria-label="Hero contrast">
-            <span class="ctrl-label">Overlay</span>
-            <button class="pill" type="button" data-set="scrim" data-val="clear" aria-pressed="false">Clear</button>
-            <button class="pill" type="button" data-set="scrim" data-val="luminous" aria-pressed="true">Luminous</button>
-            <button class="pill" type="button" data-set="scrim" data-val="balanced" aria-pressed="false">Soft</button>
-          </div>
-
-          <div class="ctrl-set" role="group" aria-label="Theme mode">
-            <button class="pill" type="button" data-set="mode" data-val="light" aria-pressed="true">Light</button>
-            <button class="pill" type="button" data-set="mode" data-val="dark" aria-pressed="false">Dark</button>
-          </div>
+          <button type="button" class="studio-copy" id="copy-selection">Copy combo</button>
         </div>
 
-        <div class="studio-actions">
-          <button type="button" class="studio-copy" id="copy-selection">Copy combo</button>
+        <div class="studio-row">
+          <div class="studio-controls">
+            <div class="ctrl-set" role="group" aria-label="Editorial serif font">
+              <span class="ctrl-label">Editorial Font</span>
+              {
+                fontOptions.map((f, i) => (
+                  <button
+                    class="pill"
+                    type="button"
+                    data-set="fonts"
+                    data-val={f.id}
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                  >
+                    {f.name}
+                  </button>
+                ))
+              }
+            </div>
+
+            <div class="ctrl-set" role="group" aria-label="Hero image check">
+              <span class="ctrl-label">Hero</span>
+              <button class="pill" type="button" data-img-val="ks3" aria-pressed="true">KS3 (Kintsugi + Sienna)</button>
+              <button class="pill" type="button" data-img-val="k3" aria-pressed="false">K3 (No Kintsugi)</button>
+            </div>
+
+            <div class="ctrl-set" role="group" aria-label="Mode">
+              <button class="pill" type="button" data-set="mode" data-val="light" aria-pressed="true">Light</button>
+              <button class="pill" type="button" data-set="mode" data-val="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- ================================================================
-         SWIPEABLE FULL-BLEED HERO HEADER (DIRECTLY AT TOP — ZERO SCROLL)
-         ================================================================ -->
-    <section
-      class="hero-fullbleed"
-      id="hero-carousel"
-      aria-roledescription="carousel"
-      aria-label="Swipeable hero artwork options"
-    >
-      {
-        slides.map((s, idx) => (
-          <img
-            class="hero-slide-img"
-            src={s.src}
-            alt={s.name}
-            data-slide-idx={idx}
-            data-active={idx === 0 ? 'true' : 'false'}
-            loading="eager"
-          />
-        ))
-      }
-
-      <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
-
-      <!-- Prev / Next Arrows inside the hero -->
-      <button type="button" class="hero-arrow prev" id="hero-prev" aria-label="Previous hero artwork">
-        ‹
-      </button>
-      <button type="button" class="hero-arrow next" id="hero-next" aria-label="Next hero artwork">
-        ›
-      </button>
+    <!-- LOCKED FULL-BLEED HERO (KS3 + CLEAR OVERLAY + 5 HEADER TEXT STYLES) -->
+    <section class="hero-fullbleed" aria-label="Hero header preview">
+      <img
+        id="hero-img"
+        class="hero-bg-img"
+        src={withBase('/preview/final_ks3.webp')}
+        alt="Coastal delta with Kintsugi veins, Nihonga shoals, and warm terracotta terrain"
+      />
+      <div class="hero-clear-scrim" aria-hidden="true"></div>
 
       <header class="fb-nav">
         <div class="container fb-nav-inner">
@@ -1023,19 +994,20 @@ const slides = [
         </div>
       </header>
 
-      <div class="fb-content-stack">
+      <div class="fb-stage">
         <div class="container">
-          <div class="fb-hero-grid">
-            <div class="fb-name-block">
+          <div class="fb-hero-layout">
+            <div class="fb-name-col">
+              <span class="hero-eyebrow">Postdoctoral Research Fellow · UCL · London</span>
               <h1 class="fb-title">{PROFILE.name}</h1>
-              <span class="fb-byline">Machine Learning &amp; Computational Neuroscience · UCL</span>
+              <div class="fb-byline">Machine Learning &amp; Computational Neuroscience · UCL</div>
             </div>
 
             <div>
               <p class="fb-lead">
-                Postdoctoral Research Fellow in London. I build probabilistic reinforcement-learning
-                models, PyTorch neural architectures, and scalable scientific workflows for
-                sequential decision-making and multimodal signal fusion.
+                I build probabilistic reinforcement-learning models, PyTorch neural architectures,
+                and scalable scientific computing workflows for sequential decision-making and
+                multimodal signal fusion.
               </p>
               <div class="fb-links">
                 <a href="#preview-writing">Visual Explainers →</a>
@@ -1048,37 +1020,9 @@ const slides = [
           </div>
         </div>
       </div>
-
-      <!-- In-Header Floating Switcher Dock (Swipe / Arrow Keys / Click) -->
-      <div class="hero-switcher-dock">
-        <div class="hero-switcher-pill">
-          <div class="slide-tabs" role="tablist" aria-label="Choose hero artwork">
-            {
-              slides.map((s, idx) => (
-                <button
-                  type="button"
-                  class="slide-tab"
-                  role="tab"
-                  data-goto={idx}
-                  data-code={s.code}
-                  data-name={s.name}
-                  data-note={s.note}
-                  aria-selected={idx === 0 ? 'true' : 'false'}
-                >
-                  {s.code}
-                </button>
-              ))
-            }
-          </div>
-          <div class="slide-caption" id="slide-caption">
-            <strong>{slides[0].name}</strong> — {slides[0].note}
-          </div>
-          <span class="slide-hint">swipe / ← →</span>
-        </div>
-      </div>
     </section>
 
-    <!-- CLEAN MINIMAL EDITORIAL BODY -->
+    <!-- EDITORIAL BODY IN WARM BONE + TERRACOTTA WHISPER -->
     <main class="preview-main">
       <div class="container">
         <section id="preview-writing">
@@ -1197,6 +1141,68 @@ const slides = [
             }
           </div>
         </section>
+
+        <!-- ALL 7 EDITORIAL SERIF SPECIMENS SIDE-BY-SIDE (click any to apply globally) -->
+        <section aria-label="Editorial font comparison">
+          <div class="section-header">
+            <div>
+              <span class="section-eyebrow">Typography Specimen</span>
+              <h2>Compare All 7 Editorial Serif Options Side-by-Side</h2>
+            </div>
+            <span class="section-more">Click any specimen to preview live</span>
+          </div>
+
+          <div class="font-grid">
+            <button type="button" class="font-specimen" data-set="fonts" data-val="newsreader" aria-pressed="true">
+              <div class="font-specimen-meta"><span>F1 · Newsreader + Inter</span><span>Current fav</span></div>
+              <div class="font-specimen-name" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'Newsreader',Georgia,serif;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">Modern literary book serif — balanced, crisp, quietly warm.</div>
+            </button>
+
+            <button type="button" class="font-specimen" data-set="fonts" data-val="cormorant" aria-pressed="false">
+              <div class="font-specimen-meta"><span>F2 · Cormorant Garamond + Inter</span><span>Gallery editorial</span></div>
+              <div class="font-specimen-name" style="font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:2.25rem;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'Cormorant Garamond',Georgia,serif; font-size:1.22rem;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">Refined Parisian high-contrast display serif — dramatic &amp; sculptural.</div>
+            </button>
+
+            <button type="button" class="font-specimen" data-set="fonts" data-val="ebgaramond" aria-pressed="false">
+              <div class="font-specimen-meta"><span>F3 · EB Garamond + Inter</span><span>Classic monograph</span></div>
+              <div class="font-specimen-name" style="font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:2.1rem;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'EB Garamond',Georgia,serif; font-size:1.15rem;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">Timeless Renaissance book serif — scholarly, poised, serene.</div>
+            </button>
+
+            <button type="button" class="font-specimen" data-set="fonts" data-val="lora" aria-pressed="false">
+              <div class="font-specimen-meta"><span>F4 · Lora + Inter</span><span>Contemporary warmth</span></div>
+              <div class="font-specimen-name" style="font-family:'Lora',Georgia,serif; font-weight:500;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'Lora',Georgia,serif;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">Brushed calligraphic curves — warm, approachable, clean on screen.</div>
+            </button>
+
+            <button type="button" class="font-specimen" data-set="fonts" data-val="sourceserif" aria-pressed="false">
+              <div class="font-specimen-meta"><span>F5 · Source Serif 4 + Inter</span><span>Modern scientific</span></div>
+              <div class="font-specimen-name" style="font-family:'Source Serif 4',Georgia,serif; font-weight:500;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'Source Serif 4',Georgia,serif;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">Sharp, architectural Adobe editorial serif — razor-clean at every size.</div>
+            </button>
+
+            <button type="button" class="font-specimen" data-set="fonts" data-val="playfair" aria-pressed="false">
+              <div class="font-specimen-meta"><span>F6 · Playfair Display + Source Sans 3</span><span>Magazine press</span></div>
+              <div class="font-specimen-name" style="font-family:'Playfair Display',Georgia,serif; font-weight:500;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'Playfair Display',Georgia,serif;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">High-contrast editorial press serif — authoritative and artistic.</div>
+            </button>
+
+            <button type="button" class="font-specimen" data-set="fonts" data-val="baskerville" aria-pressed="false">
+              <div class="font-specimen-meta"><span>F7 · Libre Baskerville + Inter</span><span>British literary</span></div>
+              <div class="font-specimen-name" style="font-family:'Libre Baskerville',Georgia,serif; font-weight:400; font-size:1.78rem;">Swathi Anil</div>
+              <div class="font-specimen-italic" style="font-family:'Libre Baskerville',Georgia,serif; font-size:0.96rem;">Fusing multisensory signals across channels and time</div>
+              <div class="font-specimen-note">Stately British literary press serif — crisp academic gravitas.</div>
+            </button>
+          </div>
+        </section>
       </div>
     </main>
 
@@ -1207,113 +1213,12 @@ const slides = [
       </div>
     </footer>
 
-    <script is:inline>
+    <script is:inline define:vars={{ ks3Src: withBase('/preview/final_ks3.webp'), k3Src: withBase('/preview/kabuki_rimpa.webp') }}>
       (() => {
         const root = document.documentElement;
-        const carousel = document.getElementById('hero-carousel');
-        const imgs = Array.from(document.querySelectorAll('.hero-slide-img'));
-        const tabs = Array.from(document.querySelectorAll('.slide-tab'));
-        const captionEl = document.getElementById('slide-caption');
-        const prevBtn = document.getElementById('hero-prev');
-        const nextBtn = document.getElementById('hero-next');
+        const heroImg = document.getElementById('hero-img');
         const copyBtn = document.getElementById('copy-selection');
 
-        let current = 0;
-        const total = imgs.length;
-
-        const goTo = (index) => {
-          current = ((index % total) + total) % total;
-          imgs.forEach((img, i) => {
-            img.setAttribute('data-active', i === current ? 'true' : 'false');
-          });
-          tabs.forEach((tab, i) => {
-            tab.setAttribute('aria-selected', i === current ? 'true' : 'false');
-          });
-          const activeTab = tabs[current];
-          if (activeTab && captionEl) {
-            const name = activeTab.getAttribute('data-name') || '';
-            const note = activeTab.getAttribute('data-note') || '';
-            captionEl.innerHTML = `<strong>${name}</strong> — ${note}`;
-          }
-        };
-
-        prevBtn?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          goTo(current - 1);
-        });
-        nextBtn?.addEventListener('click', (e) => {
-          e.stopPropagation();
-          goTo(current + 1);
-        });
-
-        tabs.forEach((tab) => {
-          tab.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const idx = parseInt(tab.getAttribute('data-goto') || '0', 10);
-            goTo(idx);
-          });
-        });
-
-        // Keyboard left/right arrows
-        window.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowLeft') goTo(current - 1);
-          if (e.key === 'ArrowRight') goTo(current + 1);
-        });
-
-        // Touch & mouse drag swipe right inside the hero header
-        let startX = null;
-        const onStart = (x) => {
-          startX = x;
-        };
-        const onEnd = (x) => {
-          if (startX === null) return;
-          const dx = x - startX;
-          startX = null;
-          if (Math.abs(dx) > 42) {
-            goTo(dx < 0 ? current + 1 : current - 1);
-          }
-        };
-
-        carousel?.addEventListener(
-          'touchstart',
-          (e) => {
-            if (e.touches.length === 1) onStart(e.touches[0].clientX);
-          },
-          { passive: true }
-        );
-        carousel?.addEventListener(
-          'touchend',
-          (e) => {
-            if (e.changedTouches.length === 1) onEnd(e.changedTouches[0].clientX);
-          },
-          { passive: true }
-        );
-        carousel?.addEventListener('mousedown', (e) => {
-          if (e.target.closest('button, a')) return;
-          onStart(e.clientX);
-        });
-        window.addEventListener('mouseup', (e) => {
-          onEnd(e.clientX);
-        });
-
-        // Horizontal trackpad wheel swipe on the hero
-        let wheelLock = false;
-        carousel?.addEventListener(
-          'wheel',
-          (e) => {
-            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 25 && !wheelLock) {
-              e.preventDefault();
-              wheelLock = true;
-              goTo(e.deltaX > 0 ? current + 1 : current - 1);
-              setTimeout(() => {
-                wheelLock = false;
-              }, 380);
-            }
-          },
-          { passive: false }
-        );
-
-        // Top toolbar palette / font / scrim / mode controls
         document.querySelectorAll('[data-set]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const key = btn.getAttribute('data-set');
@@ -1326,11 +1231,20 @@ const slides = [
           });
         });
 
+        document.querySelectorAll('[data-img-val]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-img-val');
+            if (!val) return;
+            root.dataset.img = val;
+            if (heroImg) heroImg.setAttribute('src', val === 'k3' ? k3Src : ks3Src);
+            document.querySelectorAll('[data-img-val]').forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+          });
+        });
+
         copyBtn?.addEventListener('click', async () => {
-          const activeTab = tabs[current];
-          const code = activeTab?.getAttribute('data-code') || '';
-          const name = activeTab?.getAttribute('data-name') || '';
-          const text = `${code} (${name}) · NamePos ${root.dataset.namepos} · Palette ${root.dataset.palette?.toUpperCase()} · Font ${root.dataset.fonts} · Overlay ${root.dataset.scrim} (${root.dataset.mode})`;
+          const text = `Hero: ${(root.dataset.img || 'ks3').toUpperCase()} (Clear overlay) · HeaderStyle: ${root.dataset.herostyle} · Palette: ${(root.dataset.palette || 'p1').toUpperCase()} · Font: ${root.dataset.fonts} (${root.dataset.mode})`;
           try {
             await navigator.clipboard.writeText(text);
             copyBtn.textContent = 'Copied ✓';
