@@ -21,39 +21,25 @@ const formatDate = (date: Date) =>
 
 const heroVariations = [
   {
-    id: 'blend_a',
-    num: 'A',
-    name: 'Blend A · 50/50 Water + Land',
-    subtitle: 'Expansive emerald-turquoise lagoon & lower bay (00) + folded left ridges & right fields (05)',
-    src: withBase('/preview/blend_a.webp'),
+    id: 'blend_b_bright',
+    num: 'B1',
+    name: 'Sunlit Bright Blend B',
+    subtitle: 'Lifted luminous bottom-left teal bay, wider upper lagoon & richer multi-tone land parcels',
+    src: withBase('/preview/blend_b_bright.webp'),
+  },
+  {
+    id: 'blend_b_jewel',
+    num: 'B2',
+    name: 'Sunlit Jewel Coast B',
+    subtitle: 'Maximum luminous turquoise water, golden-ochre shoals & vibrant terracotta/sage patchwork',
+    src: withBase('/preview/blend_b_jewel.webp'),
   },
   {
     id: 'blend_b',
-    num: 'B',
-    name: 'Blend B · Water-Forward Teal Sweep',
-    subtitle: 'Wider luminous teal bay & dark-teal estuary pool + full warm terracotta/olive right flank',
+    num: 'B0',
+    name: 'Previous Blend B (For Compare)',
+    subtitle: 'Your previous favourite — now framed higher so upper water stays visible',
     src: withBase('/preview/blend_b.webp'),
-  },
-  {
-    id: 'blend_c',
-    num: 'C',
-    name: 'Blend C · Land-Forward Jewel Coast',
-    subtitle: 'Deep folded ridges on left, luminous turquoise bay at top-centre & rich fields across right/bottom',
-    src: withBase('/preview/blend_c.webp'),
-  },
-  {
-    id: 'delta',
-    num: '00',
-    name: 'Original Aerial Delta (More Water)',
-    subtitle: 'Reference 00 — emerald lagoon & deep bay',
-    src: withBase('/preview/delta.webp'),
-  },
-  {
-    id: 'brain_land_v1',
-    num: '05',
-    name: 'Prussian-Teal Delta (More Land)',
-    subtitle: 'Reference 05 — folded left terrain, peacock braids & terracotta fields',
-    src: withBase('/preview/brain_land_v1.webp'),
   },
 ];
 ---
@@ -63,7 +49,8 @@ const heroVariations = [
   lang="en-GB"
   data-palette="a1"
   data-fonts="newsreader"
-  data-scrim="balanced"
+  data-gold="byobu"
+  data-scrim="luminous"
   data-height="editorial"
   data-mode="light"
 >
@@ -71,7 +58,7 @@ const heroVariations = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Full-Bleed Hero Preview · {PROFILE.name}</title>
+    <title>Luminous Blend B &amp; Kabuki Gold Preview · {PROFILE.name}</title>
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,7 +68,7 @@ const heroVariations = [
     />
     <style>
       /* ==============================================================
-         PALETTES: Option A (Warm Paper) & Option B (Mineral / Bone)
+         PALETTES + ANTIQUE KABUKI GOLD TOKENS
          ============================================================== */
       :root,
       :root[data-palette='a1'] {
@@ -95,11 +82,13 @@ const heroVariations = [
         --border-strong: #b8b0a4;
         --accent: #9a3412;
         --accent-text: #9a3412;
-        --accent-soft: rgba(154, 52, 18, 0.08);
         --teal: #0f6266;
         --coral: #9a3412;
-        --indigo: #9a3412;
+        --indigo: #0f6266;
         --ochre: #b45309;
+        --gold: #b88f3d;
+        --gold-soft: rgba(184, 143, 61, 0.45);
+        --gold-faint: rgba(184, 143, 61, 0.22);
       }
 
       :root[data-palette='a2'] {
@@ -113,11 +102,13 @@ const heroVariations = [
         --border-strong: #b5aba3;
         --accent: #7f1d1d;
         --accent-text: #7f1d1d;
-        --accent-soft: rgba(127, 29, 29, 0.08);
         --teal: #115e59;
         --coral: #7f1d1d;
         --indigo: #7f1d1d;
         --ochre: #a16207;
+        --gold: #b58c3c;
+        --gold-soft: rgba(181, 140, 60, 0.45);
+        --gold-faint: rgba(181, 140, 60, 0.22);
       }
 
       :root[data-palette='b1'] {
@@ -131,11 +122,13 @@ const heroVariations = [
         --border-strong: #94a3b8;
         --accent: #0f6266;
         --accent-text: #0f6266;
-        --accent-soft: rgba(15, 98, 102, 0.08);
         --teal: #0f6266;
         --coral: #b45309;
         --indigo: #0f6266;
         --ochre: #b45309;
+        --gold: #b69040;
+        --gold-soft: rgba(182, 144, 64, 0.45);
+        --gold-faint: rgba(182, 144, 64, 0.22);
       }
 
       :root[data-palette='b2'] {
@@ -149,11 +142,13 @@ const heroVariations = [
         --border-strong: #93a69e;
         --accent: #0d5c52;
         --accent-text: #0d5c52;
-        --accent-soft: rgba(13, 92, 82, 0.08);
         --teal: #0d5c52;
         --coral: #b45309;
         --indigo: #0d5c52;
         --ochre: #b45309;
+        --gold: #b68d3a;
+        --gold-soft: rgba(182, 141, 58, 0.48);
+        --gold-faint: rgba(182, 141, 58, 0.24);
       }
 
       :root[data-mode='dark'][data-palette='a1'],
@@ -168,16 +163,13 @@ const heroVariations = [
         --border-strong: #575049;
         --accent: #e07a5f;
         --accent-text: #e07a5f;
-        --accent-soft: rgba(224, 122, 95, 0.14);
         --teal: #5eead4;
         --coral: #e07a5f;
         --indigo: #e07a5f;
         --ochre: #eab308;
-      }
-
-      :root[data-mode='dark'][data-palette='a2'] {
-        --accent: #e57373;
-        --accent-text: #e57373;
+        --gold: #d6b25e;
+        --gold-soft: rgba(214, 178, 94, 0.48);
+        --gold-faint: rgba(214, 178, 94, 0.2);
       }
 
       :root[data-mode='dark'][data-palette='b1'],
@@ -192,11 +184,13 @@ const heroVariations = [
         --border-strong: #475c66;
         --accent: #2dd4bf;
         --accent-text: #2dd4bf;
-        --accent-soft: rgba(45, 212, 191, 0.13);
         --teal: #2dd4bf;
         --coral: #f59e0b;
         --indigo: #2dd4bf;
         --ochre: #f59e0b;
+        --gold: #d6b25e;
+        --gold-soft: rgba(214, 178, 94, 0.48);
+        --gold-faint: rgba(214, 178, 94, 0.2);
       }
 
       /* ==============================================================
@@ -274,7 +268,7 @@ const heroVariations = [
         z-index: 60;
         background: #141416;
         color: #f4f4f5;
-        border-bottom: 1px solid #27272a;
+        border-bottom: 1px solid rgba(214, 178, 94, 0.35);
         padding: 0.7rem 1.25rem;
         font-family: 'Inter', -apple-system, sans-serif;
       }
@@ -284,7 +278,7 @@ const heroVariations = [
         margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 0.58rem;
+        gap: 0.56rem;
       }
 
       .studio-top {
@@ -304,19 +298,20 @@ const heroVariations = [
       }
 
       .studio-badge strong {
-        color: #ffffff;
+        color: #e2c275;
       }
 
       .studio-top-actions {
         display: flex;
         align-items: center;
         gap: 0.75rem;
+        flex-wrap: wrap;
       }
 
       .studio-copy {
-        border: 1px solid #3f3f46;
-        background: #27272a;
-        color: #ffffff;
+        border: 1px solid rgba(214, 178, 94, 0.5);
+        background: #22201b;
+        color: #f5e6c4;
         padding: 0.28rem 0.7rem;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.72rem;
@@ -325,7 +320,7 @@ const heroVariations = [
       }
 
       .studio-copy:hover {
-        background: #3f3f46;
+        background: #332e24;
       }
 
       .studio-back {
@@ -357,7 +352,7 @@ const heroVariations = [
         font-size: 0.65rem;
         text-transform: uppercase;
         letter-spacing: 0.07em;
-        color: #71717a;
+        color: #8c8270;
         margin-right: 0.14rem;
       }
 
@@ -378,15 +373,15 @@ const heroVariations = [
       }
 
       .pill:hover {
-        border-color: #71717a;
+        border-color: #b88f3d;
         color: #ffffff;
       }
 
       .pill[aria-pressed='true'] {
-        background: #ffffff;
-        color: #09090b;
-        border-color: #ffffff;
-        font-weight: 560;
+        background: #f5ebd6;
+        color: #14120e;
+        border-color: #d6b25e;
+        font-weight: 580;
       }
 
       .dot {
@@ -398,12 +393,12 @@ const heroVariations = [
       }
 
       /* ==============================================================
-         ALL 6 SATELLITE HERO OPTIONS + PALETTES + FONTS SIDE-BY-SIDE
+         TOP PICKER STRIP
          ============================================================== */
       .compare-section {
         border-bottom: 1px solid var(--border);
         background: var(--bg-subtle);
-        padding: 1.45rem 0 1.75rem;
+        padding: 1.35rem 0 1.55rem;
       }
 
       .container {
@@ -411,14 +406,6 @@ const heroVariations = [
         max-width: 1060px;
         margin: 0 auto;
         padding: 0 1.75rem;
-      }
-
-      .compare-block {
-        margin-bottom: 1.55rem;
-      }
-
-      .compare-block:last-child {
-        margin-bottom: 0;
       }
 
       .strip-head {
@@ -438,16 +425,10 @@ const heroVariations = [
         color: var(--muted);
       }
 
-      .compare-grid-6 {
+      .compare-grid-3 {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem;
-      }
-
-      .compare-grid-4 {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.85rem;
       }
 
       .art-option {
@@ -468,14 +449,14 @@ const heroVariations = [
         aspect-ratio: 16 / 9;
         overflow: hidden;
         border: 1.5px solid var(--border);
-        background: #0d1112;
+        background: #0d1516;
         margin-bottom: 0.45rem;
         transition: border-color 0.16s ease, box-shadow 0.16s ease;
       }
 
       .art-option[aria-pressed='true'] .art-thumb-wrap {
-        border-color: var(--accent);
-        box-shadow: 0 0 0 1.5px var(--accent);
+        border-color: var(--gold);
+        box-shadow: 0 0 0 1.5px var(--gold);
       }
 
       .art-thumb-wrap img {
@@ -483,21 +464,15 @@ const heroVariations = [
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.35s ease;
-      }
-
-      .art-option:hover .art-thumb-wrap img {
-        transform: scale(1.02);
       }
 
       .art-name {
-        font-size: 0.84rem;
+        font-size: 0.85rem;
         font-weight: 580;
         color: var(--text);
         display: flex;
         align-items: baseline;
         gap: 0.35rem;
-        line-height: 1.25;
       }
 
       .art-option[aria-pressed='true'] .art-name {
@@ -507,140 +482,154 @@ const heroVariations = [
       .art-num {
         font-family: var(--font-mono);
         font-size: 0.7rem;
-        color: var(--muted);
+        color: var(--gold);
+        font-weight: 600;
       }
 
       .art-sub {
         font-size: 0.74rem;
         color: var(--muted);
         line-height: 1.4;
-        margin-top: 0.15rem;
-      }
-
-      .specimen-tile {
-        appearance: none;
-        text-align: left;
-        cursor: pointer;
-        padding: 0.88rem 0.95rem;
-        border: 1.5px solid var(--border);
-        background: var(--bg);
-        color: var(--text);
-        font-family: inherit;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease;
-        display: flex;
-        flex-direction: column;
-        gap: 0.38rem;
-      }
-
-      .specimen-tile[aria-pressed='true'] {
-        border-color: var(--accent) !important;
-        box-shadow: 0 0 0 1px var(--accent);
-      }
-
-      .specimen-code {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.66rem;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        opacity: 0.72;
-      }
-
-      .specimen-head {
-        font-size: 1.2rem;
-        line-height: 1.15;
-        margin: 0;
-      }
-
-      .specimen-body {
-        font-size: 0.76rem;
-        line-height: 1.46;
-        margin: 0;
-      }
-
-      .specimen-swatches {
-        display: flex;
-        gap: 0.28rem;
-        margin-top: auto;
-        padding-top: 0.32rem;
-        align-items: center;
-      }
-
-      .mini-chip {
-        width: 13px;
-        height: 13px;
-        border: 1px solid rgba(128, 128, 128, 0.3);
-        display: inline-block;
-      }
-
-      .specimen-accent-sample {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 0.69rem;
-        margin-left: auto;
-        font-weight: 500;
+        margin-top: 0.14rem;
       }
 
       /* ==============================================================
-         LIVE FULL-BLEED ATMOSPHERIC HERO
+         LUMINOUS FULL-BLEED HERO + SUBTLE KABUKI GOLDEN FRAME
          ============================================================== */
-      .live-divider {
-        padding: 0.6rem 0;
-        border-bottom: 1px solid var(--border);
-        background: var(--bg);
-      }
-
       .hero-fullbleed {
         position: relative;
         width: 100%;
-        min-height: 560px;
-        height: clamp(540px, 70vh, 700px);
+        min-height: 580px;
+        height: clamp(580px, 76vh, 760px);
         overflow: hidden;
-        background: #0b1112;
-        color: #f8faf8;
+        background: #0e2426;
+        color: #ffffff;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        border-bottom: 1.5px solid var(--gold);
         transition: height 0.25s ease;
       }
 
       :root[data-height='cinematic'] .hero-fullbleed {
-        height: clamp(660px, 88vh, 880px);
+        height: clamp(680px, 88vh, 880px);
       }
 
+      /* Double-rule gold hem below hero when gold="double" or "byobu" */
+      .hero-gold-hem {
+        height: 4px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--gold-soft);
+      }
+
+      :root[data-gold='whisper'] .hero-gold-hem {
+        display: none;
+      }
+
+      /* object-position: center 14% preserves the expansive upper turquoise lagoon! */
       .hero-fullbleed-bg {
         position: absolute;
         inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: center;
-        transition: opacity 0.2s ease;
+        object-position: center 14%;
       }
 
+      /* Bright, water-preserving scrim — never drowns bottom-left in black shade! */
       .hero-fullbleed-scrim {
         position: absolute;
         inset: 0;
         transition: background 0.2s ease;
+        /* Luminous default: light whisper top band for nav + localized soft teal-charcoal feather ONLY behind text */
         background:
-          linear-gradient(180deg, rgba(8, 12, 14, 0.44) 0%, rgba(8, 12, 14, 0.16) 38%, rgba(8, 12, 14, 0.56) 100%),
-          linear-gradient(90deg, rgba(8, 12, 14, 0.48) 0%, rgba(8, 12, 14, 0.1) 60%, rgba(8, 12, 14, 0.24) 100%);
+          linear-gradient(180deg, rgba(8, 24, 27, 0.34) 0%, rgba(8, 24, 27, 0.02) 22%, rgba(8, 24, 27, 0.02) 66%, rgba(8, 24, 27, 0.36) 100%),
+          radial-gradient(ellipse 58% 48% at 22% 52%, rgba(8, 24, 27, 0.3) 0%, rgba(8, 24, 27, 0) 75%);
       }
 
-      :root[data-scrim='airy'] .hero-fullbleed-scrim {
+      :root[data-scrim='clear'] .hero-fullbleed-scrim {
         background:
-          linear-gradient(180deg, rgba(8, 12, 14, 0.3) 0%, rgba(8, 12, 14, 0.06) 42%, rgba(8, 12, 14, 0.42) 100%),
-          linear-gradient(90deg, rgba(8, 12, 14, 0.3) 0%, rgba(8, 12, 14, 0.04) 60%, rgba(8, 12, 14, 0.14) 100%);
+          linear-gradient(180deg, rgba(8, 24, 27, 0.22) 0%, rgba(8, 24, 27, 0) 18%, rgba(8, 24, 27, 0) 74%, rgba(8, 24, 27, 0.24) 100%);
       }
 
-      :root[data-scrim='moody'] .hero-fullbleed-scrim {
+      :root[data-scrim='balanced'] .hero-fullbleed-scrim {
         background:
-          linear-gradient(180deg, rgba(6, 10, 12, 0.58) 0%, rgba(6, 10, 12, 0.32) 40%, rgba(6, 10, 12, 0.72) 100%),
-          linear-gradient(90deg, rgba(6, 10, 12, 0.62) 0%, rgba(6, 10, 12, 0.24) 60%, rgba(6, 10, 12, 0.38) 100%);
+          linear-gradient(180deg, rgba(8, 20, 23, 0.42) 0%, rgba(8, 20, 23, 0.1) 34%, rgba(8, 20, 23, 0.46) 100%),
+          linear-gradient(90deg, rgba(8, 20, 23, 0.36) 0%, rgba(8, 20, 23, 0.04) 55%, rgba(8, 20, 23, 0.16) 100%);
       }
+
+      /* Subtle Kabuki / Byobu Inset Golden Hairline Frame inside Hero */
+      .kabuki-hero-frame {
+        position: absolute;
+        inset: 14px;
+        z-index: 2;
+        pointer-events: none;
+        border: 1px solid rgba(226, 194, 117, 0.48);
+        transition: opacity 0.2s ease, border-color 0.2s ease;
+      }
+
+      :root[data-gold='whisper'] .kabuki-hero-frame {
+        opacity: 0;
+      }
+
+      :root[data-gold='double'] .kabuki-hero-frame {
+        inset: 10px;
+        border: 1px solid rgba(226, 194, 117, 0.52);
+        box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5px rgba(226, 194, 117, 0.24);
+      }
+
+      /* Delicate geometric Japanese corner-key ornaments (Byobu mode only) */
+      .k-corner {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+      }
+
+      :root[data-gold='double'] .k-corner,
+      :root[data-gold='whisper'] .k-corner {
+        display: none;
+      }
+
+      .k-corner::before,
+      .k-corner::after {
+        content: '';
+        position: absolute;
+        background: rgba(232, 204, 134, 0.85);
+      }
+
+      .k-tl {
+        top: 5px;
+        left: 5px;
+      }
+      .k-tl::before { top: 0; left: 0; width: 14px; height: 1.5px; }
+      .k-tl::after { top: 0; left: 0; width: 1.5px; height: 14px; }
+
+      .k-tr {
+        top: 5px;
+        right: 5px;
+      }
+      .k-tr::before { top: 0; right: 0; width: 14px; height: 1.5px; }
+      .k-tr::after { top: 0; right: 0; width: 1.5px; height: 14px; }
+
+      .k-bl {
+        bottom: 5px;
+        left: 5px;
+      }
+      .k-bl::before { bottom: 0; left: 0; width: 14px; height: 1.5px; }
+      .k-bl::after { bottom: 0; left: 0; width: 1.5px; height: 14px; }
+
+      .k-br {
+        bottom: 5px;
+        right: 5px;
+      }
+      .k-br::before { bottom: 0; right: 0; width: 14px; height: 1.5px; }
+      .k-br::after { bottom: 0; right: 0; width: 1.5px; height: 14px; }
 
       .fb-nav {
         position: relative;
-        z-index: 2;
-        padding: 1.4rem 0;
+        z-index: 3;
+        padding: 1.85rem 0 1rem;
       }
 
       .fb-nav-inner {
@@ -649,14 +638,26 @@ const heroVariations = [
         align-items: center;
         gap: 1rem;
         font-size: 0.87rem;
-        color: rgba(255, 255, 255, 0.88);
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
       }
 
       .fb-brand {
         font-family: var(--font-display);
-        font-size: 1.15rem;
+        font-size: 1.16rem;
         color: #ffffff;
-        letter-spacing: -0.01em;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .gold-diamond {
+        width: 5px;
+        height: 5px;
+        background: #e2c275;
+        transform: rotate(45deg);
+        display: inline-block;
+        flex-shrink: 0;
       }
 
       .fb-nav-links {
@@ -666,8 +667,8 @@ const heroVariations = [
 
       .fb-center {
         position: relative;
-        z-index: 2;
-        padding: 2rem 0;
+        z-index: 3;
+        padding: 1.75rem 0;
       }
 
       .fb-title-row {
@@ -680,37 +681,28 @@ const heroVariations = [
 
       .fb-title {
         font-family: var(--font-display);
-        font-size: clamp(2.15rem, 4.3vw, 3.35rem);
+        font-size: clamp(2.2rem, 4.4vw, 3.45rem);
         font-weight: var(--h1-weight);
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: #ffffff;
         margin: 0;
         line-height: 1.08;
-        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.38);
-      }
-
-      :root[data-fonts='instrument'] .fb-title {
-        font-size: clamp(2.6rem, 5vw, 3.9rem);
-      }
-
-      :root[data-fonts='inter'] .fb-title {
-        letter-spacing: 0.04em;
-        font-size: clamp(1.95rem, 3.6vw, 2.8rem);
+        text-shadow: 0 2px 24px rgba(6, 18, 22, 0.58), 0 1px 4px rgba(6, 18, 22, 0.45);
       }
 
       .fb-byline {
         font-family: var(--font-display);
         font-style: italic;
-        font-size: clamp(1.04rem, 1.5vw, 1.26rem);
-        color: rgba(255, 255, 255, 0.92);
-        text-shadow: 0 1px 18px rgba(0, 0, 0, 0.45);
+        font-size: clamp(1.05rem, 1.55vw, 1.28rem);
+        color: #fdf8ee;
+        text-shadow: 0 2px 18px rgba(6, 18, 22, 0.62), 0 1px 3px rgba(6, 18, 22, 0.48);
       }
 
       .fb-bottom {
         position: relative;
-        z-index: 2;
-        padding-bottom: 2.4rem;
+        z-index: 3;
+        padding-bottom: 2.65rem;
       }
 
       .fb-bottom-inner {
@@ -725,9 +717,9 @@ const heroVariations = [
         max-width: 50ch;
         font-size: 0.99rem;
         line-height: 1.62;
-        color: rgba(255, 255, 255, 0.93);
+        color: #ffffff;
         margin: 0 0 1rem;
-        text-shadow: 0 1px 16px rgba(0, 0, 0, 0.48);
+        text-shadow: 0 1px 16px rgba(6, 18, 22, 0.65), 0 1px 3px rgba(6, 18, 22, 0.45);
       }
 
       .fb-links {
@@ -739,33 +731,35 @@ const heroVariations = [
       }
 
       .fb-links a {
-        color: rgba(255, 255, 255, 0.9);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.38);
-        padding-bottom: 1px;
+        color: #fdf8ee;
+        border-bottom: 1px solid rgba(226, 194, 117, 0.68);
+        padding-bottom: 2px;
+        text-shadow: 0 1px 12px rgba(6, 18, 22, 0.6);
       }
 
       .fb-links a:hover {
         color: #ffffff;
-        border-color: #ffffff;
+        border-color: #f3d997;
       }
 
       .fb-scroll {
         font-family: var(--font-display);
         font-style: italic;
         font-size: 0.9rem;
-        color: rgba(255, 255, 255, 0.8);
+        color: rgba(253, 248, 238, 0.9);
+        text-shadow: 0 1px 12px rgba(6, 18, 22, 0.6);
         white-space: nowrap;
       }
 
       /* ==============================================================
-         MINIMAL EDITORIAL BODY BELOW HERO
+         EDITORIAL BODY WITH SUBTLE KABUKI GOLDEN THREAD THROUGHOUT
          ============================================================== */
       .preview-main {
-        padding: 4.25rem 0 5.5rem;
+        padding: 4.5rem 0 5.5rem;
       }
 
       section {
-        margin-top: 4.5rem;
+        margin-top: 4.75rem;
       }
 
       section:first-child {
@@ -774,7 +768,7 @@ const heroVariations = [
 
       h2 {
         font-family: var(--font-display);
-        font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+        font-size: clamp(1.32rem, 2.3vw, 1.68rem);
         font-weight: var(--h2-weight);
         letter-spacing: -0.02em;
         line-height: 1.18;
@@ -782,42 +776,104 @@ const heroVariations = [
         color: var(--text);
       }
 
+      /* Section Header with Kabuki antique-gold hairline rule */
       .section-header {
+        position: relative;
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 1rem;
-        margin-bottom: 1.65rem;
-        padding-bottom: 0.8rem;
-        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.75rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--gold-soft);
+      }
+
+      :root[data-gold='double'] .section-header::after,
+      :root[data-gold='byobu'] .section-header::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 1px;
+        background: var(--gold-faint);
       }
 
       .section-eyebrow {
         font-family: var(--font-mono);
         font-size: 0.7rem;
         text-transform: uppercase;
-        letter-spacing: 0.09em;
+        letter-spacing: 0.095em;
         color: var(--muted);
-        display: block;
-        margin-bottom: 0.32rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        margin-bottom: 0.34rem;
+      }
+
+      .eyebrow-mark {
+        width: 4.5px;
+        height: 4.5px;
+        background: var(--gold);
+        transform: rotate(45deg);
+        display: inline-block;
+      }
+
+      :root[data-gold='whisper'] .eyebrow-mark {
+        display: none;
       }
 
       .section-more {
         font-size: 0.84rem;
         color: var(--muted);
+        border-bottom: 1px solid transparent;
+        padding-bottom: 1px;
+        transition: color 0.15s ease, border-color 0.15s ease;
       }
 
+      .section-more:hover {
+        color: var(--text);
+        border-bottom-color: var(--gold);
+      }
+
+      /* Frameless Editorial Rows with subtle gold hover thread */
       .editorial-row {
+        position: relative;
         display: grid;
         grid-template-columns: 150px minmax(0, 1fr) 26px;
         gap: 0.5rem 2rem;
         align-items: baseline;
-        padding: 1.45rem 0;
+        padding: 1.5rem 0 1.5rem 0;
         border-bottom: 1px solid var(--border);
+        transition: padding-left 0.18s ease, border-color 0.18s ease;
+      }
+
+      .editorial-row::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 1.45rem;
+        bottom: 1.45rem;
+        width: 2px;
+        background: var(--gold);
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+
+      .editorial-row:hover {
+        padding-left: 0.85rem;
+      }
+
+      .editorial-row:hover::before {
+        opacity: 1;
       }
 
       .editorial-row:first-child {
-        padding-top: 0.2rem;
+        padding-top: 0.25rem;
+      }
+
+      .editorial-row:first-child::before {
+        top: 0.25rem;
       }
 
       .editorial-row:last-child {
@@ -838,11 +894,15 @@ const heroVariations = [
 
       .editorial-title {
         font-family: var(--font-display);
-        font-size: 1.22rem;
+        font-size: 1.24rem;
         font-weight: var(--h2-weight);
         color: var(--text);
         margin: 0 0 0.4rem;
         line-height: 1.28;
+      }
+
+      .editorial-row:hover .editorial-title {
+        color: var(--accent-text);
       }
 
       .editorial-desc {
@@ -867,23 +927,35 @@ const heroVariations = [
       }
 
       .editorial-arrow {
-        color: var(--muted);
+        color: var(--gold);
         justify-self: end;
+        transition: transform 0.18s ease;
       }
 
+      .editorial-row:hover .editorial-arrow {
+        transform: translateX(4px);
+      }
+
+      /* Projects with refined Kabuki antique-gold figure hairlines */
       .project-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2.75rem;
+        gap: 2.85rem;
       }
 
       .project-figure {
+        position: relative;
         aspect-ratio: 16 / 9;
-        margin-bottom: 1rem;
+        margin-bottom: 1.05rem;
         background: var(--bg-subtle);
-        border-top: 1px solid var(--border);
-        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--gold-soft);
+        border-bottom: 1px solid var(--gold-soft);
+        padding: 3px 0;
         overflow: hidden;
+      }
+
+      :root[data-gold='double'] .project-figure {
+        box-shadow: inset 0 1px 0 var(--gold-faint), inset 0 -1px 0 var(--gold-faint);
       }
 
       .project-figure svg {
@@ -913,6 +985,7 @@ const heroVariations = [
         margin: 0 0 0.7rem;
       }
 
+      /* Publications */
       .pub-row {
         display: grid;
         grid-template-columns: 78px minmax(0, 1fr);
@@ -965,16 +1038,29 @@ const heroVariations = [
         color: var(--muted);
       }
 
-      @media (max-width: 920px) {
-        .compare-grid-6,
-        .compare-grid-4 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* Footer with subtle double gold top rule */
+      .preview-footer {
+        border-top: 1px solid var(--gold-soft);
+        padding: 1.85rem 0 2.5rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 820px) {
+        .compare-grid-3 {
+          grid-template-columns: 1fr;
         }
       }
 
       @media (max-width: 640px) {
-        .compare-grid-6,
-        .compare-grid-4,
         .project-grid {
           grid-template-columns: 1fr;
         }
@@ -990,46 +1076,52 @@ const heroVariations = [
         .pub-row {
           grid-template-columns: 1fr;
         }
+
+        .kabuki-hero-frame {
+          inset: 8px;
+        }
       }
     </style>
   </head>
   <body>
     <!-- Sticky Control Bar -->
-    <div class="studio-bar" role="region" aria-label="Full-bleed hero preview controls">
+    <div class="studio-bar" role="region" aria-label="Blend B and Kabuki gold preview controls">
       <div class="studio-inner">
         <div class="studio-top">
           <div class="studio-badge">
-            <strong>Final Hero Blend Studio</strong> — Blends A/B/C combining 00 (Water) + 05 (Land)
+            <strong>Luminous Blend B · Kabuki Gold Studio</strong> — brighter framing, richer land &amp; subtle gold borders
           </div>
           <div class="studio-top-actions">
-            <button type="button" class="studio-copy" id="flip-original">Flip to Original (A/B)</button>
-            <a class="studio-back" href="#live-hero">Jump to live hero ↓</a>
+            <a class="studio-back" href="#live-hero">Jump to hero ↓</a>
             <button type="button" class="studio-copy" id="copy-selection">Copy current combo</button>
             <a class="studio-back" href={withBase('/')}>← Live site</a>
           </div>
         </div>
 
         <div class="studio-rows">
-          <div class="ctrl-set" role="group" aria-label="Hero contrast overlay">
-            <span class="ctrl-label">Atmosphere</span>
-            <button class="pill" type="button" data-set="scrim" data-val="airy" aria-pressed="false">
-              Airy &amp; Luminous
+          <div class="ctrl-set" role="group" aria-label="Kabuki gold border style">
+            <span class="ctrl-label">Kabuki Gold</span>
+            <button class="pill" type="button" data-set="gold" data-val="byobu" aria-pressed="true">
+              Byōbu Inset + Corners
             </button>
-            <button class="pill" type="button" data-set="scrim" data-val="balanced" aria-pressed="true">
-              Balanced
+            <button class="pill" type="button" data-set="gold" data-val="double" aria-pressed="false">
+              Double-Rule Gold
             </button>
-            <button class="pill" type="button" data-set="scrim" data-val="moody" aria-pressed="false">
-              Deep &amp; Moody
+            <button class="pill" type="button" data-set="gold" data-val="whisper" aria-pressed="false">
+              Whisper Hairlines
             </button>
           </div>
 
-          <div class="ctrl-set" role="group" aria-label="Hero height">
-            <span class="ctrl-label">Height</span>
-            <button class="pill" type="button" data-set="height" data-val="editorial" aria-pressed="true">
-              Editorial (70vh)
+          <div class="ctrl-set" role="group" aria-label="Hero brightness">
+            <span class="ctrl-label">Hero Light</span>
+            <button class="pill" type="button" data-set="scrim" data-val="clear" aria-pressed="false">
+              Clear (Zero Darken)
             </button>
-            <button class="pill" type="button" data-set="height" data-val="cinematic" aria-pressed="false">
-              Cinematic (88vh)
+            <button class="pill" type="button" data-set="scrim" data-val="luminous" aria-pressed="true">
+              Luminous (Bright)
+            </button>
+            <button class="pill" type="button" data-set="scrim" data-val="balanced" aria-pressed="false">
+              Soft Scrim
             </button>
           </div>
 
@@ -1056,7 +1148,7 @@ const heroVariations = [
           <div class="ctrl-set" role="group" aria-label="Typography">
             <span class="ctrl-label">Fonts</span>
             <button class="pill" type="button" data-set="fonts" data-val="newsreader" aria-pressed="true">
-              Newsreader + Inter
+              Newsreader
             </button>
             <button class="pill" type="button" data-set="fonts" data-val="instrument" aria-pressed="false">
               Instrument Serif
@@ -1082,165 +1174,66 @@ const heroVariations = [
       </div>
     </div>
 
-    <!-- All 6 Earth-Observation Options + Palettes + Fonts Side-by-Side -->
+    <!-- Side-by-Side Image Picker -->
     <div class="compare-section">
       <div class="container">
-        <div class="compare-block">
-          <div class="strip-head">
-            <span class="eyebrow">1. Three Combined 00 + 05 Blends (A–C) Alongside References 00 &amp; 05 — click any to preview full-bleed below</span>
-            <span class="eyebrow" id="active-summary">#A Blend A · 50/50 Water + Land · A1 Warm Terracotta · Newsreader + Inter</span>
-          </div>
-
-          <div class="compare-grid-6">
-            {
-              heroVariations.map((img, i) => (
-                <button
-                  type="button"
-                  class="art-option"
-                  data-art-id={img.id}
-                  data-art-src={img.src}
-                  data-art-label={`#${img.num} ${img.name}`}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                >
-                  <div class="art-thumb-wrap">
-                    <img src={img.src} alt={img.name} loading="eager" />
-                  </div>
-                  <div class="art-name">
-                    <span class="art-num">{img.num}</span>
-                    <span>{img.name}</span>
-                  </div>
-                  <div class="art-sub">{img.subtitle}</div>
-                </button>
-              ))
-            }
-          </div>
+        <div class="strip-head">
+          <span class="eyebrow">Brighter Blend B Upgrades (B1 &amp; B2) vs. Previous Blend B (B0) — click to test live below</span>
+          <span class="eyebrow" id="active-summary">#B1 Sunlit Bright Blend B · Byōbu Gold · Luminous · A1 Warm Terracotta</span>
         </div>
 
-        <div class="compare-block">
-          <div class="strip-head">
-            <span class="eyebrow">2. Editorial Palettes Below the Hero (click to switch)</span>
-          </div>
-
-          <div class="compare-grid-4">
-            <button
-              type="button"
-              class="specimen-tile"
-              data-set="palette"
-              data-val="a1"
-              aria-pressed="true"
-              style="background:#faf9f6; border-color:#e5e0d8; color:#1c1917;"
-            >
-              <span class="specimen-code" style="color:#78716c;">A1 · Warm Paper</span>
-              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
-                Terracotta Ink
-              </div>
-              <p class="specimen-body" style="color:#4b4844;">
-                Warm alabaster ground, charcoal ink, terracotta accents.
-              </p>
-              <div class="specimen-swatches">
-                <span class="mini-chip" style="background:#faf9f6;"></span>
-                <span class="mini-chip" style="background:#1c1917;"></span>
-                <span class="mini-chip" style="background:#4b4844;"></span>
-                <span class="mini-chip" style="background:#9a3412;"></span>
-                <span class="specimen-accent-sample" style="color:#9a3412;">Read →</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="specimen-tile"
-              data-set="palette"
-              data-val="a2"
-              aria-pressed="false"
-              style="background:#faf9f6; border-color:#e6e0da; color:#1c1917;"
-            >
-              <span class="specimen-code" style="color:#78716c;">A2 · Warm Paper</span>
-              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
-                Deep Burgundy
-              </div>
-              <p class="specimen-body" style="color:#4a4543;">
-                Warm alabaster paper paired with rich scholarly burgundy.
-              </p>
-              <div class="specimen-swatches">
-                <span class="mini-chip" style="background:#faf9f6;"></span>
-                <span class="mini-chip" style="background:#1c1917;"></span>
-                <span class="mini-chip" style="background:#4a4543;"></span>
-                <span class="mini-chip" style="background:#7f1d1d;"></span>
-                <span class="specimen-accent-sample" style="color:#7f1d1d;">Read →</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="specimen-tile"
-              data-set="palette"
-              data-val="b1"
-              aria-pressed="false"
-              style="background:#fcfcfd; border-color:#e2e8f0; color:#111827;"
-            >
-              <span class="specimen-code" style="color:#64748b;">B1 · Mineral Ink</span>
-              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
-                Deep Teal
-              </div>
-              <p class="specimen-body" style="color:#475569;">
-                Crisp cool white, deep navy ink, calm mineral teal accent.
-              </p>
-              <div class="specimen-swatches">
-                <span class="mini-chip" style="background:#fcfcfd;"></span>
-                <span class="mini-chip" style="background:#111827;"></span>
-                <span class="mini-chip" style="background:#475569;"></span>
-                <span class="mini-chip" style="background:#0f6266;"></span>
-                <span class="specimen-accent-sample" style="color:#0f6266;">Read →</span>
-              </div>
-            </button>
-
-            <button
-              type="button"
-              class="specimen-tile"
-              data-set="palette"
-              data-val="b2"
-              aria-pressed="false"
-              style="background:#f6f7f4; border-color:#dae1dc; color:#0f1c1a;"
-            >
-              <span class="specimen-code" style="color:#607570;">B2 · Field Bone</span>
-              <div class="specimen-head" style="font-family:'Newsreader',Georgia,serif; font-weight:500;">
-                Forest Teal
-              </div>
-              <p class="specimen-body" style="color:#3b4f4b;">
-                fieldbuilding-style warm bone canvas + deep emerald-teal ink.
-              </p>
-              <div class="specimen-swatches">
-                <span class="mini-chip" style="background:#f6f7f4;"></span>
-                <span class="mini-chip" style="background:#0f1c1a;"></span>
-                <span class="mini-chip" style="background:#3b4f4b;"></span>
-                <span class="mini-chip" style="background:#0d5c52;"></span>
-                <span class="specimen-accent-sample" style="color:#0d5c52;">Read →</span>
-              </div>
-            </button>
-          </div>
+        <div class="compare-grid-3">
+          {
+            heroVariations.map((img, i) => (
+              <button
+                type="button"
+                class="art-option"
+                data-art-id={img.id}
+                data-art-src={img.src}
+                data-art-label={`#${img.num} ${img.name}`}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                <div class="art-thumb-wrap">
+                  <img src={img.src} alt={img.name} loading="eager" />
+                </div>
+                <div class="art-name">
+                  <span class="art-num">{img.num}</span>
+                  <span>{img.name}</span>
+                </div>
+                <div class="art-sub">{img.subtitle}</div>
+              </button>
+            ))
+          }
         </div>
       </div>
     </div>
 
-    <div class="live-divider">
-      <div class="container">
-        <span class="eyebrow">Live Full-Bleed Hero Preview ↓</span>
-      </div>
-    </div>
-
-    <!-- LIVE FULL-BLEED ATMOSPHERIC HERO -->
-    <section class="hero-fullbleed" id="live-hero" aria-label="Full-bleed atmospheric hero preview">
+    <!-- ================================================================
+         LIVE LUMINOUS FULL-BLEED HERO WITH SUBTLE KABUKI GOLD FRAME
+         ================================================================ -->
+    <section class="hero-fullbleed" id="live-hero" aria-label="Luminous full-bleed hero preview">
       <img
         id="hero-img-fullbleed"
         class="hero-fullbleed-bg"
-        src={withBase('/preview/blend_a.webp')}
-        alt="Combined water and land atmospheric hero"
+        src={withBase('/preview/blend_b_bright.webp')}
+        alt="Sunlit coastal delta and patchwork land hero"
       />
       <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
 
+      <!-- Subtle Kabuki / Byobu antique-gold inset hairline frame + minimal corner keys -->
+      <div class="kabuki-hero-frame" aria-hidden="true">
+        <span class="k-corner k-tl"></span>
+        <span class="k-corner k-tr"></span>
+        <span class="k-corner k-bl"></span>
+        <span class="k-corner k-br"></span>
+      </div>
+
       <header class="fb-nav">
         <div class="container fb-nav-inner">
-          <span class="fb-brand">{PROFILE.name}</span>
+          <span class="fb-brand">
+            <span class="gold-diamond" aria-hidden="true"></span>
+            {PROFILE.name}
+          </span>
           <nav class="fb-nav-links" aria-label="Preview navigation">
             <span>Projects</span>
             <span>Publications</span>
@@ -1279,14 +1272,18 @@ const heroVariations = [
         </div>
       </div>
     </section>
+    <div class="hero-gold-hem" aria-hidden="true"></div>
 
-    <!-- MINIMAL EDITORIAL BODY BELOW HERO -->
+    <!-- EDITORIAL BODY WITH KABUKI GOLD THREAD -->
     <main class="preview-main">
       <div class="container">
         <section id="preview-writing">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Writing</span>
+              <span class="section-eyebrow">
+                <span class="eyebrow-mark" aria-hidden="true"></span>
+                Writing
+              </span>
               <h2>Visual Explainers &amp; Interactive Notes</h2>
             </div>
             <span class="section-more">All writing →</span>
@@ -1326,7 +1323,10 @@ const heroVariations = [
         <section id="preview-projects">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Research &amp; Engineering</span>
+              <span class="section-eyebrow">
+                <span class="eyebrow-mark" aria-hidden="true"></span>
+                Research &amp; Engineering
+              </span>
               <h2>Selected Projects</h2>
             </div>
             <span class="section-more">All projects →</span>
@@ -1361,7 +1361,10 @@ const heroVariations = [
         <section id="preview-pubs">
           <div class="section-header">
             <div>
-              <span class="section-eyebrow">Peer-Reviewed</span>
+              <span class="section-eyebrow">
+                <span class="eyebrow-mark" aria-hidden="true"></span>
+                Peer-Reviewed
+              </span>
               <h2>Selected Publications</h2>
             </div>
             <span class="section-more">Full list ({PUBLICATIONS.length}) →</span>
@@ -1402,6 +1405,13 @@ const heroVariations = [
       </div>
     </main>
 
+    <footer class="preview-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}</span>
+        <span>GitHub · LinkedIn · ORCID · Email</span>
+      </div>
+    </footer>
+
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -1410,6 +1420,16 @@ const heroVariations = [
         const copyBtn = document.getElementById('copy-selection');
 
         const labels = {
+          gold: {
+            byobu: 'Byōbu Inset + Corners',
+            double: 'Double-Rule Gold',
+            whisper: 'Whisper Gold Hairlines',
+          },
+          scrim: {
+            clear: 'Clear (Zero Darken)',
+            luminous: 'Luminous',
+            balanced: 'Soft Scrim',
+          },
           palette: {
             a1: 'A1 Warm Terracotta',
             a2: 'A2 Warm Burgundy',
@@ -1420,16 +1440,7 @@ const heroVariations = [
             newsreader: 'Newsreader + Inter',
             instrument: 'Instrument Serif + Inter',
             fraunces: 'Fraunces + Jakarta',
-            inter: 'Inter (Sans)',
-          },
-          scrim: {
-            airy: 'Airy overlay',
-            balanced: 'Balanced overlay',
-            moody: 'Moody overlay',
-          },
-          height: {
-            editorial: '70vh',
-            cinematic: '88vh',
+            inter: 'Inter',
           },
           mode: {
             light: 'Light',
@@ -1437,38 +1448,15 @@ const heroVariations = [
           },
         };
 
-        const flipBtn = document.getElementById('flip-original');
-        let activeArtId = 'blend_a';
-        let activeArtSrc = fbImg ? fbImg.getAttribute('src') || '' : '';
-        let activeArtLabel = '#A Blend A · 50/50 Water + Land';
-        let lastNonOriginal = { id: activeArtId, src: activeArtSrc, label: activeArtLabel };
-        const originalSrc = document.querySelector('[data-art-id="delta"]')?.getAttribute('data-art-src') || '';
-
-        const setActiveArt = (id, src, label) => {
-          activeArtId = id;
-          activeArtSrc = src;
-          activeArtLabel = label;
-          if (id !== 'delta') {
-            lastNonOriginal = { id, src, label };
-          }
-          if (src && fbImg) fbImg.setAttribute('src', src);
-          document.querySelectorAll('[data-art-id]').forEach((b) => {
-            b.setAttribute('aria-pressed', b.getAttribute('data-art-id') === id ? 'true' : 'false');
-          });
-          if (flipBtn) {
-            flipBtn.textContent =
-              id === 'delta' ? `Back to ${lastNonOriginal.label.split(' ')[0]} (A/B)` : 'Flip to Original (A/B)';
-          }
-          updateSummary();
-        };
+        let activeArtLabel = '#B1 Sunlit Bright Blend B';
 
         const updateSummary = () => {
+          const g = labels.gold[root.dataset.gold] || root.dataset.gold;
+          const s = labels.scrim[root.dataset.scrim] || root.dataset.scrim;
           const p = labels.palette[root.dataset.palette] || root.dataset.palette;
           const f = labels.fonts[root.dataset.fonts] || root.dataset.fonts;
-          const s = labels.scrim[root.dataset.scrim] || root.dataset.scrim;
-          const h = labels.height[root.dataset.height] || root.dataset.height;
           const m = labels.mode[root.dataset.mode] || root.dataset.mode;
-          const text = `${activeArtLabel} · ${p} · ${f} · ${s} (${h}, ${m})`;
+          const text = `${activeArtLabel} · ${g} · ${s} · ${p} · ${f} (${m})`;
           if (summaryEl) summaryEl.textContent = text;
           return text;
         };
@@ -1488,22 +1476,16 @@ const heroVariations = [
 
         document.querySelectorAll('[data-art-id]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-art-id') || '';
-            const src = btn.getAttribute('data-art-src') || '';
-            const lbl = btn.getAttribute('data-art-label') || '';
-            setActiveArt(id, src, lbl);
+            const src = btn.getAttribute('data-art-src');
+            const lbl = btn.getAttribute('data-art-label');
+            if (src && fbImg) fbImg.setAttribute('src', src);
+            if (lbl) activeArtLabel = lbl;
+            document.querySelectorAll('[data-art-id]').forEach((b) => {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            updateSummary();
           });
         });
-
-        if (flipBtn) {
-          flipBtn.addEventListener('click', () => {
-            if (activeArtId === 'delta') {
-              setActiveArt(lastNonOriginal.id, lastNonOriginal.src, lastNonOriginal.label);
-            } else {
-              setActiveArt('delta', originalSrc, '#00 Original Aerial Delta (Baseline)');
-            }
-          });
-        }
 
         if (copyBtn) {
           copyBtn.addEventListener('click', async () => {
