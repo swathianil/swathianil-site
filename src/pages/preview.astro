@@ -19,93 +19,41 @@ const posts = (await getCollection('writing'))
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
 
-const atmosphericImages = [
-  {
-    id: 'misty_highlands',
-    num: '01',
-    name: 'Misty Highland Ridges',
-    subtitle: 'Blue-hour layered ridges dissolving into silver-slate mist & warm dusk glow',
-    src: withBase('/preview/misty_highlands.webp'),
-  },
-  {
-    id: 'aurora_waters',
-    num: '02',
-    name: 'Quiet Fjord Aurora',
-    subtitle: 'Muted mineral-teal aurora mirrored on obsidian water — signal emerging in noise',
-    src: withBase('/preview/aurora_waters.webp'),
-  },
-  {
-    id: 'storm_horizon',
-    num: '03',
-    name: 'Atlantic Dusk Horizon',
-    subtitle: 'Painterly slate-charcoal swells & soft crepuscular light breaking through cloud',
-    src: withBase('/preview/storm_horizon.webp'),
-  },
-  {
-    id: 'biolum_surf',
-    num: '04',
-    name: 'Bioluminescent Swell',
-    subtitle: 'Subtle organic sea-glass filaments beneath midnight swells — living neural light',
-    src: withBase('/preview/biolum_surf.webp'),
-  },
-  {
-    id: 'forest_canopy_fog',
-    num: '05',
-    name: 'Dawn Mist Forest Canopy',
-    subtitle: 'Dark emerald crowns emerging through pearl morning mist & warm dawn ridges',
-    src: withBase('/preview/forest_canopy_fog.webp'),
-  },
-  {
-    id: 'saltflat_twilight',
-    num: '06',
-    name: 'Mirror Salt Flat at Dusk',
-    subtitle: 'Minimal twilight horizon & fine hexagonal mineral reflections — calm state space',
-    src: withBase('/preview/saltflat_twilight.webp'),
-  },
-];
-
-const earthImages = [
+const heroVariations = [
   {
     id: 'delta',
-    num: '07',
-    name: 'Aerial River Delta & Grid',
-    subtitle: 'Emerald lagoon, dendritic creeks & land parcels',
+    num: '00',
+    name: 'Original Aerial Delta',
+    subtitle: 'Your baseline favourite — emerald lagoon, dendritic creeks & land parcels',
     src: withBase('/preview/delta.webp'),
   },
   {
-    id: 'glacial_braids',
-    num: '08',
-    name: 'Icelandic Glacial Braids',
-    subtitle: 'Mineral-teal & ochre braided river filaments across volcanic basalt',
-    src: withBase('/preview/glacial_braids.webp'),
+    id: 'brain_land_v1',
+    num: '01',
+    name: 'Left→Right Cortical Sulci to Fields',
+    subtitle: 'Deep Prussian & peacock-teal folded ridges morphing into braided delta & ochre land',
+    src: withBase('/preview/brain_land_v1.webp'),
   },
   {
-    id: 'tidal_tree',
-    num: '09',
-    name: 'Tidal Dendrite Network',
-    subtitle: 'Colossal tree-like salt-marsh capillaries echoing pyramidal neurons',
-    src: withBase('/preview/tidal_tree.webp'),
+    id: 'brain_land_v2',
+    num: '02',
+    name: 'Luminous Teal & Pyramidal Dendrites',
+    subtitle: 'Closest evolution of original — wider aquamarine-teal range & richer burnt-ochre fields',
+    src: withBase('/preview/brain_land_v2.webp'),
   },
   {
-    id: 'watershed_grid',
-    num: '10',
-    name: 'Watershed & Land Patchwork',
-    subtitle: 'Branching river gullies cutting warm terracotta & olive geometric fields',
-    src: withBase('/preview/watershed_grid.webp'),
+    id: 'brain_land_v3',
+    num: '03',
+    name: 'Top→Bottom Neural Lagoon to Terrain',
+    subtitle: 'Convoluted mineral-teal reef folds at top dissolving into estuaries & farm grids below',
+    src: withBase('/preview/brain_land_v3.webp'),
   },
   {
-    id: 'estuary_confluence',
-    num: '11',
-    name: 'Twin-Stream Confluence',
-    subtitle: 'Teal & warm-ochre currents fusing into fractal shoals',
-    src: withBase('/preview/estuary_confluence.webp'),
-  },
-  {
-    id: 'mountain_ridges',
-    num: '12',
-    name: 'Twilight Fjord Watershed',
-    subtitle: 'Dark slate-teal fjord & pale dendritic mountain ridgelines',
-    src: withBase('/preview/mountain_ridges.webp'),
+    id: 'brain_land_v4',
+    num: '04',
+    name: 'Painterly Peacock-Teal & Sienna Canyons',
+    subtitle: 'Boldest colour spectrum — sapphire-teal, emerald moss & glowing copper-sienna ridges',
+    src: withBase('/preview/brain_land_v4.webp'),
   },
 ];
 ---
@@ -1051,7 +999,7 @@ const earthImages = [
       <div class="studio-inner">
         <div class="studio-top">
           <div class="studio-badge">
-            <strong>Full-Bleed Atmospheric Studio</strong> — 12 photographic options · click any to try live
+            <strong>Brain-to-Land Teal Studio</strong> — original + 4 custom variations · click any to test live
           </div>
           <div class="studio-top-actions">
             <a class="studio-back" href="#live-hero">Jump to live hero ↓</a>
@@ -1138,20 +1086,20 @@ const earthImages = [
       <div class="container">
         <div class="compare-block">
           <div class="strip-head">
-            <span class="eyebrow">1. New Atmospheric &amp; Moody Horizons (01–06 — click any to preview full-bleed below)</span>
-            <span class="eyebrow" id="active-summary">#01 Misty Highland Ridges · A1 Warm Terracotta · Newsreader + Inter</span>
+            <span class="eyebrow">1. Brain-Surface → Land-Surface Variations (richer teal &amp; colour range — click any to preview full-bleed below)</span>
+            <span class="eyebrow" id="active-summary">#01 Left→Right Cortical Sulci to Fields · A1 Warm Terracotta · Newsreader + Inter</span>
           </div>
 
           <div class="compare-grid-6">
             {
-              atmosphericImages.map((img, i) => (
+              heroVariations.map((img, i) => (
                 <button
                   type="button"
                   class="art-option"
                   data-art-id={img.id}
                   data-art-src={img.src}
                   data-art-label={`#${img.num} ${img.name}`}
-                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  aria-pressed={i === 1 ? 'true' : 'false'}
                 >
                   <div class="art-thumb-wrap">
                     <img src={img.src} alt={img.name} loading="eager" />
@@ -1169,37 +1117,7 @@ const earthImages = [
 
         <div class="compare-block">
           <div class="strip-head">
-            <span class="eyebrow">2. Earth-Observation &amp; Dendritic Aerials (07–12 — click any to compare)</span>
-          </div>
-
-          <div class="compare-grid-6">
-            {
-              earthImages.map((img) => (
-                <button
-                  type="button"
-                  class="art-option"
-                  data-art-id={img.id}
-                  data-art-src={img.src}
-                  data-art-label={`#${img.num} ${img.name}`}
-                  aria-pressed="false"
-                >
-                  <div class="art-thumb-wrap">
-                    <img src={img.src} alt={img.name} loading="lazy" />
-                  </div>
-                  <div class="art-name">
-                    <span class="art-num">{img.num}</span>
-                    <span>{img.name}</span>
-                  </div>
-                  <div class="art-sub">{img.subtitle}</div>
-                </button>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="compare-block">
-          <div class="strip-head">
-            <span class="eyebrow">3. Editorial Palettes Below the Hero (click to switch)</span>
+            <span class="eyebrow">2. Editorial Palettes Below the Hero (click to switch)</span>
           </div>
 
           <div class="compare-grid-4">
@@ -1314,8 +1232,8 @@ const earthImages = [
       <img
         id="hero-img-fullbleed"
         class="hero-fullbleed-bg"
-        src={withBase('/preview/misty_highlands.webp')}
-        alt="Atmospheric photographic hero"
+        src={withBase('/preview/brain_land_v1.webp')}
+        alt="Brain-to-land atmospheric photographic hero"
       />
       <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
 
@@ -1518,7 +1436,7 @@ const earthImages = [
           },
         };
 
-        let activeArtLabel = '#01 Misty Highland Ridges';
+        let activeArtLabel = '#01 Left→Right Cortical Sulci to Fields';
 
         const updateSummary = () => {
           const p = labels.palette[root.dataset.palette] || root.dataset.palette;
