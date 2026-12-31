@@ -33,7 +33,7 @@ const fontOptions = [
 <!doctype html>
 <html
   lang="en-GB"
-  data-palette="p1"
+  data-palette="c1"
   data-fonts="newsreader"
   data-herostyle="titlecase"
   data-img="ks3"
@@ -53,107 +53,127 @@ const fontOptions = [
     />
     <style>
       /* ==============================================================
-         4 MICRO-TUNED PALETTES: B2 BONE + WHISPER OF A1 TERRACOTTA
+         5 COOL MINERAL PALETTES SAMPLED FROM KS3 (ZERO TERRACOTTA TEXT)
          ============================================================== */
       :root,
-      :root[data-palette='p1'] {
-        /* P1: Warm Bone + Forest Teal & Terracotta Whisper */
-        --bg: #f8f7f3;
-        --bg-subtle: #efede7;
-        --surface: #f8f7f3;
-        --text: #141917;
-        --text-secondary: #414945;
-        --muted: #6c736e;
-        --border: #dfdCD4;
-        --border-strong: #a6a39a;
-        --accent: #0d5c52;
-        --accent-text: #0d5c52;
-        --accent-warm: #9a4424;
-        --teal: #0d5c52;
-        --coral: #9a4424;
-        --indigo: #0d5c52;
-        --ochre: #b05a28;
+      :root[data-palette='c1'] {
+        /* C1: Mineral Mist + Deep Prussian Teal & Fjord Slate */
+        --bg: #f6f7f6;
+        --bg-subtle: #edf0ef;
+        --surface: #f6f7f6;
+        --text: #101b1d;
+        --text-secondary: #3c4b4e;
+        --muted: #657578;
+        --border: #dce2e1;
+        --border-strong: #9aa7a9;
+        --accent: #0d5257;
+        --accent-text: #0d5257;
+        --accent-warm: #2c5866;
+        --teal: #0d5257;
+        --coral: #3b5f7a;
+        --indigo: #0d5257;
+        --ochre: #4a6b70;
       }
 
-      :root[data-palette='p2'] {
-        /* P2: Alabaster Bone + Mineral Teal Ink & Clay Accent */
-        --bg: #f9f8f4;
-        --bg-subtle: #f1efe9;
-        --surface: #f9f8f4;
-        --text: #1a1917;
-        --text-secondary: #474642;
-        --muted: #736f69;
-        --border: #e3dfd7;
-        --border-strong: #afa99f;
-        --accent: #0f5c58;
-        --accent-text: #0f5c58;
-        --accent-warm: #9e4726;
-        --teal: #0f5c58;
-        --coral: #9e4726;
-        --indigo: #0f5c58;
-        --ochre: #b45309;
+      :root[data-palette='c2'] {
+        /* C2: Glacier Stone + Nordic Fjord Slate-Blue & Sea-Glass */
+        --bg: #f7f8f9;
+        --bg-subtle: #eef1f4;
+        --surface: #f7f8f9;
+        --text: #111820;
+        --text-secondary: #3e4a56;
+        --muted: #687684;
+        --border: #dde3e9;
+        --border-strong: #9aa7b4;
+        --accent: #1e4b63;
+        --accent-text: #1e4b63;
+        --accent-warm: #156366;
+        --teal: #156366;
+        --coral: #375775;
+        --indigo: #1e4b63;
+        --ochre: #4d6b7c;
       }
 
-      :root[data-palette='p3'] {
-        /* P3: Field Bone + Earth Terracotta Primary & Teal Secondary */
-        --bg: #f6f6f2;
-        --bg-subtle: #ecece6;
-        --surface: #f6f6f2;
-        --text: #131c1a;
-        --text-secondary: #3f4c49;
-        --muted: #67726e;
-        --border: #dcded8;
-        --border-strong: #9aa29d;
-        --accent: #963c1e;
-        --accent-text: #963c1e;
-        --accent-warm: #0d5c52;
-        --teal: #0d5c52;
-        --coral: #963c1e;
-        --indigo: #963c1e;
-        --ochre: #b45309;
+      :root[data-palette='c3'] {
+        /* C3: Sea-Salt Bone + Obsidian Pine & Estuary Teal */
+        --bg: #f5f7f5;
+        --bg-subtle: #ebefec;
+        --surface: #f5f7f5;
+        --text: #121c19;
+        --text-secondary: #3b4a45;
+        --muted: #64746f;
+        --border: #dae1dd;
+        --border-strong: #96a49e;
+        --accent: #174e47;
+        --accent-text: #174e47;
+        --accent-warm: #2a5e6b;
+        --teal: #174e47;
+        --coral: #2a5e6b;
+        --indigo: #174e47;
+        --ochre: #49665f;
       }
 
-      :root[data-palette='p4'] {
-        /* P4: Linen Bone + Deep Teal Links & Warm Sienna Accents */
-        --bg: #f7f5f0;
-        --bg-subtle: #eeeae2;
-        --surface: #f7f5f0;
-        --text: #171918;
-        --text-secondary: #454745;
-        --muted: #726e68;
-        --border: #e0dbd1;
-        --border-strong: #aca599;
-        --accent: #0f5d57;
-        --accent-text: #0f5d57;
-        --accent-warm: #a34828;
-        --teal: #0f5d57;
-        --coral: #a34828;
-        --indigo: #0f5d57;
-        --ochre: #b45309;
+      :root[data-palette='c4'] {
+        /* C4: Gallery Chalk + Quiet Monochrome Ink & Sea-Glass Whisper */
+        --bg: #f8f9f8;
+        --bg-subtle: #eff1f1;
+        --surface: #f8f9f8;
+        --text: #14181a;
+        --text-secondary: #434b4f;
+        --muted: #6e777c;
+        --border: #e0e4e5;
+        --border-strong: #9fa8ac;
+        --accent: #19646b;
+        --accent-text: #14181a;
+        --accent-warm: #19646b;
+        --teal: #19646b;
+        --coral: #485863;
+        --indigo: #19646b;
+        --ochre: #52636b;
+      }
+
+      :root[data-palette='c5'] {
+        /* C5: Cool Linen + Deep Peacock Teal & Storm Indigo */
+        --bg: #f6f7f8;
+        --bg-subtle: #eceff2;
+        --surface: #f6f7f8;
+        --text: #101720;
+        --text-secondary: #3c4654;
+        --muted: #667282;
+        --border: #dce1e8;
+        --border-strong: #98a3b2;
+        --accent: #0b5862;
+        --accent-text: #0b5862;
+        --accent-warm: #364b68;
+        --teal: #0b5862;
+        --coral: #364b68;
+        --indigo: #0b5862;
+        --ochre: #4e6378;
       }
 
       :root[data-mode='dark'] {
-        --bg: #101211;
-        --bg-subtle: #171a18;
-        --surface: #101211;
-        --text: #f3f1ec;
-        --text-secondary: #bcb9b1;
-        --muted: #84837c;
-        --border: #252826;
-        --border-strong: #515451;
-        --accent: #38b2a0;
-        --accent-text: #38b2a0;
-        --accent-warm: #de7e5c;
-        --teal: #38b2a0;
-        --coral: #de7e5c;
-        --indigo: #38b2a0;
-        --ochre: #e5a93c;
+        --bg: #0b1012;
+        --bg-subtle: #121a1d;
+        --surface: #0b1012;
+        --text: #f0f4f5;
+        --text-secondary: #b2c0c4;
+        --muted: #76888e;
+        --border: #1e2a2e;
+        --border-strong: #465b62;
+        --accent: #38b2ac;
+        --accent-text: #4fd1c5;
+        --accent-warm: #6fb1c9;
+        --teal: #38b2ac;
+        --coral: #7aa7c7;
+        --indigo: #38b2ac;
+        --ochre: #74a9a8;
       }
 
-      :root[data-mode='dark'][data-palette='p3'] {
-        --accent: #de7e5c;
-        --accent-text: #de7e5c;
-        --accent-warm: #38b2a0;
+      :root[data-mode='dark'][data-palette='c2'],
+      :root[data-mode='dark'][data-palette='c5'] {
+        --accent: #5ba4c2;
+        --accent-text: #7cc0dc;
+        --accent-warm: #4fd1c5;
       }
 
       /* ==============================================================
@@ -914,23 +934,27 @@ const fontOptions = [
               <button class="pill" type="button" data-set="herostyle" data-val="centered" aria-pressed="false">H5 · Centred Poster</button>
             </div>
 
-            <div class="ctrl-set" role="group" aria-label="Warm bone palette">
-              <span class="ctrl-label">Warm Bone Palette</span>
-              <button class="pill" type="button" data-set="palette" data-val="p1" aria-pressed="true">
-                <span class="swatch-pair"><span class="dot" style="background:#0d5c52;"></span><span class="dot" style="background:#9a4424;"></span></span>
-                P1 · Bone + Teal / Terracotta Whisper
+            <div class="ctrl-set" role="group" aria-label="Cool mineral palette">
+              <span class="ctrl-label">Cool Palette</span>
+              <button class="pill" type="button" data-set="palette" data-val="c1" aria-pressed="true">
+                <span class="swatch-pair"><span class="dot" style="background:#0d5257;"></span><span class="dot" style="background:#2c5866;"></span></span>
+                C1 · Mineral Mist + Prussian Teal
               </button>
-              <button class="pill" type="button" data-set="palette" data-val="p2" aria-pressed="false">
-                <span class="swatch-pair"><span class="dot" style="background:#0f5c58;"></span><span class="dot" style="background:#9e4726;"></span></span>
-                P2 · Alabaster + Mineral Teal
+              <button class="pill" type="button" data-set="palette" data-val="c2" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#1e4b63;"></span><span class="dot" style="background:#156366;"></span></span>
+                C2 · Glacier Stone + Fjord Blue
               </button>
-              <button class="pill" type="button" data-set="palette" data-val="p3" aria-pressed="false">
-                <span class="swatch-pair"><span class="dot" style="background:#963c1e;"></span><span class="dot" style="background:#0d5c52;"></span></span>
-                P3 · Bone + Terracotta Primary
+              <button class="pill" type="button" data-set="palette" data-val="c3" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#174e47;"></span><span class="dot" style="background:#2a5e6b;"></span></span>
+                C3 · Sea-Salt Bone + Obsidian Pine
               </button>
-              <button class="pill" type="button" data-set="palette" data-val="p4" aria-pressed="false">
-                <span class="swatch-pair"><span class="dot" style="background:#0f5d57;"></span><span class="dot" style="background:#a34828;"></span></span>
-                P4 · Linen + Dual Teal/Clay
+              <button class="pill" type="button" data-set="palette" data-val="c4" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#14181a;"></span><span class="dot" style="background:#19646b;"></span></span>
+                C4 · Gallery Chalk + Sea-Glass
+              </button>
+              <button class="pill" type="button" data-set="palette" data-val="c5" aria-pressed="false">
+                <span class="swatch-pair"><span class="dot" style="background:#0b5862;"></span><span class="dot" style="background:#364b68;"></span></span>
+                C5 · Cool Linen + Peacock/Indigo
               </button>
             </div>
           </div>
@@ -1244,7 +1268,7 @@ const fontOptions = [
         });
 
         copyBtn?.addEventListener('click', async () => {
-          const text = `Hero: ${(root.dataset.img || 'ks3').toUpperCase()} (Clear overlay) · HeaderStyle: ${root.dataset.herostyle} · Palette: ${(root.dataset.palette || 'p1').toUpperCase()} · Font: ${root.dataset.fonts} (${root.dataset.mode})`;
+          const text = `Hero: ${(root.dataset.img || 'ks3').toUpperCase()} (Clear overlay) · HeaderStyle: ${root.dataset.herostyle} · Palette: ${(root.dataset.palette || 'c1').toUpperCase()} · Font: ${root.dataset.fonts} (${root.dataset.mode})`;
           try {
             await navigator.clipboard.writeText(text);
             copyBtn.textContent = 'Copied ✓';
