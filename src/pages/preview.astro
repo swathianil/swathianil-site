@@ -23,37 +23,44 @@ const heroVariations = [
   {
     id: 'delta',
     num: '00',
-    name: 'Original Aerial Delta',
-    subtitle: 'Your baseline favourite — emerald lagoon, dendritic creeks & land parcels',
+    name: 'Original Aerial Delta (Baseline)',
+    subtitle: 'Your original favourite — compare any option directly against this',
     src: withBase('/preview/delta.webp'),
   },
   {
-    id: 'brain_land_v1',
+    id: 'cortex_topo_v1',
     num: '01',
-    name: 'Left→Right Cortical Sulci to Fields',
-    subtitle: 'Deep Prussian & peacock-teal folded ridges morphing into braided delta & ochre land',
-    src: withBase('/preview/brain_land_v1.webp'),
+    name: 'Sculpted Cortical Canyons → Fields',
+    subtitle: 'Plump serpentine gyri & glowing teal sulci unwinding into turquoise delta & ochre land',
+    src: withBase('/preview/cortex_topo_v1.webp'),
   },
   {
-    id: 'brain_land_v2',
+    id: 'cortex_reef_v2',
     num: '02',
-    name: 'Luminous Teal & Pyramidal Dendrites',
-    subtitle: 'Closest evolution of original — wider aquamarine-teal range & richer burnt-ochre fields',
-    src: withBase('/preview/brain_land_v2.webp'),
+    name: 'Cortical Atoll Reef → Archipelago',
+    subtitle: 'Brain-coral / cortical labyrinth in vivid turquoise-sapphire sea rising into emerald land',
+    src: withBase('/preview/cortex_reef_v2.webp'),
   },
   {
-    id: 'brain_land_v3',
+    id: 'cortex_basalt_v3',
     num: '03',
-    name: 'Top→Bottom Neural Lagoon to Terrain',
-    subtitle: 'Convoluted mineral-teal reef folds at top dissolving into estuaries & farm grids below',
-    src: withBase('/preview/brain_land_v3.webp'),
+    name: 'Oblique Cortical Mountains at Dusk',
+    subtitle: '3D twilight horizon — velvety folded gyri massif & teal glacier veins opening to valley grid',
+    src: withBase('/preview/cortex_basalt_v3.webp'),
   },
   {
-    id: 'brain_land_v4',
+    id: 'cortex_print_v4',
     num: '04',
-    name: 'Painterly Peacock-Teal & Sienna Canyons',
-    subtitle: 'Boldest colour spectrum — sapphire-teal, emerald moss & glowing copper-sienna ridges',
-    src: withBase('/preview/brain_land_v4.webp'),
+    name: 'Pial Cortex → Earth Continuum',
+    subtitle: 'Direct anatomical gyri & teal sulcal vessels morphing seamlessly into living Earth terrain',
+    src: withBase('/preview/cortex_print_v4.webp'),
+  },
+  {
+    id: 'brain_land_v1',
+    num: '05',
+    name: 'Prussian-Teal Delta & Patchwork',
+    subtitle: 'Previous round favourite — dark mossy folds → peacock-teal braids → terracotta fields',
+    src: withBase('/preview/brain_land_v1.webp'),
   },
 ];
 ---
@@ -999,9 +1006,10 @@ const heroVariations = [
       <div class="studio-inner">
         <div class="studio-top">
           <div class="studio-badge">
-            <strong>Brain-to-Land Teal Studio</strong> — original + 4 custom variations · click any to test live
+            <strong>Cortex-to-Land Studio</strong> — 00 Original + 5 distinct rich-teal options · instant A/B compare
           </div>
           <div class="studio-top-actions">
+            <button type="button" class="studio-copy" id="flip-original">Flip to Original (A/B)</button>
             <a class="studio-back" href="#live-hero">Jump to live hero ↓</a>
             <button type="button" class="studio-copy" id="copy-selection">Copy current combo</button>
             <a class="studio-back" href={withBase('/')}>← Live site</a>
@@ -1086,8 +1094,8 @@ const heroVariations = [
       <div class="container">
         <div class="compare-block">
           <div class="strip-head">
-            <span class="eyebrow">1. Brain-Surface → Land-Surface Variations (richer teal &amp; colour range — click any to preview full-bleed below)</span>
-            <span class="eyebrow" id="active-summary">#01 Left→Right Cortical Sulci to Fields · A1 Warm Terracotta · Newsreader + Inter</span>
+            <span class="eyebrow">1. Original Baseline (00) + Heterogeneous Cortex-to-Land Options (01–05) — click any to preview full-bleed below</span>
+            <span class="eyebrow" id="active-summary">#01 Sculpted Cortical Canyons → Fields · A1 Warm Terracotta · Newsreader + Inter</span>
           </div>
 
           <div class="compare-grid-6">
@@ -1232,8 +1240,8 @@ const heroVariations = [
       <img
         id="hero-img-fullbleed"
         class="hero-fullbleed-bg"
-        src={withBase('/preview/brain_land_v1.webp')}
-        alt="Brain-to-land atmospheric photographic hero"
+        src={withBase('/preview/cortex_topo_v1.webp')}
+        alt="Cortex-to-land atmospheric photographic hero"
       />
       <div class="hero-fullbleed-scrim" aria-hidden="true"></div>
 
@@ -1436,7 +1444,30 @@ const heroVariations = [
           },
         };
 
-        let activeArtLabel = '#01 Left→Right Cortical Sulci to Fields';
+        const flipBtn = document.getElementById('flip-original');
+        let activeArtId = 'cortex_topo_v1';
+        let activeArtSrc = fbImg ? fbImg.getAttribute('src') || '' : '';
+        let activeArtLabel = '#01 Sculpted Cortical Canyons → Fields';
+        let lastNonOriginal = { id: activeArtId, src: activeArtSrc, label: activeArtLabel };
+        const originalSrc = document.querySelector('[data-art-id="delta"]')?.getAttribute('data-art-src') || '';
+
+        const setActiveArt = (id, src, label) => {
+          activeArtId = id;
+          activeArtSrc = src;
+          activeArtLabel = label;
+          if (id !== 'delta') {
+            lastNonOriginal = { id, src, label };
+          }
+          if (src && fbImg) fbImg.setAttribute('src', src);
+          document.querySelectorAll('[data-art-id]').forEach((b) => {
+            b.setAttribute('aria-pressed', b.getAttribute('data-art-id') === id ? 'true' : 'false');
+          });
+          if (flipBtn) {
+            flipBtn.textContent =
+              id === 'delta' ? `Back to ${lastNonOriginal.label.split(' ')[0]} (A/B)` : 'Flip to Original (A/B)';
+          }
+          updateSummary();
+        };
 
         const updateSummary = () => {
           const p = labels.palette[root.dataset.palette] || root.dataset.palette;
@@ -1464,16 +1495,22 @@ const heroVariations = [
 
         document.querySelectorAll('[data-art-id]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const src = btn.getAttribute('data-art-src');
-            const lbl = btn.getAttribute('data-art-label');
-            if (src && fbImg) fbImg.setAttribute('src', src);
-            if (lbl) activeArtLabel = lbl;
-            document.querySelectorAll('[data-art-id]').forEach((b) => {
-              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-            });
-            updateSummary();
+            const id = btn.getAttribute('data-art-id') || '';
+            const src = btn.getAttribute('data-art-src') || '';
+            const lbl = btn.getAttribute('data-art-label') || '';
+            setActiveArt(id, src, lbl);
           });
         });
+
+        if (flipBtn) {
+          flipBtn.addEventListener('click', () => {
+            if (activeArtId === 'delta') {
+              setActiveArt(lastNonOriginal.id, lastNonOriginal.src, lastNonOriginal.label);
+            } else {
+              setActiveArt('delta', originalSrc, '#00 Original Aerial Delta (Baseline)');
+            }
+          });
+        }
 
         if (copyBtn) {
           copyBtn.addEventListener('click', async () => {
