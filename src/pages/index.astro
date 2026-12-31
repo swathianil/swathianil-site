@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PublicationCard from '../components/PublicationCard.astro';
 import VisualThumb from '../components/VisualThumb.astro';
-import HeroSignalToy from '../components/interactive/HeroSignalToy.tsx';
 import { PROFILE, FOCUS_AREAS } from '../data/profile';
 import { PUBLICATIONS } from '../data/publications';
 import { withBase } from '../lib/url';
@@ -21,37 +20,76 @@ const posts = (await getCollection('writing'))
 
 const formatDate = (date: Date) =>
   date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' });
+
+const navItems = [
+  { label: 'Projects', path: '/projects' },
+  { label: 'Publications', path: '/publications' },
+  { label: 'Writing', path: '/writing' },
+  { label: 'About', path: '/about' },
+];
 ---
 
-<BaseLayout>
-  <section aria-label="Introduction">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-kicker">Postdoctoral Research Fellow · UCL · London</div>
-        <h1>{PROFILE.name}</h1>
-        <p class="hero-lead">
+<BaseLayout fullBleedHero>
+  <section slot="hero" class="hero-fullbleed" aria-label="Introduction">
+    <img
+      class="hero-bg-img"
+      src={withBase('/images/hero-delta.webp')}
+      alt="Aerial coastal delta with branching turquoise estuaries, delicate gold-mineral shoals, and patchwork terrain"
+      fetchpriority="high"
+    />
+    <div class="hero-clear-scrim" aria-hidden="true"></div>
+
+    <header class="hero-nav">
+      <div class="container hero-nav-inner">
+        <a class="hero-brand" href={withBase('/')}>{PROFILE.name}</a>
+        <div class="nav-wrap">
+          <nav aria-label="Primary">
+            <ul class="hero-nav-links">
+              {
+                navItems.map((item) => (
+                  <li>
+                    <a href={withBase(item.path)}>{item.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+          <button
+            data-theme-toggle
+            class="theme-toggle hero-theme-toggle"
+            type="button"
+            aria-label="Toggle light and dark theme"
+            title="Toggle light/dark theme"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.35" />
+              <path d="M8 1.75A6.25 6.25 0 0 0 8 14.25Z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero-stage">
+      <div class="container">
+        <span class="hero-eyebrow">Postdoctoral Research Fellow · UCL · London</span>
+        <h1 class="hero-title">{PROFILE.name}</h1>
+        <p class="hero-sublead">
           Machine learning scientist and computational neuroscientist. I build probabilistic
           reinforcement-learning models, PyTorch neural architectures, and scalable Python workflows
           for sequential decision-making and multimodal signal fusion.
         </p>
 
-        <div class="action-row">
-          <a class="btn primary" href={withBase('/writing/fusing-multisensory-signals-notes')}>
-            Read visual explainer →
-          </a>
-          <a class="text-link" href={withBase('/projects')}>Projects</a>
-          <a class="text-link" href={withBase('/publications')}>Publications</a>
-        </div>
-
-        <div class="hero-links">
+        <div class="hero-action-links">
+          <a href={withBase('/writing/fusing-multisensory-signals-notes')}>Visual Explainers →</a>
+          <a href={withBase('/projects')}>Projects</a>
+          <a href={withBase('/publications')}>Publications</a>
           <a href="https://github.com/swathianil" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/swathi-anillink" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a href="https://orcid.org/0009-0004-5976-1717" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
           <a href={`mailto:${PROFILE.email}`}>Email</a>
         </div>
       </div>
-
-      <HeroSignalToy client:load />
     </div>
   </section>
 

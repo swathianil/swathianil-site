@@ -13,13 +13,7 @@ export default defineConfig({
   site: 'https://swathianil.github.io',
   base: '/swathianil-site',
   trailingSlash: 'ignore',
-  integrations: [
-    mdx(),
-    preact(),
-    sitemap({
-      filter: (page) => !page.endsWith('/preview/'),
-    }),
-  ],
+  integrations: [mdx(), preact(), sitemap()],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],
